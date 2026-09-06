@@ -13,16 +13,26 @@ Toggle ontology version via `{{contextUrl}}` (v2 `context_2.0.0.json` → v1 `co
 ## Quick start (Postman app)
 
 1. Import `postman/DFC-v2.postman_collection.json` + an environment from `postman/environments/` (v2 or v1).
-2. Set `baseUrl` and, if the platform is private, `bearerToken` (OIDC). Leave `seedOrgId` empty to auto-discover; set it to a known org index (e.g. `https://.../api/dfc/Enterprises/10000`) to force a single-org walk.
-3. Run the collection (Runner respects folder order 0→4).
+2. Set `baseUrl`. For private platforms **either** set `bearerToken` manually **or** fill OIDC vars: `oidcClientId` (+ `oidcClientSecret` if confidential), and for `password` grant also `oidcUsername`/`oidcPassword`; pick `oidcGrantType` (`client_credentials` default). Leave `oidcTokenUrl` empty to auto-derive from WebID's `hasIdentityService`. Leave `seedOrgId` empty to auto-discover; set it to a known org index (e.g. `https://.../api/dfc/Enterprises/10000`) to force a single-org walk.
+3. Run the collection (Runner respects folder order 0→4: context → WebID → 0.3 OIDC → discovery → bulk → walk → shape).
 
 ## Quick start (local CLI — newman, JUnit for cross-platform aggregation)
 
 ```bash
 # from repo root — no AGENTS.md change required; this is the local CI (Option A) you chose
 ./postman/run.sh --env v2.0.0 --baseUrl https://staging.openfoodnetwork.org.uk
-# with OIDC
+# with manual bearer (as before)
 ./postman/run.sh --env v2.0.0 --baseUrl https://staging.openfoodnetwork.org.uk --bearer "$DFC_BEARER"
+# with OIDC auto-fetch (recommended) — token endpoint derived from WebID's hasIdentityService
+#   e.g. Keycloak at https://login.lescommuns.org/auth/realms/data-food-consortium
+./postman/run.sh --env v2.0.0 --baseUrl https://staging.openfoodnetwork.org.uk \
+  --oidcClientId dfc-client --oidcClientSecret "$SECRET" \
+  --oidcGrantType client_credentials
+# or password grant
+./postman/run.sh --env v2.0.0 --baseUrl https://staging.openfoodnetwork.org.uk \
+  --oidcClientId dfc-client --oidcUsername "test@example.org" --oidcPassword "$PASS" \
+  --oidcGrantType password --oidcScope openid
+# env vars also work: OIDC_CLIENT_ID / OIDC_CLIENT_SECRET / OIDC_USERNAME / OIDC_PASSWORD / OIDC_GRANT_TYPE / OIDC_TOKEN_URL
 # override context / sample size
 ./postman/run.sh --env v1.16.0 --baseUrl https://demo.fooddatacollaboration.org.uk/api/dfc --sample 3
 # then aggregate alongside offline suites
@@ -31,6 +41,14 @@ python scripts/validate_results.py  # reads results/postman/results.xml
 
 Results land at `results/postman/results.xml` (JUnit, `classname` = Postman test name). `scripts/validate_results.py --results-dir ./results` includes it automatically.
 
+### OIDC auto-fetch details
+
+- `0.2 WebID` exposes `dfc-t:hasIdentityService` (e.g. `https://login.lescommuns.org/auth/realms/data-food-consortium`). `0.3` derives `oidcTokenUrl` as `{hasIdentityService}/protocol/openid-connect/token` unless you override `oidcTokenUrl`.
+- `0.3` picks `grant_type` from `oidcGrantType` (`client_credentials` default), but **auto-switches to `refresh_token`** when a `refreshToken` is present and `bearerToken` is expired/missing (expiry tracked via `tokenExpiresAt` from `expires_in`, refresh 30s early).
+- All failures name the exact missing field: `field 'oidcClientId'`, `field 'access_token'`, `field 'refresh_token'`, plus provider `error` / `error_description` (e.g. `invalid_grant` → check `oidcUsername/Password`, `invalid_client` → check `oidcClientId/Secret`).
+- If `oidcClientId` is empty **and** `bearerToken` is already set, `0.3` is `SKIP` (manual bearer mode). If both empty, `0.3` is `SKIP` and private endpoints will 401 with guidance to set either.
+- In Postman app: fill the `oidc*` variables in the environment (they are now part of `postman/environments/*.json`), run the collection — `0.3` will log `grant_type=… body={…}` (password/secret redacted) and set `bearerToken` for all subsequent requests.
+
 ## Environments
 
 | File | contextUrl | expected org type | namespace |
@@ -38,7 +56,7 @@ Results land at `results/postman/results.xml` (JUnit, `classname` = Postman test
 | `environments/v2.0.0.postman_environment.json` | `.../context_2.0.0.json` | `dfc-b:Organization` | `w3id.org/dfc/ontology/v2.0.0/...` |
 | `environments/v1.16.0.postman_environment.json` | `.../context_1.16.0.json` | `dfc-b:Enterprise` | `static.datafoodconsortium.org/...` |
 
-Both default to `baseUrl=https://staging.openfoodnetwork.org.uk`, empty `bearerToken` / `seedOrgId`, `sampleSize=10`. Override via CLI flags or run-time variables.
+Both default to `baseUrl=https://staging.openfoodnetwork.org.uk`, empty `bearerToken` / `seedOrgId`, `sampleSize=10`, `oidcGrantType=client_credentials`. OIDC fields (`oidcClientId/Secret`, `oidcUsername/Password`, `oidcScope`, `oidcTokenUrl`, `refreshToken`, `tokenExpiresAt`) are empty/auto-filled. Override via CLI flags or run-time variables.
 
 ## Reading the (now verbose) output
 

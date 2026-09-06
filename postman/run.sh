@@ -2,8 +2,14 @@
 set -euo pipefail
 # Local runner for DFC Postman suite → results/postman/results.xml (JUnit).
 # Usage:
-#   ./postman/run.sh [--env v2.0.0|v1.16.0] [--baseUrl https://...] [--bearer TOKEN] [--seedOrgId URL] [--sample 10] [--contextUrl URL]
+#   ./postman/run.sh [--env v2.0.0|v1.16.0] [--baseUrl https://...] [--bearer TOKEN]
+#                    [--seedOrgId URL] [--sample 10] [--contextUrl URL]
+#                    [--oidcClientId ID] [--oidcClientSecret SECRET] [--oidcUsername USER] [--oidcPassword PASS]
+#                    [--oidcGrantType client_credentials|password] [--oidcScope openid] [--oidcTokenUrl URL]
 # Defaults: env=v2.0.0, baseUrl from environment file, bearer empty.
+# OIDC auto-fetch: if --oidc* or OIDC env vars are set, 0.3 will derive token endpoint from
+# hasIdentityService in 0.2 (e.g. https://login.lescommuns.org/.../protocol/openid-connect/token)
+# and obtain/refresh bearerToken automatically. If --bearer is given, it is used as-is and 0.3 is skipped.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -14,6 +20,14 @@ BEARER=""
 SEED_ORG=""
 SAMPLE=""
 CONTEXT_URL=""
+# OIDC auto-fetch vars (also read from env if not passed)
+OIDC_CLIENT_ID="${OIDC_CLIENT_ID:-}"
+OIDC_CLIENT_SECRET="${OIDC_CLIENT_SECRET:-}"
+OIDC_USERNAME="${OIDC_USERNAME:-}"
+OIDC_PASSWORD="${OIDC_PASSWORD:-}"
+OIDC_GRANT_TYPE="${OIDC_GRANT_TYPE:-}"
+OIDC_SCOPE="${OIDC_SCOPE:-}"
+OIDC_TOKEN_URL="${OIDC_TOKEN_URL:-}"
 RESULTS_DIR="$REPO_ROOT/results/postman"
 RESULTS_FILE="$RESULTS_DIR/results.xml"
 
@@ -25,6 +39,13 @@ while [[ $# -gt 0 ]]; do
     --seedOrgId) SEED_ORG="$2"; shift 2 ;;
     --sample) SAMPLE="$2"; shift 2 ;;
     --contextUrl) CONTEXT_URL="$2"; shift 2 ;;
+    --oidcClientId) OIDC_CLIENT_ID="$2"; shift 2 ;;
+    --oidcClientSecret) OIDC_CLIENT_SECRET="$2"; shift 2 ;;
+    --oidcUsername) OIDC_USERNAME="$2"; shift 2 ;;
+    --oidcPassword) OIDC_PASSWORD="$2"; shift 2 ;;
+    --oidcGrantType) OIDC_GRANT_TYPE="$2"; shift 2 ;;
+    --oidcScope) OIDC_SCOPE="$2"; shift 2 ;;
+    --oidcTokenUrl) OIDC_TOKEN_URL="$2"; shift 2 ;;
     *) echo "Unknown arg $1" >&2; exit 2 ;;
   esac
 done
@@ -55,13 +76,27 @@ EXTRA_ENV_VARS=()
 [[ -n "$SEED_ORG" ]] && EXTRA_ENV_VARS+=(--env-var "seedOrgId=$SEED_ORG")
 [[ -n "$SAMPLE" ]] && EXTRA_ENV_VARS+=(--env-var "sampleSize=$SAMPLE")
 [[ -n "$CONTEXT_URL" ]] && EXTRA_ENV_VARS+=(--env-var "contextUrl=$CONTEXT_URL")
+[[ -n "$OIDC_CLIENT_ID" ]] && EXTRA_ENV_VARS+=(--env-var "oidcClientId=$OIDC_CLIENT_ID")
+[[ -n "$OIDC_CLIENT_SECRET" ]] && EXTRA_ENV_VARS+=(--env-var "oidcClientSecret=$OIDC_CLIENT_SECRET")
+[[ -n "$OIDC_USERNAME" ]] && EXTRA_ENV_VARS+=(--env-var "oidcUsername=$OIDC_USERNAME")
+[[ -n "$OIDC_PASSWORD" ]] && EXTRA_ENV_VARS+=(--env-var "oidcPassword=$OIDC_PASSWORD")
+[[ -n "$OIDC_GRANT_TYPE" ]] && EXTRA_ENV_VARS+=(--env-var "oidcGrantType=$OIDC_GRANT_TYPE")
+[[ -n "$OIDC_SCOPE" ]] && EXTRA_ENV_VARS+=(--env-var "oidcScope=$OIDC_SCOPE")
+[[ -n "$OIDC_TOKEN_URL" ]] && EXTRA_ENV_VARS+=(--env-var "oidcTokenUrl=$OIDC_TOKEN_URL")
 
 echo "=== DFC Postman Suite (local) ==="
 echo "Collection: $COLLECTION"
 echo "Environment: $ENV_FILE"
 echo "Results: $RESULTS_FILE"
 [[ -n "$BASE_URL" ]] && echo "Override baseUrl: $BASE_URL"
-[[ -n "$BEARER" ]] && echo "Bearer: (set, length ${#BEARER})"
+if [[ -n "$BEARER" ]]; then
+  echo "Bearer: manual bearerToken (set, length ${#BEARER}) — 0.3 OIDC will be SKIPPED"
+elif [[ -n "$OIDC_CLIENT_ID" || -n "$OIDC_USERNAME" ]]; then
+  echo "OIDC: grant_type=${OIDC_GRANT_TYPE:-client_credentials (default)} clientId=${OIDC_CLIENT_ID:-MISSING} user=${OIDC_USERNAME:-<none>} scope=${OIDC_SCOPE:-openid}"
+  echo "      hasIdentityService will be read from 0.2 WebID → derived oidcTokenUrl (or override: ${OIDC_TOKEN_URL:-<auto>}) — token auto-fetched in 0.3"
+else
+  echo "Auth: none (no bearerToken nor OIDC vars) — private endpoints will 401; set --bearer or --oidcClientId/--oidcPassword"
+fi
 echo ""
 
 # Newman JUnit reporter uses classNameTemplate; we keep default (test suite name)

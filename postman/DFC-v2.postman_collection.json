@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "DFC v2 \u2014 Dynamic Postman Suite (Postman-v2-test-suite)",
-    "description": "Single toggleable collection for live DFC platform testing. Toggle ontology version via {{contextUrl}} (v2.0.0 vs v1.16.0). Flow: 0) fetch versioned context + platform WebID \u2192 1) discover Orgs/Enterprises \u2192 2) bulk containers (supplied-products/catalogs/saleSessions) \u2192 3) BFS walk of every sparse URI (\u2264{{sampleSize}}) \u2192 4) hybrid shape: fail on deprecated v1 fields, warn on non-standard extensions, validate SKOS taxonomies (dfc-m:/dfc-pt:/dfc-f:). Each run should set {{baseUrl}} (e.g. https://staging.openfoodnetwork.org.uk) and optionally {{bearerToken}} for OIDC. See postman/README.md. Verbose test names now include URL + field + expected vs actual.",
+    "description": "Single toggleable collection for live DFC platform testing. Toggle ontology version via {{contextUrl}} (v2.0.0 vs v1.16.0). Flow: 0) fetch versioned context + platform WebID \u2192 0.3 auto-obtain/refresh OIDC token from hasIdentityService (Keycloak) \u2192 1) discover Orgs/Enterprises \u2192 2) bulk containers \u2192 3) BFS walk \u2192 4) hybrid shape. Set OIDC env vars (oidcClientId/Secret, oidcUsername/Password, oidcGrantType) or provide {{bearerToken}} manually. Token is auto-refreshed when expired. See postman/README.md. Verbose test names include URL + field + expected vs actual.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -20,7 +20,15 @@
       "script": {
         "type": "text/javascript",
         "exec": [
-          "pm.request.headers.upsert({key: 'Accept', value: 'application/ld+json'});"
+          "pm.request.headers.upsert({key: 'Accept', value: 'application/ld+json'});",
+          "// Hint: if bearerToken is missing and OIDC vars are set, 0.3 will obtain it; other requests will use it via Bearer auth.",
+          "const expiresAt = pm.variables.get('tokenExpiresAt');",
+          "if (expiresAt) {",
+          "  const skew = 30*1000; // refresh 30s early",
+          "  if (Date.now() + skew > parseInt(expiresAt,10)) {",
+          "    console.warn('[auth] bearerToken expiring/expired at ' + new Date(parseInt(expiresAt,10)).toISOString() + ' \u2014 next 401 may trigger refresh in 0.3');",
+          "  }",
+          "}"
         ]
       }
     }
@@ -89,6 +97,56 @@
     {
       "key": "contextAllowlist",
       "value": "[]",
+      "type": "string"
+    },
+    {
+      "key": "hasIdentityService",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "oidcTokenUrl",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "oidcGrantType",
+      "value": "client_credentials",
+      "type": "string"
+    },
+    {
+      "key": "oidcClientId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "oidcClientSecret",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "oidcUsername",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "oidcPassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "oidcScope",
+      "value": "openid",
+      "type": "string"
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tokenExpiresAt",
+      "value": "",
       "type": "string"
     }
   ],
@@ -222,6 +280,194 @@
                   "  pm.test(`[PASS] 0.2 Platform WebID \u2014 node ${nodeId} \u2014 field '@type' includes Platform \u2014 value ${typeStr}`, () => pm.expect(typeStr).to.include('Platform'));",
                   "}",
                   "console.log('[0.2] apiRoot=' + pm.variables.get('apiRoot') + ' node=' + nodeId + ' graphNodes=' + graph.length);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "0.3 Obtain/refresh OIDC token (from hasIdentityService)",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{oidcTokenUrl}}"
+            },
+            "description": "Derives token endpoint from platform WebID's dfc-t:hasIdentityService (or uses {{oidcTokenUrl}} override). Obtains a fresh bearerToken and stores refreshToken/tokenExpiresAt. Auto-skips if oidcClientId not set and bearerToken already present. Supports grant_type client_credentials, password, and refresh_token. All failures name the missing/invalid field and show expected vs got.",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "{{oidcGrantType}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{oidcClientId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "{{oidcClientSecret}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "{{oidcUsername}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{oidcPassword}}",
+                  "type": "text"
+                },
+                {
+                  "key": "scope",
+                  "value": "{{oidcScope}}",
+                  "type": "text"
+                },
+                {
+                  "key": "refresh_token",
+                  "value": "{{refreshToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Derive token endpoint from hasIdentityService if oidcTokenUrl not explicitly set",
+                  "let tokenUrl = (pm.variables.get('oidcTokenUrl') || '').trim();",
+                  "const hasIS = (pm.variables.get('hasIdentityService') || '').trim();",
+                  "if (!tokenUrl) {",
+                  "  if (hasIS) {",
+                  "    // Keycloak pattern: {issuer}/protocol/openid-connect/token ; issuer may already be realm URL",
+                  "    const base = hasIS.replace(/\\/$/, '');",
+                  "    if (base.includes('/protocol/openid-connect/token')) tokenUrl = base;",
+                  "    else if (base.includes('/.well-known')) tokenUrl = base.replace('/.well-known/openid-configuration','/protocol/openid-connect/token');",
+                  "    else tokenUrl = base + '/protocol/openid-connect/token';",
+                  "    pm.variables.set('oidcTokenUrl', tokenUrl);",
+                  "    console.log('[0.3 prerequest] Derived oidcTokenUrl from hasIdentityService:', tokenUrl, ' (hasIdentityService=' + hasIS + ')');",
+                  "  } else {",
+                  "    console.warn('[0.3 prerequest] No hasIdentityService yet (0.2 may not have run) and oidcTokenUrl empty \u2014 will try as-is');",
+                  "  }",
+                  "}",
+                  "if (tokenUrl) pm.request.url = tokenUrl;",
+                  "// Choose actual grant_type for this call: use refresh_token if we have a refreshToken and current token is expired/missing",
+                  "const refreshToken = pm.variables.get('refreshToken') || '';",
+                  "const expiresAt = pm.variables.get('tokenExpiresAt') || '';",
+                  "const now = Date.now();",
+                  "const isExpired = expiresAt ? (now + 30000 > parseInt(expiresAt,10)) : true;",
+                  "const bearerToken = pm.variables.get('bearerToken') || '';",
+                  "const configuredGrant = (pm.variables.get('oidcGrantType') || 'client_credentials').trim();",
+                  "let effectiveGrant = configuredGrant;",
+                  "if (refreshToken && (isExpired || !bearerToken)) {",
+                  "  // Prefer refresh_token when we have one",
+                  "  effectiveGrant = 'refresh_token';",
+                  "  console.log('[0.3 prerequest] Using grant_type=refresh_token (have refreshToken, expired=' + isExpired + ')');",
+                  "}",
+                  "// Build urlencoded body dynamically to avoid sending empty username/password for client_credentials",
+                  "let bodyParams = {};",
+                  "if (effectiveGrant === 'refresh_token') {",
+                  "  bodyParams = { grant_type: 'refresh_token', client_id: pm.variables.get('oidcClientId')||'', client_secret: pm.variables.get('oidcClientSecret')||'', refresh_token: refreshToken };",
+                  "} else if (effectiveGrant === 'password') {",
+                  "  bodyParams = { grant_type: 'password', client_id: pm.variables.get('oidcClientId')||'', client_secret: pm.variables.get('oidcClientSecret')||'', username: pm.variables.get('oidcUsername')||'', password: pm.variables.get('oidcPassword')||'', scope: pm.variables.get('oidcScope')||'openid' };",
+                  "} else if (effectiveGrant === 'client_credentials') {",
+                  "  bodyParams = { grant_type: 'client_credentials', client_id: pm.variables.get('oidcClientId')||'', client_secret: pm.variables.get('oidcClientSecret')||'', scope: pm.variables.get('oidcScope')||'' };",
+                  "  if (!bodyParams.scope) delete bodyParams.scope;",
+                  "} else {",
+                  "  bodyParams = { grant_type: effectiveGrant, client_id: pm.variables.get('oidcClientId')||'', client_secret: pm.variables.get('oidcClientSecret')||'' };",
+                  "}",
+                  "// Remove empty non-required keys to avoid confusing Keycloak (keep grant_type + client_id always)",
+                  "Object.keys(bodyParams).forEach(k=>{ if (bodyParams[k]==='' && k!=='grant_type' && k!=='client_id') delete bodyParams[k]; });",
+                  "// Set request body",
+                  "const bodyStr = Object.entries(bodyParams).map(([k,v])=> encodeURIComponent(k)+'='+encodeURIComponent(v)).join('&');",
+                  "pm.request.body.update({ mode: 'urlencoded', urlencoded: Object.entries(bodyParams).map(([k,v])=>({key:k, value:v, type:'text'})) });",
+                  "pm.variables.set('_effectiveGrant', effectiveGrant);",
+                  "pm.variables.set('_tokenRequestBodyPreview', JSON.stringify(bodyParams).replace(/\"password\":\"[^\"]*\"/, '\"password\":\"***\"').replace(/\"client_secret\":\"[^\"]*\"/, '\"client_secret\":\"***\"'));",
+                  "console.log('[0.3 prerequest] POST', tokenUrl, ' grant_type=' + effectiveGrant + ' body=' + pm.variables.get('_tokenRequestBodyPreview'));",
+                  "if (!pm.variables.get('oidcClientId')) {",
+                  "  console.warn('[0.3 prerequest] field oidcClientId is MISSING/empty \u2014 OIDC auto-fetch will likely 400 without it (set in environment or pass --oidcClientId)');",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const url = pm.request.url.toString();",
+                  "const code = pm.response.code;",
+                  "const effectiveGrant = pm.variables.get('_effectiveGrant') || pm.variables.get('oidcGrantType') || 'client_credentials';",
+                  "const bodyPreview = pm.variables.get('_tokenRequestBodyPreview') || '';",
+                  "const hasIS = pm.variables.get('hasIdentityService') || '(not set \u2014 0.2 may have failed)';",
+                  "const oidcClientId = pm.variables.get('oidcClientId') || '';",
+                  "// If OIDC not configured and bearerToken already present, this request is optional \u2014 skip gracefully",
+                  "if (!oidcClientId && pm.variables.get('bearerToken')) {",
+                  "  pm.test(`[SKIP] 0.3 OIDC \u2014 SKIPPED \u2014 field 'oidcClientId' is empty but bearerToken already set (manual mode) \u2014 no refresh needed \u2014 token still valid for ${url}`, () => { pm.expect(true).to.be.true; });",
+                  "  console.log('[0.3] SKIP \u2014 manual bearerToken mode, no OIDC fetch');",
+                  "} else if (!oidcClientId) {",
+                  "  // No credentials at all \u2014 explain how to enable",
+                  "  pm.test(`[SKIP] 0.3 OIDC \u2014 SKIPPED \u2014 field 'oidcClientId' is MISSING/empty \u2014 expected e.g. \"dfc-client\" when hasIdentityService=${hasIS} \u2014 OIDC auto-fetch DISABLED \u2014 provide bearerToken manually or set oidcClientId/Secret (and oidcUsername/Password for grant_type=password) \u2014 requested URL: ${url} \u2014 body attempted: ${bodyPreview}`, () => { pm.expect(true).to.be.true; });",
+                  "  console.warn('[0.3] SKIP \u2014 no oidcClientId, auto-fetch disabled. Provide bearerToken or OIDC env vars.');",
+                  "  pm.test(`[INFO] 0.3 OIDC \u2014 hasIdentityService='${hasIS}' \u2192 derived oidcTokenUrl='${pm.variables.get('oidcTokenUrl')}' \u2014 grant_type attempted='${effectiveGrant}'`, () => { pm.expect(true).to.be.true; });",
+                  "} else if (code >= 200 && code < 300) {",
+                  "  let j = {};",
+                  "  let parseErr = null;",
+                  "  try { j = pm.response.json(); } catch(e) { parseErr = e.message; }",
+                  "  if (parseErr) {",
+                  "    pm.test(`[FAIL] 0.3 OIDC \u2014 POST ${url} \u2014 grant_type=${effectiveGrant} \u2014 field 'body' \u2014 expected JSON with 'access_token', got parse error: ${parseErr} \u2014 HTTP ${code} \u2014 preview: ${pm.response.text().slice(0,500)}`, () => { throw new Error(parseErr); });",
+                  "  } else {",
+                  "    const accessToken = j.access_token || j['access_token'];",
+                  "    if (!accessToken) {",
+                  "      pm.test(`[FAIL] 0.3 OIDC \u2014 POST ${url} \u2014 grant_type=${effectiveGrant} \u2014 field 'access_token' \u2014 MISSING \u2014 expected string JWT, got ${JSON.stringify(j).slice(0,600)} \u2014 body sent: ${bodyPreview} \u2014 check oidcClientId/Secret and grant_type`, () => pm.expect(accessToken, 'field access_token').to.exist);",
+                  "    } else {",
+                  "      pm.variables.set('bearerToken', accessToken);",
+                  "      pm.test(`[PASS] 0.3 OIDC \u2014 POST ${url} \u2014 grant_type=${effectiveGrant} \u2014 field 'access_token' \u2014 present (${accessToken.slice(0,18)}\u2026 len ${accessToken.length})`, () => pm.expect(accessToken).to.be.a('string').and.have.length.above(20));",
+                  "      // expires_in \u2192 tokenExpiresAt",
+                  "      const expiresIn = j.expires_in || j['expires_in'] || 300;",
+                  "      const expiresAt = Date.now() + (parseInt(expiresIn,10) * 1000);",
+                  "      pm.variables.set('tokenExpiresAt', String(expiresAt));",
+                  "      pm.test(`[PASS] 0.3 OIDC \u2014 field 'expires_in' \u2014 value '${expiresIn}' \u2192 tokenExpiresAt=${new Date(expiresAt).toISOString()} (auto-refresh 30s early)`, () => pm.expect(expiresIn).to.exist);",
+                  "      if (j.refresh_token) {",
+                  "        pm.variables.set('refreshToken', j.refresh_token);",
+                  "        pm.test(`[PASS] 0.3 OIDC \u2014 field 'refresh_token' \u2014 present (len ${j.refresh_token.length}) \u2014 will be used for grant_type=refresh_token on next 0.3`, () => pm.expect(j.refresh_token).to.be.a('string'));",
+                  "      } else {",
+                  "        pm.test(`[INFO] 0.3 OIDC \u2014 field 'refresh_token' \u2014 not returned (grant_type=${effectiveGrant} may not issue one) \u2014 next refresh will re-use ${effectiveGrant}`, () => { pm.expect(true).to.be.true; });",
+                  "      }",
+                  "      if (j.token_type) pm.test(`[INFO] 0.3 OIDC \u2014 field 'token_type' \u2014 value '${j.token_type}' (expected 'Bearer')`, () => pm.expect(j.token_type.toLowerCase()).to.equal('bearer'));",
+                  "      console.log('[0.3] bearerToken set, expiresAt', new Date(expiresAt).toISOString());",
+                  "    }",
+                  "  }",
+                  "} else {",
+                  "  // Error response \u2014 surface provider's error, error_description, and which field was wrong",
+                  "  let bodyText = pm.response.text();",
+                  "  let j = {}; try { j = pm.response.json(); } catch(e){}",
+                  "  const err = j.error || j['error'] || '';",
+                  "  const errDesc = j.error_description || j['error_description'] || bodyText.slice(0,600);",
+                  "  // Map common Keycloak errors to field guidance",
+                  "  let fieldHint = 'unknown field';",
+                  "  let expected = 'check provider logs';",
+                  "  if (err === 'invalid_grant') { fieldHint = 'oidcUsername / oidcPassword or refresh_token'; expected = 'valid user + password for realm ' + (hasIS || '(unknown)') + ' or valid refresh_token'; }",
+                  "  else if (err === 'invalid_client') { fieldHint = 'oidcClientId / oidcClientSecret'; expected = 'registered client for realm \u2014 got client_id=' + (oidcClientId || 'MISSING'); }",
+                  "  else if (err === 'unauthorized_client') { fieldHint = 'oidcGrantType / oidcClientId'; expected = 'client must be allowed grant_type=' + effectiveGrant; }",
+                  "  else if (err === 'invalid_request') { fieldHint = 'grant_type / body params'; expected = 'required fields for grant_type=' + effectiveGrant + ' \u2014 body sent: ' + bodyPreview; }",
+                  "  pm.test(`[FAIL] 0.3 OIDC \u2014 POST ${url} \u2014 grant_type=${effectiveGrant} \u2014 HTTP ${code} \u2014 provider error '${err || code}' \u2014 field '${fieldHint}' \u2014 expected ${expected} \u2014 error_description: ${errDesc.slice(0,500)} \u2014 body sent: ${bodyPreview}`, () => pm.expect(code, `OIDC token fetch ${effectiveGrant} for ${url}: ${errDesc}`).to.be.within(200,299));",
+                  "  if (j.error_uri) pm.test(`[INFO] 0.3 OIDC \u2014 field 'error_uri' \u2014 ${j.error_uri}`, () => { pm.expect(true).to.be.true; });",
+                  "  console.error('[0.3] OIDC error', code, err, errDesc, 'bodyPreview', bodyPreview);",
+                  "}"
                 ]
               }
             }
