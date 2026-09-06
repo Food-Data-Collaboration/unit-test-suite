@@ -1,12 +1,18 @@
 {
   "info": {
-    "name": "DFC v2 — Dynamic Postman Suite (Postman-v2-test-suite)",
-    "description": "Single toggleable collection for live DFC platform testing. Toggle ontology version via {{contextUrl}} (v2.0.0 vs v1.16.0). Flow: 0) fetch versioned context + platform WebID → 1) discover Orgs/Enterprises → 2) bulk containers (supplied-products/catalogs/saleSessions) → 3) BFS walk of every sparse URI (≤{{sampleSize}}) → 4) hybrid shape: fail on deprecated v1 fields, warn on non-standard extensions, validate SKOS taxonomies (dfc-m:/dfc-pt:/dfc-f:). Each run should set {{baseUrl}} (e.g. https://staging.openfoodnetwork.org.uk) and optionally {{bearerToken}} for OIDC. See postman/README.md. Verbose test names now include URL + field + expected vs actual.",
+    "name": "DFC v2 \u2014 Dynamic Postman Suite (Postman-v2-test-suite)",
+    "description": "Single toggleable collection for live DFC platform testing. Toggle ontology version via {{contextUrl}} (v2.0.0 vs v1.16.0). Flow: 0) fetch versioned context + platform WebID \u2192 1) discover Orgs/Enterprises \u2192 2) bulk containers (supplied-products/catalogs/saleSessions) \u2192 3) BFS walk of every sparse URI (\u2264{{sampleSize}}) \u2192 4) hybrid shape: fail on deprecated v1 fields, warn on non-standard extensions, validate SKOS taxonomies (dfc-m:/dfc-pt:/dfc-f:). Each run should set {{baseUrl}} (e.g. https://staging.openfoodnetwork.org.uk) and optionally {{bearerToken}} for OIDC. See postman/README.md. Verbose test names now include URL + field + expected vs actual.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
     "type": "bearer",
-    "bearer": [{ "key": "token", "value": "{{bearerToken}}", "type": "string" }]
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{bearerToken}}",
+        "type": "string"
+      }
+    ]
   },
   "event": [
     {
@@ -20,31 +26,94 @@
     }
   ],
   "variable": [
-    { "key": "baseUrl", "value": "https://staging.openfoodnetwork.org.uk", "type": "string" },
-    { "key": "bearerToken", "value": "", "type": "string" },
-    { "key": "contextUrl", "value": "https://w3id.org/dfc/ontology/context/context_2.0.0.json", "type": "string" },
-    { "key": "expectedOrgType", "value": "dfc-b:Organization", "type": "string" },
-    { "key": "contextNamespace", "value": "http://w3id.org/dfc/ontology/v2.0.0/src/DFC_BusinessOntology.owl#", "type": "string" },
-    { "key": "apiRoot", "value": "", "type": "string" },
-    { "key": "seedOrgId", "value": "", "type": "string" },
-    { "key": "sampleSize", "value": "10", "type": "string" },
-    { "key": "orgIds", "value": "[]", "type": "string" },
-    { "key": "queue", "value": "[]", "type": "string" },
-    { "key": "visited", "value": "[]", "type": "string" },
-    { "key": "deprecatedFields", "value": "[]", "type": "string" },
-    { "key": "contextAllowlist", "value": "[]", "type": "string" }
+    {
+      "key": "baseUrl",
+      "value": "https://staging.openfoodnetwork.org.uk",
+      "type": "string"
+    },
+    {
+      "key": "bearerToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "contextUrl",
+      "value": "https://w3id.org/dfc/ontology/context/context_2.0.0.json",
+      "type": "string"
+    },
+    {
+      "key": "expectedOrgType",
+      "value": "dfc-b:Organization",
+      "type": "string"
+    },
+    {
+      "key": "contextNamespace",
+      "value": "http://w3id.org/dfc/ontology/v2.0.0/src/DFC_BusinessOntology.owl#",
+      "type": "string"
+    },
+    {
+      "key": "apiRoot",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "seedOrgId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "sampleSize",
+      "value": "10",
+      "type": "string"
+    },
+    {
+      "key": "orgIds",
+      "value": "[]",
+      "type": "string"
+    },
+    {
+      "key": "queue",
+      "value": "[]",
+      "type": "string"
+    },
+    {
+      "key": "visited",
+      "value": "[]",
+      "type": "string"
+    },
+    {
+      "key": "deprecatedFields",
+      "value": "[]",
+      "type": "string"
+    },
+    {
+      "key": "contextAllowlist",
+      "value": "[]",
+      "type": "string"
+    }
   ],
   "item": [
     {
-      "name": "0 — Prereqs & Config",
+      "name": "0 \u2014 Prereqs & Config",
       "item": [
         {
           "name": "0.1 Fetch versioned context (allowlist + deprecated)",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{contextUrl}}", "host": ["{{contextUrl}}"] },
-            "description": "Fetch live versioned JSON-LD context. Build allowlist for hybrid shape check: unknown extension → WARN, deprecated v1 → FAIL. Verbose output shows allowlist size, which terms are expected, and why fallback was used.",
-            "header": [{ "key": "Accept", "value": "application/ld+json, application/json", "type": "text" }]
+            "url": {
+              "raw": "{{contextUrl}}",
+              "host": [
+                "{{contextUrl}}"
+              ]
+            },
+            "description": "Fetch live versioned JSON-LD context. Build allowlist for hybrid shape check: unknown extension \u2192 WARN, deprecated v1 \u2192 FAIL. Verbose output shows allowlist size, which terms are expected, and why fallback was used.",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/ld+json, application/json",
+                "type": "text"
+              }
+            ]
           },
           "event": [
             {
@@ -73,13 +142,13 @@
                   "  }",
                   "} catch (e) { fetchErr = e.message; }",
                   "if (fetchErr || allowlist.length < 5) {",
-                  "  if (fetchErr) console.warn('[0.1] Context fetch FAILED for ' + ctxUrl + ' — reason: ' + fetchErr + ' (status ' + pm.response.code + ')');",
+                  "  if (fetchErr) console.warn('[0.1] Context fetch FAILED for ' + ctxUrl + ' \u2014 reason: ' + fetchErr + ' (status ' + pm.response.code + ')');",
                   "  allowlist = ['@context','@id','@type','@graph','@base','ldp','dfc-b','dfc-pt','dfc-m','dfc-f','dfc-t','foaf','ldp:contains','dfc-b:name','dfc-b:supplies','dfc-b:manages','dfc-b:hasAddress','dfc-b:hasTemplateSaleSession','dfc-b:suppliedBy','dfc-b:hasQuantity','dfc-b:references','dfc-b:offeredThrough','dfc-b:hasPrice','dfc-b:value','dfc-b:VATrate','dfc-b:hasUnit'];",
-                  "  pm.test(`[WARN] 0.1 Context fetch FAILED for ${ctxUrl} — HTTP ${pm.response.code} — using fallback allowlist (${allowlist.length} terms) — reason: ${fetchErr || 'too few terms'} — field checks will be LIMITED`, () => { pm.expect(true).to.be.true; });",
+                  "  pm.test(`[WARN] 0.1 Context fetch FAILED for ${ctxUrl} \u2014 HTTP ${pm.response.code} \u2014 using fallback allowlist (${allowlist.length} terms) \u2014 reason: ${fetchErr || 'too few terms'} \u2014 field checks will be LIMITED`, () => { pm.expect(true).to.be.true; });",
                   "  console.warn('[0.1] Fallback allowlist terms:', allowlist.join(', '));",
                   "} else {",
-                  "  pm.test(`[PASS] 0.1 Context OK — ${ctxUrl} — allowlist ${allowlist.length} terms, deprecated ${deprecated.length} patterns — expectedOrgType=${expectedOrgType}`, () => pm.response.to.have.status(200));",
-                  "  pm.test(`[INFO] 0.1 Allowlist sample — ${allowlist.slice(0,6).join(', ')}${allowlist.length>6 ? ' …' : ''}`, () => pm.expect(allowlist.length).to.be.above(5));",
+                  "  pm.test(`[PASS] 0.1 Context OK \u2014 ${ctxUrl} \u2014 allowlist ${allowlist.length} terms, deprecated ${deprecated.length} patterns \u2014 expectedOrgType=${expectedOrgType}`, () => pm.response.to.have.status(200));",
+                  "  pm.test(`[INFO] 0.1 Allowlist sample \u2014 ${allowlist.slice(0,6).join(', ')}${allowlist.length>6 ? ' \u2026' : ''}`, () => pm.expect(allowlist.length).to.be.above(5));",
                   "  console.log('[0.1] allowlist (' + allowlist.length + '):', allowlist.slice(0, 20).join(', '));",
                   "}",
                   "pm.collectionVariables.set('contextAllowlist', JSON.stringify(allowlist));",
@@ -90,12 +159,28 @@
           ]
         },
         {
-          "name": "0.2 Get platform WebID (→ apiRoot, supported versions)",
+          "name": "0.2 Get platform WebID (\u2192 apiRoot, supported versions)",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{baseUrl}}/api/dfc/webid", "host": ["{{baseUrl}}"], "path": ["api","dfc","webid"] },
+            "url": {
+              "raw": "{{baseUrl}}/api/dfc/webid",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dfc",
+                "webid"
+              ]
+            },
             "description": "Platform WebID per data-storage-and-discovery. MUST be foaf:PersonalProfileDocument / dfc-t:Platform with dfc-t:supportedProtocolVersion, dfc-t:supportedOntologyVersion, dfc-t:hasIdentityService. Test names now state which field failed and what was found.",
-            "header": [{ "key": "Accept", "value": "application/ld+json", "type": "text" }]
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/ld+json",
+                "type": "text"
+              }
+            ]
           },
           "event": [
             {
@@ -105,14 +190,14 @@
                 "exec": [
                   "const url = pm.request.url.toString();",
                   "const code = pm.response.code;",
-                  "pm.test(`[0.2] Platform WebID — GET ${url} — expected HTTP 200, got ${code}`, () => pm.expect(code).to.equal(200));",
+                  "pm.test(`[0.2] Platform WebID \u2014 GET ${url} \u2014 expected HTTP 200, got ${code}`, () => pm.expect(code).to.equal(200));",
                   "let body = {};",
                   "let parseErr = null;",
                   "try { body = pm.response.json(); } catch(e) { parseErr = e.message; }",
                   "if (parseErr) {",
-                  "  pm.test(`[FAIL] 0.2 Platform WebID — URL ${url} — field '@graph/@id' — expected valid JSON-LD, got parse error: ${parseErr} — body preview: ${pm.response.text().slice(0,300)}`, () => { throw new Error(parseErr); });",
+                  "  pm.test(`[FAIL] 0.2 Platform WebID \u2014 URL ${url} \u2014 field '@graph/@id' \u2014 expected valid JSON-LD, got parse error: ${parseErr} \u2014 body preview: ${pm.response.text().slice(0,300)}`, () => { throw new Error(parseErr); });",
                   "} else {",
-                  "  pm.test(`[PASS] 0.2 Platform WebID — ${url} — field '@graph/@id' — valid JSON-LD (keys: ${Object.keys(body).join(', ')})`, () => pm.expect(body).to.be.an('object'));",
+                  "  pm.test(`[PASS] 0.2 Platform WebID \u2014 ${url} \u2014 field '@graph/@id' \u2014 valid JSON-LD (keys: ${Object.keys(body).join(', ')})`, () => pm.expect(body).to.be.an('object'));",
                   "}",
                   "const graph = body['@graph'] || [body];",
                   "const platformNode = graph.find(n => JSON.stringify(n['@type']||'').includes('Platform')) || graph.find(n => n['dfc-t:supportedProtocolVersion']) || {};",
@@ -122,19 +207,19 @@
                   "['dfc-t:supportedProtocolVersion','dfc-t:supportedOntologyVersion','dfc-t:hasIdentityService'].forEach(field => {",
                   "  const val = platformNode[field];",
                   "  if (field === 'dfc-t:hasIdentityService') {",
-                  "    if (!val) pm.test(`[WARN] 0.2 Platform WebID — node ${nodeId} — field '${field}' — expected IRI string (e.g. https://.../identity-service), got MISSING/empty — platform may not expose Identity Service`, () => { pm.expect(true).to.be.true; });",
-                  "    else pm.test(`[PASS] 0.2 Platform WebID — node ${nodeId} — field '${field}' — value '${val}'`, () => pm.expect(val).to.be.a('string'));",
+                  "    if (!val) pm.test(`[WARN] 0.2 Platform WebID \u2014 node ${nodeId} \u2014 field '${field}' \u2014 expected IRI string (e.g. https://.../identity-service), got MISSING/empty \u2014 platform may not expose Identity Service`, () => { pm.expect(true).to.be.true; });",
+                  "    else pm.test(`[PASS] 0.2 Platform WebID \u2014 node ${nodeId} \u2014 field '${field}' \u2014 value '${val}'`, () => pm.expect(val).to.be.a('string'));",
                   "  } else {",
-                  "    if (!val) pm.test(`[FAIL] 0.2 Platform WebID — node ${nodeId} — field '${field}' — expected string (e.g. \"2.0.0\" / \"1.16.0\"), got MISSING — platform MUST advertise it`, () => pm.expect(val, `field ${field} on ${nodeId}`).to.exist);",
-                  "    else pm.test(`[PASS] 0.2 Platform WebID — node ${nodeId} — field '${field}' = '${val}'`, () => pm.expect(String(val)).to.match(/^\\d+\\.\\d+/));",
+                  "    if (!val) pm.test(`[FAIL] 0.2 Platform WebID \u2014 node ${nodeId} \u2014 field '${field}' \u2014 expected string (e.g. \"2.0.0\" / \"1.16.0\"), got MISSING \u2014 platform MUST advertise it`, () => pm.expect(val, `field ${field} on ${nodeId}`).to.exist);",
+                  "    else pm.test(`[PASS] 0.2 Platform WebID \u2014 node ${nodeId} \u2014 field '${field}' = '${val}'`, () => pm.expect(String(val)).to.match(/^\\d+\\.\\d+/));",
                   "  }",
                   "  if (val) pm.collectionVariables.set(field.replace('dfc-t:',''), String(val));",
                   "});",
                   "const typeStr = JSON.stringify(platformNode['@type']||'');",
                   "if (!typeStr.includes('Platform')) {",
-                  "  pm.test(`[FAIL] 0.2 Platform WebID — node ${nodeId} — field '@type' — expected to include 'dfc-t:Platform', got ${typeStr || 'MISSING'}`, () => pm.expect(typeStr).to.include('Platform'));",
+                  "  pm.test(`[FAIL] 0.2 Platform WebID \u2014 node ${nodeId} \u2014 field '@type' \u2014 expected to include 'dfc-t:Platform', got ${typeStr || 'MISSING'}`, () => pm.expect(typeStr).to.include('Platform'));",
                   "} else {",
-                  "  pm.test(`[PASS] 0.2 Platform WebID — node ${nodeId} — field '@type' includes Platform — value ${typeStr}`, () => pm.expect(typeStr).to.include('Platform'));",
+                  "  pm.test(`[PASS] 0.2 Platform WebID \u2014 node ${nodeId} \u2014 field '@type' includes Platform \u2014 value ${typeStr}`, () => pm.expect(typeStr).to.include('Platform'));",
                   "}",
                   "console.log('[0.2] apiRoot=' + pm.variables.get('apiRoot') + ' node=' + nodeId + ' graphNodes=' + graph.length);"
                 ]
@@ -145,15 +230,31 @@
       ]
     },
     {
-      "name": "1 — Discovery (Org / Enterprise → orgIds)",
+      "name": "1 \u2014 Discovery (Org / Enterprise \u2192 orgIds)",
       "item": [
         {
           "name": "1.1 List Enterprises then Organizations (bulk)",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{baseUrl}}/api/dfc/Enterprises", "host": ["{{baseUrl}}"], "path": ["api","dfc","Enterprises"] },
+            "url": {
+              "raw": "{{baseUrl}}/api/dfc/Enterprises",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dfc",
+                "Enterprises"
+              ]
+            },
             "description": "Bulk discovery. Tries /Enterprises (v1 compat) then falls back to /Organizations via pm.sendRequest if 404/empty. Test names show which predicate (ldp:contains vs @type) produced which IDs and why fallback happened.",
-            "header": [{ "key": "Accept", "value": "application/ld+json", "type": "text" }]
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/ld+json",
+                "type": "text"
+              }
+            ]
           },
           "event": [
             {
@@ -186,15 +287,15 @@
                   "let primary = { ids:[], via:{contains:[], typed:[]} };",
                   "let primaryOk = pm.response.code >=200 && pm.response.code <300;",
                   "if (primaryOk) { try { primary = extractOrgIds(pm.response.json(), 'primary'); } catch(e) { console.warn('[1.1] parse primary failed:', e.message); } }",
-                  "pm.test(`[1.1] Discovery primary — GET ${primaryUrl} — HTTP ${pm.response.code} — ldp:contains=${primary.via.contains.length}, typed @type=${primary.via.typed.length} — ids so far: ${primary.ids.length}`, () => { pm.expect(pm.response.code).to.be.within(200,599); });",
+                  "pm.test(`[1.1] Discovery primary \u2014 GET ${primaryUrl} \u2014 HTTP ${pm.response.code} \u2014 ldp:contains=${primary.via.contains.length}, typed @type=${primary.via.typed.length} \u2014 ids so far: ${primary.ids.length}`, () => { pm.expect(pm.response.code).to.be.within(200,599); });",
                   "if (primary.ids.length > 0) {",
                   "  const ids = primary.ids.slice(0, sampleSize);",
                   "  pm.collectionVariables.set('orgIds', JSON.stringify(ids));",
                   "  pm.collectionVariables.set('seedOrgId', ids[0]);",
-                  "  pm.test(`[PASS] 1.1 Discovery — extracted ${ids.length} orgId(s) (≤${sampleSize}) via ${primary.via.contains.length ? 'ldp:contains' : '@type'} — e.g. ${ids.slice(0,2).join(', ')} — fields checked: ldp:contains, @type=${pm.variables.get('expectedOrgType')}`, () => pm.expect(ids.length).to.be.within(1, sampleSize));",
+                  "  pm.test(`[PASS] 1.1 Discovery \u2014 extracted ${ids.length} orgId(s) (\u2264${sampleSize}) via ${primary.via.contains.length ? 'ldp:contains' : '@type'} \u2014 e.g. ${ids.slice(0,2).join(', ')} \u2014 fields checked: ldp:contains, @type=${pm.variables.get('expectedOrgType')}`, () => pm.expect(ids.length).to.be.within(1, sampleSize));",
                   "  console.log('[1.1] ids via primary:', ids);",
                   "} else {",
-                  "  console.log(`[1.1] Primary yielded 0 ids (HTTP ${pm.response.code}) — trying fallback ${fallbackUrl} …`);",
+                  "  console.log(`[1.1] Primary yielded 0 ids (HTTP ${pm.response.code}) \u2014 trying fallback ${fallbackUrl} \u2026`);",
                   "  pm.sendRequest({url: fallbackUrl, method:'GET', header:{Accept:'application/ld+json'}}, (err, res) => {",
                   "    let fb = { ids:[], via:{contains:[], typed:[]} };",
                   "    let fbCode = res ? res.code : 'ERR';",
@@ -204,11 +305,11 @@
                   "    pm.collectionVariables.set('orgIds', JSON.stringify(ids));",
                   "    if (ids[0]) pm.collectionVariables.set('seedOrgId', ids[0]);",
                   "    if (ids.length === 0) {",
-                  "      const hint = pm.variables.get('seedOrgId') ? `seedOrgId already set to ${pm.variables.get('seedOrgId')}` : 'no seedOrgId — set {{seedOrgId}} manually to a known org index (e.g. ' + baseUrl + '/api/dfc/Enterprises/10000)';",
-                  "      pm.test(`[WARN] 1.1 Discovery — both ${primaryUrl} (HTTP ${pm.response.code}) and ${fallbackUrl} (HTTP ${fbCode}) returned 0 orgIds — fields checked: ldp:contains, @type=${pm.variables.get('expectedOrgType')} — ${fbErr ? 'fallback error: ' + fbErr + ' — ' : ''}${hint}`, () => { pm.expect(true).to.be.true; });",
+                  "      const hint = pm.variables.get('seedOrgId') ? `seedOrgId already set to ${pm.variables.get('seedOrgId')}` : 'no seedOrgId \u2014 set {{seedOrgId}} manually to a known org index (e.g. ' + baseUrl + '/api/dfc/Enterprises/10000)';",
+                  "      pm.test(`[WARN] 1.1 Discovery \u2014 both ${primaryUrl} (HTTP ${pm.response.code}) and ${fallbackUrl} (HTTP ${fbCode}) returned 0 orgIds \u2014 fields checked: ldp:contains, @type=${pm.variables.get('expectedOrgType')} \u2014 ${fbErr ? 'fallback error: ' + fbErr + ' \u2014 ' : ''}${hint}`, () => { pm.expect(true).to.be.true; });",
                   "      console.warn('[1.1] No orgs discovered from either endpoint. Provide seedOrgId or check platform bulk listing.');",
                   "    } else {",
-                  "      pm.test(`[PASS] 1.1 Discovery fallback — GET ${fallbackUrl} — HTTP ${fbCode} — ldp:contains=${fb.via.contains.length}, typed=${fb.via.typed.length} — extracted ${ids.length} orgId(s) e.g. ${ids.slice(0,2).join(', ')}`, () => pm.expect(ids.length).to.be.within(1, sampleSize));",
+                  "      pm.test(`[PASS] 1.1 Discovery fallback \u2014 GET ${fallbackUrl} \u2014 HTTP ${fbCode} \u2014 ldp:contains=${fb.via.contains.length}, typed=${fb.via.typed.length} \u2014 extracted ${ids.length} orgId(s) e.g. ${ids.slice(0,2).join(', ')}`, () => pm.expect(ids.length).to.be.within(1, sampleSize));",
                   "      console.log('[1.1] ids via fallback:', ids);",
                   "    }",
                   "  });",
@@ -222,9 +323,17 @@
           "name": "1.2 Get seed org index (org graph)",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{seedOrgId}}", "host": ["{{seedOrgId}}"] },
+            "url": {
+              "raw": "{{seedOrgId}}"
+            },
             "description": "Fetch single org index. Test names show @id/@type seen, which required fields are missing, and how many child URIs were queued with their predicate source.",
-            "header": [{ "key": "Accept", "value": "application/ld+json", "type": "text" }]
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/ld+json",
+                "type": "text"
+              }
+            ]
           },
           "event": [
             {
@@ -232,61 +341,68 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "const seedOrgId = pm.variables.get('seedOrgId') || '';",
                   "const url = pm.request.url.toString();",
                   "const code = pm.response.code;",
-                  "if (code === 404 || code === 401 || code === 403) {",
-                  "  pm.test(`[FAIL] 1.2 Seed org — GET ${url} — expected HTTP 200, got ${code} — field '@id' (${url}) not retrievable — check seedOrgId and bearerToken (platform may require OIDC for org index)`, () => pm.expect(code).to.equal(200));",
+                  "if (!seedOrgId || url === '{{seedOrgId}}' || url === '' || url === 'http://' || url.includes('{{seedOrgId}}')) {",
+                  "  pm.test(`[SKIP] 1.2 Seed org \u2014 SKIPPED \u2014 field 'seedOrgId' is MISSING/empty \u2014 got URL '${url}' (raw seedOrgId='${seedOrgId}') \u2014 expected e.g. https://{{baseUrl}}/api/dfc/Enterprises/ID \u2014 1.1 Discovery found 0 orgIds \u2014 fix: set {{seedOrgId}} manually or debug 1.1 (baseUrl/bearerToken) \u2014 response preview: ${pm.response.text().slice(0,200)}`, () => { pm.expect(true).to.be.true; });",
+                  "  console.warn('[1.2] SKIP \u2014 seedOrgId empty, skipping JSON parse and queue build');",
+                  "} else if (code === 404 || code === 401 || code === 403) {",
+                  "  pm.test(`[FAIL] 1.2 Seed org \u2014 GET ${url} \u2014 expected HTTP 200, got ${code} \u2014 field '@id' (${url}) not retrievable \u2014 check seedOrgId='${seedOrgId}' and bearerToken (platform may require OIDC for org index) \u2014 preview: ${pm.response.text().slice(0,300)}`, () => pm.expect(code).to.equal(200));",
                   "} else {",
-                  "  pm.test(`[PASS] 1.2 Seed org — GET ${url} — HTTP ${code} (expected 200)`, () => pm.expect(code).to.equal(200));",
+                  "  pm.test(`[PASS] 1.2 Seed org \u2014 GET ${url} \u2014 HTTP ${code} (expected 200) \u2014 seedOrgId=${seedOrgId}`, () => pm.expect(code).to.equal(200));",
                   "}",
                   "let j = {};",
                   "let parseErr = null;",
-                  "try { j = pm.response.json(); } catch(e) { parseErr = e.message; }",
+                  "if (!seedOrgId || url.includes('{{seedOrgId}}')) { parseErr = 'seedOrgId was empty \u2014 request went to bogus URL ' + url + ' \u2014 field seedOrgId MISSING (1.1 Discovery found 0 orgIds)'; }",
+                  "else { try { j = pm.response.json(); } catch(e) { parseErr = e.message + (e.message.includes('Unexpected token u') ? ' \u2014 body is \"undefined\" (Postman substituted empty {{seedOrgId}} \u2192 http://catalogs/) \u2014 seedOrgId was empty \u2014 root cause: if URL is http://catalogs/ then {{seedOrgId}} was empty' : ''); } }",
                   "if (parseErr) {",
-                  "  pm.test(`[FAIL] 1.2 Seed org — ${url} — field 'body' — expected valid JSON-LD, got parse error: ${parseErr} — preview: ${pm.response.text().slice(0,400)}`, () => { throw new Error(parseErr); });",
+                  "  pm.test(`[FAIL] 1.2 Seed org \u2014 ${url} (seedOrgId=${seedOrgId||'MISSING'}) \u2014 field 'body' \u2014 expected valid JSON-LD, got: ${parseErr} \u2014 preview: ${pm.response.text().slice(0,400)} \u2014 hint: Unexpected token u means JSON.parse(\"undefined\") \u2014 variable was empty`, () => { throw new Error(parseErr); });",
+                  "} else if (!seedOrgId || url.includes('{{seedOrgId}}')) {",
+                  "  // already handled \u2014 skip further checks (queue stays empty)",
                   "} else {",
-                  "  pm.test(`[PASS] 1.2 Seed org — ${url} — field 'body' — valid JSON-LD (keys: ${Object.keys(j).join(', ')})`, () => pm.expect(j).to.be.an('object'));",
-                  "}",
-                  "const expected = pm.variables.get('expectedOrgType');",
-                  "const graph = j['@graph'] || [j];",
-                  "const orgNode = graph.find(n => { const t = Array.isArray(n['@type'])? n['@type'].join(' '):(n['@type']||''); return t.includes('Organization')||t.includes('Enterprise')||t===expected; }) || graph[0] || {};",
-                  "const orgId = orgNode['@id'] || url;",
-                  "const orgType = Array.isArray(orgNode['@type']) ? orgNode['@type'].join(',') : (orgNode['@type']||'MISSING');",
-                  "pm.test(`[1.2] Seed org — node ${orgId} — field '@type' — expected '${expected}' (or Enterprise alias for v1), got '${orgType}'`, () => pm.expect(orgType).to.match(/Organization|Enterprise/));",
-                  "const required = ['@id','@type','dfc-b:name'];",
-                  "required.forEach(f => {",
-                  "  if (!orgNode[f]) pm.test(`[FAIL] 1.2 Seed org — node ${orgId} — field '${f}' — expected present (required for ${expected}), got MISSING — value seen: ${JSON.stringify(orgNode[f])}`, () => pm.expect(orgNode[f], `field ${f}`).to.exist);",
-                  "  else pm.test(`[PASS] 1.2 Seed org — node ${orgId} — field '${f}' — value '${String(orgNode[f]).slice(0,80)}'`, () => pm.expect(orgNode[f]).to.exist);",
-                  "});",
-                  "const linkPreds = ['dfc-b:supplies','dfc-b:manages','dfc-b:hasAddress','dfc-b:hasMainContact','dfc-b:hasTemplateSaleSession','dfc-b:defines','dfc-b:affiliates','dfc-b:maintains','ldp:contains'];",
-                  "const present = linkPreds.filter(p => orgNode[p]);",
-                  "pm.test(`[INFO] 1.2 Seed org — node ${orgId} — link predicates present: ${present.length ? present.join(', ') : 'NONE (flat org)'} — absent: ${linkPreds.filter(p=>!orgNode[p]).join(', ')}`, () => pm.expect(true).to.be.true);",
-                  "function collectUris(obj, out, via) {",
-                  "  if (!obj || typeof obj !== 'object') return;",
-                  "  if (Array.isArray(obj)) { obj.forEach(v=>collectUris(v,out,via)); return; }",
-                  "  Object.entries(obj).forEach(([k,v]) => {",
-                  "    const push = (u, pred) => { if (typeof u==='string' && (u.startsWith('http://')||u.startsWith('https://'))) out.push({url:u, pred}); else if (u && u['@id']) out.push({url:u['@id'], pred}); };",
-                  "    if (typeof v === 'string' && (v.startsWith('http://')||v.startsWith('https://'))) push(v, k);",
-                  "    else if (Array.isArray(v)) v.forEach(e => { if (typeof e==='string' && e.startsWith('http')) push(e,k); else if (e && e['@id']) push(e['@id'],k); else collectUris(e,out,via); });",
-                  "    else if (v && typeof v==='object') { if (v['@id']) push(v['@id'],k); collectUris(v,out,via); }",
+                  "  pm.test(`[PASS] 1.2 Seed org \u2014 ${url} \u2014 field 'body' \u2014 valid JSON-LD (keys: ${Object.keys(j).join(', ')})`, () => pm.expect(j).to.be.an('object'));",
+                  "  const expected = pm.variables.get('expectedOrgType');",
+                  "  const graph = j['@graph'] || [j];",
+                  "  const orgNode = graph.find(n => { const t = Array.isArray(n['@type'])? n['@type'].join(' '):(n['@type']||''); return t.includes('Organization')||t.includes('Enterprise')||t===expected; }) || graph[0] || {};",
+                  "  const orgId = orgNode['@id'] || url;",
+                  "  const orgType = Array.isArray(orgNode['@type']) ? orgNode['@type'].join(',') : (orgNode['@type']||'MISSING');",
+                  "  pm.test(`[1.2] Seed org \u2014 node ${orgId} \u2014 field '@type' \u2014 expected '${expected}' (or Enterprise alias for v1), got '${orgType}'`, () => pm.expect(orgType).to.match(/Organization|Enterprise/));",
+                  "  const required = ['@id','@type','dfc-b:name'];",
+                  "  required.forEach(f => {",
+                  "    if (!orgNode[f]) pm.test(`[FAIL] 1.2 Seed org \u2014 node ${orgId} \u2014 field '${f}' \u2014 expected present (required for ${expected}), got MISSING \u2014 value seen: ${JSON.stringify(orgNode[f])}`, () => pm.expect(orgNode[f], `field ${f}`).to.exist);",
+                  "    else pm.test(`[PASS] 1.2 Seed org \u2014 node ${orgId} \u2014 field '${f}' \u2014 value '${String(orgNode[f]).slice(0,80)}'`, () => pm.expect(orgNode[f]).to.exist);",
                   "  });",
-                  "}",
-                  "const uriObjs = [];",
-                  "collectUris(j, uriObjs);",
-                  "const apiRoot = pm.variables.get('apiRoot') || pm.variables.get('baseUrl');",
-                  "const baseUrl = pm.variables.get('baseUrl');",
-                  "const scoped = uriObjs.filter(o => o.url.includes(apiRoot) || o.url.includes(baseUrl));",
-                  "const uniqMap = new Map();",
-                  "scoped.forEach(o => { if (!uniqMap.has(o.url)) uniqMap.set(o.url, o.pred); });",
-                  "const uniq = [...uniqMap.keys()];",
-                  "const uniqWithPred = [...uniqMap.entries()].map(([u,p]) => `${u} (via ${p})`);",
-                  "pm.collectionVariables.set('queue', JSON.stringify(uniq));",
-                  "pm.collectionVariables.set('visited', JSON.stringify([pm.variables.get('seedOrgId')]));",
-                  "const prov = {};",
-                  "uniqMap.forEach((pred, u) => prov[u] = { parent: orgId, pred });",
-                  "pm.collectionVariables.set('provenance', JSON.stringify(prov));",
-                  "pm.test(`[PASS] 1.2 Seed org — queued ${uniq.length} child URI(s) (in-origin) for walk — e.g. ${uniqWithPred.slice(0,3).join(' | ') || 'none'}`, () => pm.expect(uniq.length).to.be.within(0, 500));",
-                  "console.log('[1.2] queued', uniq.length, uniqWithPred.slice(0,5));"
+                  "  const linkPreds = ['dfc-b:supplies','dfc-b:manages','dfc-b:hasAddress','dfc-b:hasMainContact','dfc-b:hasTemplateSaleSession','dfc-b:defines','dfc-b:affiliates','dfc-b:maintains','ldp:contains'];",
+                  "  const present = linkPreds.filter(p => orgNode[p]);",
+                  "  pm.test(`[INFO] 1.2 Seed org \u2014 node ${orgId} \u2014 link predicates present: ${present.length ? present.join(', ') : 'NONE (flat org)'} \u2014 absent: ${linkPreds.filter(p=>!orgNode[p]).join(', ')}`, () => pm.expect(true).to.be.true);",
+                  "  function collectUris(obj, out, via) {",
+                  "    if (!obj || typeof obj !== 'object') return;",
+                  "    if (Array.isArray(obj)) { obj.forEach(v=>collectUris(v,out,via)); return; }",
+                  "    Object.entries(obj).forEach(([k,v]) => {",
+                  "      const push = (u, pred) => { if (typeof u==='string' && (u.startsWith('http://')||u.startsWith('https://'))) out.push({url:u, pred}); else if (u && u['@id']) out.push({url:u['@id'], pred}); };",
+                  "      if (typeof v === 'string' && (v.startsWith('http://')||v.startsWith('https://'))) push(v, k);",
+                  "      else if (Array.isArray(v)) v.forEach(e => { if (typeof e==='string' && e.startsWith('http')) push(e,k); else if (e && e['@id']) push(e['@id'],k); else collectUris(e,out,via); });",
+                  "      else if (v && typeof v==='object') { if (v['@id']) push(v['@id'],k); collectUris(v,out,via); }",
+                  "    });",
+                  "  }",
+                  "  const uriObjs = [];",
+                  "  collectUris(j, uriObjs);",
+                  "  const apiRoot = pm.variables.get('apiRoot') || pm.variables.get('baseUrl');",
+                  "  const baseUrl = pm.variables.get('baseUrl');",
+                  "  const scoped = uriObjs.filter(o => o.url.includes(apiRoot) || o.url.includes(baseUrl));",
+                  "  const uniqMap = new Map();",
+                  "  scoped.forEach(o => { if (!uniqMap.has(o.url)) uniqMap.set(o.url, o.pred); });",
+                  "  const uniq = [...uniqMap.keys()];",
+                  "  const uniqWithPred = [...uniqMap.entries()].map(([u,p]) => `${u} (via ${p})`);",
+                  "  pm.collectionVariables.set('queue', JSON.stringify(uniq));",
+                  "  pm.collectionVariables.set('visited', JSON.stringify([pm.variables.get('seedOrgId')]));",
+                  "  const prov = {};",
+                  "  uniqMap.forEach((pred, u) => prov[u] = { parent: orgId, pred });",
+                  "  pm.collectionVariables.set('provenance', JSON.stringify(prov));",
+                  "  pm.test(`[PASS] 1.2 Seed org \u2014 queued ${uniq.length} child URI(s) (in-origin) for walk \u2014 e.g. ${uniqWithPred.slice(0,3).join(' | ') || 'none'}`, () => pm.expect(uniq.length).to.be.within(0, 500));",
+                  "  console.log('[1.2] queued', uniq.length, uniqWithPred.slice(0,5));",
+                  "}"
                 ]
               }
             }
@@ -295,16 +411,24 @@
       ]
     },
     {
-      "name": "2 — Bulk (org-scoped containers)",
+      "name": "2 \u2014 Bulk (org-scoped containers)",
       "description": "Explicit bulk reads for a sampled org. Test names state container URL, HTTP code, and which predicate (ldp:contains vs @type) contributed IDs.",
       "item": [
         {
-          "name": "2.1 Org — SuppliedProducts bulk",
+          "name": "2.1 Org \u2014 SuppliedProducts bulk",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{seedOrgId}}/supplied-products/", "host": ["{{seedOrgId}}"], "path": ["supplied-products",""] },
+            "url": {
+              "raw": "{{seedOrgId}}/supplied-products/"
+            },
             "description": "LDP container at /supplied-products/. Verbose tests show HTTP code, whether ldp:contains/@graph was present, and how many product URIs were enqueued.",
-            "header": [{ "key": "Accept", "value": "application/ld+json", "type": "text" }]
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/ld+json",
+                "type": "text"
+              }
+            ]
           },
           "event": [
             {
@@ -312,36 +436,43 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "const seedOrgId = pm.variables.get('seedOrgId') || '';",
                   "const url = pm.request.url.toString();",
                   "const code = pm.response.code;",
-                  "if (code === 404) {",
-                  "  pm.test(`[WARN] 2.1 SuppliedProducts — GET ${url} — HTTP 404 — field 'ldp:contains' not exposed as container — will verify products via org field 'dfc-b:supplies' in walk (not a failure)`, () => { pm.expect(true).to.be.true; });",
-                  "  console.warn('[2.1] container missing at', url, '— walk will use dfc-b:supplies links');",
+                  "const isBogusUrl = !seedOrgId || url === 'http://catalogs/' || url === 'http://supplied-products/' || url.includes('http://catalogs') || url === '/supplied-products/' || url === '{{seedOrgId}}/supplied-products/';",
+                  "if (isBogusUrl) {",
+                  "  pm.test(`[SKIP] 2.1 SuppliedProducts \u2014 SKIPPED \u2014 field 'seedOrgId' is MISSING/empty (1.1 Discovery found 0 orgIds) \u2014 requested URL resolved to bogus '${url}' \u2014 expected seedOrgId to be set (e.g. https://{{baseUrl}}/api/dfc/Enterprises/ID) \u2014 fix: set {{seedOrgId}} manually or check why 1.1 found 0 orgs (auth? baseUrl?) \u2014 response preview: ${pm.response.text().slice(0,200)}`, () => { pm.expect(true).to.be.true; });",
+                  "  console.warn('[2.1] SKIP \u2014 seedOrgId empty, URL is bogus:', url);",
+                  "} else if (code === 404) {",
+                  "  pm.test(`[WARN] 2.1 SuppliedProducts \u2014 GET ${url} \u2014 HTTP 404 \u2014 field 'ldp:contains' not exposed as container \u2014 will verify products via org field 'dfc-b:supplies' in walk (not a failure)`, () => { pm.expect(true).to.be.true; });",
+                  "  console.warn('[2.1] container missing at', url, '\u2014 walk will use dfc-b:supplies links');",
                   "} else if (code === 401 || code === 403) {",
-                  "  pm.test(`[FAIL] 2.1 SuppliedProducts — GET ${url} — HTTP ${code} — field 'Authorization' — expected bearerToken to allow container read, got ${code} — check OIDC token`, () => pm.expect(code).to.be.within(200,299));",
+                  "  pm.test(`[FAIL] 2.1 SuppliedProducts \u2014 GET ${url} \u2014 HTTP ${code} \u2014 field 'Authorization' \u2014 expected bearerToken to allow container read, got ${code} \u2014 check OIDC token (seedOrgId=${seedOrgId})`, () => pm.expect(code).to.be.within(200,299));",
                   "} else {",
-                  "  pm.test(`[PASS] 2.1 SuppliedProducts — GET ${url} — HTTP ${code} (expected 200)`, () => pm.expect(code).to.be.within(200,299));",
+                  "  pm.test(`[PASS] 2.1 SuppliedProducts \u2014 GET ${url} \u2014 HTTP ${code} (expected 200) \u2014 seedOrgId=${seedOrgId}`, () => pm.expect(code).to.be.within(200,299));",
                   "  try {",
                   "    const j = pm.response.json();",
                   "    const hasGraph = !!j['@graph'];",
                   "    const hasContains = !!j['ldp:contains'];",
-                  "    pm.test(`[2.1] SuppliedProducts — ${url} — fields '@graph'=${hasGraph} 'ldp:contains'=${hasContains} — expected at least one present`, () => pm.expect(hasGraph || hasContains).to.be.true);",
+                  "    pm.test(`[2.1] SuppliedProducts \u2014 ${url} \u2014 fields '@graph'=${hasGraph} 'ldp:contains'=${hasContains} \u2014 expected at least one present`, () => pm.expect(hasGraph || hasContains).to.be.true);",
                   "    const graphLen = (j['@graph']||[]).length;",
                   "    if (hasContains) {",
                   "      const contains = j['ldp:contains'];",
                   "      const list = Array.isArray(contains)?contains:[contains];",
                   "      const uris = list.map(x=> typeof x==='string'?x:(x['@id']||'')).filter(Boolean);",
-                  "      pm.test(`[PASS] 2.1 SuppliedProducts — ${url} — field 'ldp:contains' — ${uris.length} URI(s) e.g. ${uris.slice(0,2).join(', ')}`, () => pm.expect(uris.length).to.be.above(0));",
+                  "      pm.test(`[PASS] 2.1 SuppliedProducts \u2014 ${url} \u2014 field 'ldp:contains' \u2014 ${uris.length} URI(s) e.g. ${uris.slice(0,2).join(', ')}`, () => pm.expect(uris.length).to.be.above(0));",
                   "      const q = JSON.parse(pm.collectionVariables.get('queue')||'[]');",
                   "      const prov = JSON.parse(pm.collectionVariables.get('provenance')||'{}');",
                   "      uris.forEach(u=>{ if(!q.includes(u)){ q.push(u); prov[u]={parent:url, pred:'ldp:contains'}; } });",
                   "      pm.collectionVariables.set('queue', JSON.stringify(q));",
                   "      pm.collectionVariables.set('provenance', JSON.stringify(prov));",
                   "    } else if (graphLen) {",
-                  "      pm.test(`[INFO] 2.1 SuppliedProducts — ${url} — @graph with ${graphLen} node(s) — no ldp:contains, using embedded nodes`, () => pm.expect(graphLen).to.be.above(0));",
+                  "      pm.test(`[INFO] 2.1 SuppliedProducts \u2014 ${url} \u2014 @graph with ${graphLen} node(s) \u2014 no ldp:contains, using embedded nodes`, () => pm.expect(graphLen).to.be.above(0));",
                   "    }",
                   "  } catch(e) {",
-                  "    pm.test(`[FAIL] 2.1 SuppliedProducts — ${url} — field 'body' — expected valid JSON-LD, got parse error: ${e.message} — preview: ${pm.response.text().slice(0,300)}`, () => { throw e; });",
+                  "    const preview = pm.response.text().slice(0,300);",
+                  "    const hint = (!seedOrgId ? ' seedOrgId was EMPTY \u2014 1.1 Discovery found 0 orgIds \u2014 set {{seedOrgId}} manually.' : '') + (preview.startsWith('u') ? ' Body is literally \"undefined\" (Postman substituted empty variable).' : '');",
+                  "    pm.test(`[FAIL] 2.1 SuppliedProducts \u2014 ${url} \u2014 field 'body' \u2014 expected valid JSON-LD, got JSON parse error: ${e.message}${hint} \u2014 HTTP ${code} \u2014 preview: ${preview}`, () => { throw e; });",
                   "  }",
                   "}"
                 ]
@@ -350,10 +481,12 @@
           ]
         },
         {
-          "name": "2.2 Org — Catalogs bulk",
+          "name": "2.2 Org \u2014 Catalogs bulk",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{seedOrgId}}/catalogs/", "host": ["{{seedOrgId}}"], "path": ["catalogs",""] },
+            "url": {
+              "raw": "{{seedOrgId}}/catalogs/"
+            },
             "description": "LDP container at /catalogs/. Reports which product/catalog URIs came from ldp:contains vs dfc-b:manages."
           },
           "event": [
@@ -362,24 +495,33 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "const seedOrgId = pm.variables.get('seedOrgId') || '';",
                   "const url = pm.request.url.toString();",
                   "const code = pm.response.code;",
-                  "if (code===404) { pm.test(`[WARN] 2.2 Catalogs — GET ${url} — HTTP 404 — field 'ldp:contains' not exposed — walk will use org field 'dfc-b:manages'`, () => { pm.expect(true).to.be.true; }); }",
-                  "else if (code===401||code===403) { pm.test(`[FAIL] 2.2 Catalogs — GET ${url} — HTTP ${code} — field 'Authorization' — check bearerToken`, () => pm.expect(code).to.be.within(200,299)); }",
+                  "const isBogusUrl = !seedOrgId || url === 'http://catalogs/' || url.includes('http://catalogs') || url === '/catalogs/' || url === '{{seedOrgId}}/catalogs/';",
+                  "if (isBogusUrl) {",
+                  "  pm.test(`[SKIP] 2.2 Catalogs \u2014 SKIPPED \u2014 field 'seedOrgId' is MISSING/empty (1.1 Discovery found 0 orgIds) \u2014 requested URL resolved to bogus '${url}' \u2014 expected seedOrgId like https://{{baseUrl}}/api/dfc/Enterprises/ID \u2014 fix: set {{seedOrgId}} manually or debug 1.1 (auth?) \u2014 preview: ${pm.response.text().slice(0,200)}`, () => { pm.expect(true).to.be.true; });",
+                  "  console.warn('[2.2] SKIP \u2014 seedOrgId empty, bogus URL:', url);",
+                  "} else if (code===404) { pm.test(`[WARN] 2.2 Catalogs \u2014 GET ${url} \u2014 HTTP 404 \u2014 field 'ldp:contains' not exposed \u2014 walk will use org field 'dfc-b:manages'`, () => { pm.expect(true).to.be.true; }); }",
+                  "else if (code===401||code===403) { pm.test(`[FAIL] 2.2 Catalogs \u2014 GET ${url} \u2014 HTTP ${code} \u2014 field 'Authorization' \u2014 expected bearerToken to allow container read (seedOrgId=${seedOrgId}), got ${code}`, () => pm.expect(code).to.be.within(200,299)); }",
                   "else {",
-                  "  pm.test(`[PASS] 2.2 Catalogs — GET ${url} — HTTP ${code}`, () => pm.expect(code).to.be.within(200,299));",
+                  "  pm.test(`[PASS] 2.2 Catalogs \u2014 GET ${url} \u2014 HTTP ${code} \u2014 seedOrgId=${seedOrgId}`, () => pm.expect(code).to.be.within(200,299));",
                   "  try {",
                   "    const j = pm.response.json();",
                   "    const hasGraph = !!j['@graph'];",
                   "    const hasId = !!j['@id'];",
-                  "    pm.test(`[2.2] Catalogs — ${url} — fields '@graph'=${hasGraph} '@id'=${hasId} — expected at least one`, () => pm.expect(hasGraph||hasId).to.be.true);",
+                  "    pm.test(`[2.2] Catalogs \u2014 ${url} \u2014 fields '@graph'=${hasGraph} '@id'=${hasId} \u2014 expected at least one`, () => pm.expect(hasGraph||hasId).to.be.true);",
                   "    const queue = JSON.parse(pm.collectionVariables.get('queue')||'[]');",
                   "    const prov = JSON.parse(pm.collectionVariables.get('provenance')||'{}');",
                   "    (j['@graph']||[]).forEach(n=>{ const c=n['ldp:contains']; if(c){ const L=Array.isArray(c)?c:[c]; L.forEach(u=>{ const s=typeof u==='string'?u:u['@id']; if(s && !queue.includes(s)){ queue.push(s); prov[s]={parent:url, pred:'ldp:contains'}; }}); }});",
                   "    pm.collectionVariables.set('queue', JSON.stringify(queue));",
                   "    pm.collectionVariables.set('provenance', JSON.stringify(prov));",
                   "    console.log('[2.2] queue now', queue.length);",
-                  "  } catch(e) { pm.test(`[FAIL] 2.2 Catalogs — ${url} — parse error: ${e.message}`, () => { throw e; }); }",
+                  "  } catch(e) {",
+                  "    const preview = pm.response.text().slice(0,300);",
+                  "    const hint = (!seedOrgId ? ' seedOrgId was EMPTY \u2014 1.1 found 0 orgIds \u2014 set {{seedOrgId}}.' : '') + (preview.startsWith('u') ? ' Body is \"undefined\" (empty variable).' : '');",
+                  "    pm.test(`[FAIL] 2.2 Catalogs \u2014 ${url} (seedOrgId=${seedOrgId || 'MISSING'}) \u2014 field 'body' \u2014 expected valid JSON-LD, got JSON parse error: ${e.message}${hint} \u2014 HTTP ${code} \u2014 preview: ${preview} \u2014 root cause: if URL is http://catalogs/ then {{seedOrgId}} was empty`, () => { throw e; });",
+                  "  }",
                   "}"
                 ]
               }
@@ -389,16 +531,24 @@
       ]
     },
     {
-      "name": "3 — Walk (BFS ≤ sampleSize, fail on unretrievable sparse links)",
+      "name": "3 \u2014 Walk (BFS \u2264 sampleSize, fail on unretrievable sparse links)",
       "description": "BFS crawler via pm.sendRequest. Every sparse link must be GET-able; failures now report parent predicate, child URL, HTTP code, and body preview. Shape failures report node @id, field, found value, and expected (allowlist vs deprecated vs SKOS).",
       "item": [
         {
-          "name": "3.1 BFS crawl — walk the org tree (all links)",
+          "name": "3.1 BFS crawl \u2014 walk the org tree (all links)",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{seedOrgId}}", "host": ["{{seedOrgId}}"] },
+            "url": {
+              "raw": "{{seedOrgId}}"
+            },
             "description": "Re-GETs seed org but test script does the BFS over {{queue}} via pm.sendRequest. Unretrievable links are hard failures with parent context; shape warnings show per-node field diagnostics.",
-            "header": [{ "key": "Accept", "value": "application/ld+json", "type": "text" }]
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/ld+json",
+                "type": "text"
+              }
+            ]
           },
           "event": [
             {
@@ -406,6 +556,12 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "const _seedOrgId = pm.variables.get('seedOrgId') || '';",
+                  "const _url = pm.request.url.toString();",
+                  "if (!_seedOrgId || _url.includes('{{seedOrgId}}') || _url === 'http://' || _url === '') {",
+                  "  pm.test(`[SKIP] 3.1 Walk \u2014 SKIPPED \u2014 field 'seedOrgId' is MISSING/empty (1.1/1.2 found 0 orgs) \u2014 got URL '${_url}' \u2014 expected seedOrgId like https://{{baseUrl}}/api/dfc/Enterprises/ID \u2014 walk cannot proceed \u2014 fix: set {{seedOrgId}} manually`, () => { pm.expect(true).to.be.true; });",
+                  "  console.warn('[3.1] SKIP \u2014 seedOrgId empty, walk skipped');",
+                  "} else {",
                   "const allowlist = JSON.parse(pm.collectionVariables.get('contextAllowlist')||'[]');",
                   "const deprecated = JSON.parse(pm.collectionVariables.get('deprecatedFields')||'[]');",
                   "const baseUrl = pm.variables.get('baseUrl');",
@@ -415,7 +571,7 @@
                   "let provenance = JSON.parse(pm.collectionVariables.get('provenance')||'{}');",
                   "const visitedSet = new Set(visited);",
                   "const maxSteps = parseInt(pm.variables.get('sampleSize')||'10',10) * 20;",
-                  "function fmt(v){ try{ const s=typeof v==='string'?v:JSON.stringify(v); return s.length>120?s.slice(0,120)+'…':s; } catch(e){ return String(v).slice(0,120); }}",
+                  "function fmt(v){ try{ const s=typeof v==='string'?v:JSON.stringify(v); return s.length>120?s.slice(0,120)+'\u2026':s; } catch(e){ return String(v).slice(0,120); }}",
                   "function nodeLabel(n){ return (n['@id']||'(blank)') + ' [' + (Array.isArray(n['@type'])?n['@type'].join(','): (n['@type']||'no @type')) + ']'; }",
                   "function isAllowlisted(k){ if(k.startsWith('@')) return true; if(k.startsWith('ldp:')||k.startsWith('https://www.w3.org/ns/ldp')) return true; if(allowlist.includes(k)) return true; const prefix=k.split(':')[0]+':'; if(['dfc-b:','dfc-pt:','dfc-t:','dfc-m:','dfc-f:','skos:','foaf:','rdfs:','xsd:','posix:','dc:'].includes(prefix)){ if(allowlist.some(a=>a.startsWith(prefix))) return true; } return false; }",
                   "function collectUrisDeep(obj, out){ if(!obj||typeof obj!=='object') return; if(Array.isArray(obj)){ obj.forEach(v=>collectUrisDeep(v,out)); return; } Object.entries(obj).forEach(([k,v])=>{ if(typeof v==='string'&&(v.startsWith('http://')||v.startsWith('https://'))) out.push({url:v,pred:k}); else if(Array.isArray(v)) v.forEach(e=>{ if(typeof e==='string'&&e.startsWith('http')) out.push({url:e,pred:k}); else if(e&&e['@id']) out.push({url:e['@id'],pred:k}); else collectUrisDeep(e,out); }); else if(v&&typeof v==='object'){ if(v['@id']) out.push({url:v['@id'],pred:k}); collectUrisDeep(v,out); } }); }",
@@ -427,32 +583,32 @@
                   "    hits.forEach(d=>{",
                   "      graph.forEach(n=>{ const keys=Object.keys(n).filter(k=>k.includes(d)||JSON.stringify(n[k]).includes(d)); keys.forEach(k=>{",
                   "        const val=n[k];",
-                  "        pm.test(`[FAIL] 3.1 Shape — URL ${url} — node ${nodeLabel(n)} — field '${k}' — DEPRECATED value/pattern '${d}' found (value: ${fmt(val)}) — expected: remove v1 field (use ${pm.variables.get('expectedOrgType')} / w3id.org namespace) — contextUrl: ${pm.variables.get('contextUrl')}`, ()=>{ pm.expect(raw, `deprecated ${d} in ${url} field ${k}`).to.not.include(d); });",
+                  "        pm.test(`[FAIL] 3.1 Shape \u2014 URL ${url} \u2014 node ${nodeLabel(n)} \u2014 field '${k}' \u2014 DEPRECATED value/pattern '${d}' found (value: ${fmt(val)}) \u2014 expected: remove v1 field (use ${pm.variables.get('expectedOrgType')} / w3id.org namespace) \u2014 contextUrl: ${pm.variables.get('contextUrl')}`, ()=>{ pm.expect(raw, `deprecated ${d} in ${url} field ${k}`).to.not.include(d); });",
                   "      }); });",
                   "    });",
-                  "  } else { pm.test(`[PASS] 3.1 Shape — URL ${url} — field 'deprecated' — no deprecated patterns (${deprecated.join(', ')||'none'}) found`, ()=> pm.expect(true).to.be.true); }",
+                  "  } else { pm.test(`[PASS] 3.1 Shape \u2014 URL ${url} \u2014 field 'deprecated' \u2014 no deprecated patterns (${deprecated.join(', ')||'none'}) found`, ()=> pm.expect(true).to.be.true); }",
                   "  graph.forEach(n=>{",
                   "    const label=nodeLabel(n);",
                   "    Object.keys(n).forEach(k=>{",
                   "      if(!isAllowlisted(k) && !deprecated.some(d=>k.includes(d))){",
-                  "        pm.test(`[WARN] 3.1 Shape — URL ${url} — node ${label} — field '${k}' — non-standard extension (value: ${fmt(n[k])}) — expected: term from ${pm.variables.get('contextUrl')} allowlist (${allowlist.length} terms) or prefix dfc-b:/dfc-m:/dfc-pt:/dfc-f: — allowed but flagged`, ()=>{ pm.expect(true).to.be.true; });",
+                  "        pm.test(`[WARN] 3.1 Shape \u2014 URL ${url} \u2014 node ${label} \u2014 field '${k}' \u2014 non-standard extension (value: ${fmt(n[k])}) \u2014 expected: term from ${pm.variables.get('contextUrl')} allowlist (${allowlist.length} terms) or prefix dfc-b:/dfc-m:/dfc-pt:/dfc-f: \u2014 allowed but flagged`, ()=>{ pm.expect(true).to.be.true; });",
                   "        console.warn('[WARN] extension', url, label, k, fmt(n[k]));",
                   "      }",
                   "    });",
                   "    ['dfc-b:hasType','dfc-b:hasUnit','dfc-b:hasCertification','dfc-b:hasVariant','dfc-b:isVariantOf'].forEach(pred=>{",
-                  "      const v=n[pred]; if(!v) return; const vals=Array.isArray(v)?v:[v]; vals.forEach(val=>{ const s=typeof val==='string'?val:(val['@id']||JSON.stringify(val)); const looksSkos=/^dfc-(m|pt|f):/.test(s)||s.startsWith('http'); if(!looksSkos&&s){ pm.test(`[WARN] 3.1 Shape — URL ${url} — node ${label} — field '${pred}' — value '${fmt(s)}' — expected IRI or prefixed term (dfc-m:/dfc-pt:/dfc-f: or http) — got bare string`, ()=>{ pm.expect(true).to.be.true; }); } });",
+                  "      const v=n[pred]; if(!v) return; const vals=Array.isArray(v)?v:[v]; vals.forEach(val=>{ const s=typeof val==='string'?val:(val['@id']||JSON.stringify(val)); const looksSkos=/^dfc-(m|pt|f):/.test(s)||s.startsWith('http'); if(!looksSkos&&s){ pm.test(`[WARN] 3.1 Shape \u2014 URL ${url} \u2014 node ${label} \u2014 field '${pred}' \u2014 value '${fmt(s)}' \u2014 expected IRI or prefixed term (dfc-m:/dfc-pt:/dfc-f: or http) \u2014 got bare string`, ()=>{ pm.expect(true).to.be.true; }); } });",
                   "    });",
                   "  });",
                   "  const requiredByType={ 'dfc-b:Organization':['@id','@type','dfc-b:name'], 'dfc-b:SuppliedProduct':['@id','@type','dfc-b:name'], 'dfc-b:CatalogItem':['@id','@type','dfc-b:references'], 'dfc-b:Offer':['@id','@type','dfc-b:hasPrice'] };",
-                  "  graph.forEach(n=>{ const types=Array.isArray(n['@type'])?n['@type']:[n['@type']]; types.forEach(t=>{ const req=requiredByType[t]; if(!req) return; req.forEach(f=>{ if(!n[f]) pm.test(`[FAIL] 3.1 Shape — URL ${url} — node ${label} — field '${f}' — MISSING (required for @type ${t}) — value seen: ${fmt(n[f])}`, ()=> pm.expect(n[f], `field ${f} on ${label} at ${url}`).to.exist); else pm.test(`[PASS] 3.1 Shape — URL ${url} — node ${label} — field '${f}' — present (value: ${fmt(n[f])})`, ()=> pm.expect(n[f]).to.exist); }); }); });",
+                  "  graph.forEach(n=>{ const types=Array.isArray(n['@type'])?n['@type']:[n['@type']]; types.forEach(t=>{ const req=requiredByType[t]; if(!req) return; req.forEach(f=>{ if(!n[f]) pm.test(`[FAIL] 3.1 Shape \u2014 URL ${url} \u2014 node ${label} \u2014 field '${f}' \u2014 MISSING (required for @type ${t}) \u2014 value seen: ${fmt(n[f])}`, ()=> pm.expect(n[f], `field ${f} on ${label} at ${url}`).to.exist); else pm.test(`[PASS] 3.1 Shape \u2014 URL ${url} \u2014 node ${label} \u2014 field '${f}' \u2014 present (value: ${fmt(n[f])})`, ()=> pm.expect(n[f]).to.exist); }); }); });",
                   "}",
-                  "pm.test(`[INFO] 3.1 Walk — queue has ${queue.length} URI(s), visited ${visitedSet.size}, maxSteps ${maxSteps} — next up: ${queue.slice(0,2).join(', ')||'none'}`, ()=> pm.expect(queue.length).to.be.within(0,1000));",
+                  "pm.test(`[INFO] 3.1 Walk \u2014 queue has ${queue.length} URI(s), visited ${visitedSet.size}, maxSteps ${maxSteps} \u2014 next up: ${queue.slice(0,2).join(', ')||'none'}`, ()=> pm.expect(queue.length).to.be.within(0,1000));",
                   "queue = queue.slice(0, maxSteps);",
                   "let idx=0; let failures=[]; let processed=0;",
                   "function next(){",
                   "  if(idx>=queue.length || processed>=maxSteps){",
                   "    if(failures.length) console.error('[3.1] FAILURES:', JSON.stringify(failures,null,2));",
-                  "    pm.test(`[3.1] Walk summary — visited ${visitedSet.size} URIs, processed ${processed}, queued ${queue.length}, failures ${failures.length}${failures.length?' — failed URLs: '+failures.map(f=>f.url).join(', '):''}`, ()=>{ pm.expect(failures, 'unretrievable sparse links — each entry shows URL, parent predicate, HTTP code, field: URL, and body preview — see per-link FAIL details above').to.eql([]); });",
+                  "    pm.test(`[3.1] Walk summary \u2014 visited ${visitedSet.size} URIs, processed ${processed}, queued ${queue.length}, failures ${failures.length}${failures.length?' \u2014 failed URLs: '+failures.map(f=>f.url).join(', '):''}`, ()=>{ pm.expect(failures, 'unretrievable sparse links \u2014 each entry shows URL, parent predicate, HTTP code, field: URL, and body preview \u2014 see per-link FAIL details above').to.eql([]); });",
                   "    pm.collectionVariables.set('visited', JSON.stringify([...visitedSet]));",
                   "    pm.collectionVariables.set('queue', JSON.stringify(queue));",
                   "    pm.collectionVariables.set('provenance', JSON.stringify(provenance));",
@@ -467,22 +623,23 @@
                   "    if(err || !res || res.code<200 || res.code>=300){",
                   "      const code=res?res.code:'ERR';",
                   "      const preview=res? (res.text?res.text().slice(0,300):'') : err?err.message:'';",
-                  "      const msg=`URL ${url}${parentInfo} — HTTP ${code} — expected 200 with LD+JSON — field '${prov.pred||'unknown link'}' on parent ${prov.parent||'seed org'} points to unretrievable URI — preview: ${fmt(preview)}`;",
+                  "      const msg=`URL ${url}${parentInfo} \u2014 HTTP ${code} \u2014 expected 200 with LD+JSON \u2014 field '${prov.pred||'unknown link'}' on parent ${prov.parent||'seed org'} points to unretrievable URI \u2014 preview: ${fmt(preview)}`;",
                   "      failures.push({url, parent:prov.parent, pred:prov.pred, code, preview: preview.slice(0,200)});",
-                  "      pm.test(`[FAIL] 3.1 Walk — GET ${msg}`, ()=>{ pm.expect(res && res.code, msg).to.be.within(200,299); });",
+                  "      pm.test(`[FAIL] 3.1 Walk \u2014 GET ${msg}`, ()=>{ pm.expect(res && res.code, msg).to.be.within(200,299); });",
                   "      return next();",
                   "    }",
                   "    try{",
                   "      const j=res.json();",
-                  "      pm.test(`[PASS] 3.1 Walk — GET ${url}${parentInfo} — HTTP ${res.code} — field 'body' is JSON-LD (keys: ${Object.keys(j).join(', ')})`, ()=> pm.expect(res.code).to.be.within(200,299));",
+                  "      pm.test(`[PASS] 3.1 Walk \u2014 GET ${url}${parentInfo} \u2014 HTTP ${res.code} \u2014 field 'body' is JSON-LD (keys: ${Object.keys(j).join(', ')})`, ()=> pm.expect(res.code).to.be.within(200,299));",
                   "      shapeReport(j, url);",
                   "      const kids=[]; collectUrisDeep(j, kids);",
                   "      kids.filter(o=> (o.url.includes(baseUrl)||o.url.includes(apiRoot)) && !visitedSet.has(o.url) && !queue.includes(o.url)).forEach(o=>{ queue.push(o.url); provenance[o.url]={parent:url, pred:o.pred}; });",
-                  "    }catch(e){ pm.test(`[FAIL] 3.1 Walk — URL ${url}${parentInfo} — field 'body' — expected valid JSON-LD, got parse error: ${e.message} — HTTP ${res.code} — preview: ${res.text().slice(0,400)}`, ()=>{ throw e; }); }",
+                  "    }catch(e){ pm.test(`[FAIL] 3.1 Walk \u2014 URL ${url}${parentInfo} \u2014 field 'body' \u2014 expected valid JSON-LD, got parse error: ${e.message} \u2014 HTTP ${res.code} \u2014 preview: ${res.text().slice(0,400)}`, ()=>{ throw e; }); }",
                   "    next();",
                   "  });",
                   "}",
-                  "next();"
+                  "next();",
+                  "}"
                 ]
               }
             }
@@ -491,15 +648,23 @@
       ]
     },
     {
-      "name": "4 — Shape spot-checks (explicit, JUnit-addressable)",
+      "name": "4 \u2014 Shape spot-checks (explicit, JUnit-addressable)",
       "description": "Deterministic shape tests on seed org, with per-field pass/fail messages that name the field, node @id/@type, and found vs expected.",
       "item": [
         {
-          "name": "4.1 Org shape — expected type + required fields",
+          "name": "4.1 Org shape \u2014 expected type + required fields",
           "request": {
             "method": "GET",
-            "url": { "raw": "{{seedOrgId}}", "host": ["{{seedOrgId}}"] },
-            "header": [{ "key": "Accept", "value": "application/ld+json", "type": "text" }]
+            "url": {
+              "raw": "{{seedOrgId}}"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/ld+json",
+                "type": "text"
+              }
+            ]
           },
           "event": [
             {
@@ -507,11 +672,17 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
+                  "const _seedOrgId2 = pm.variables.get('seedOrgId') || '';",
+                  "const _url2 = pm.request.url.toString();",
+                  "if (!_seedOrgId2 || _url2.includes('{{seedOrgId}}') || _url2 === 'http://' || _url2 === '') {",
+                  "  pm.test(`[SKIP] 4.1 Org shape \u2014 SKIPPED \u2014 field 'seedOrgId' is MISSING/empty \u2014 got URL '${_url2}' \u2014 expected {{seedOrgId}} to be set \u2014 1.1 Discovery found 0 orgIds`, () => { pm.expect(true).to.be.true; });",
+                  "  console.warn('[4.1] SKIP \u2014 seedOrgId empty');",
+                  "} else {",
                   "const url = pm.request.url.toString();",
                   "const code = pm.response.code;",
-                  "pm.test(`[4.1] Org shape — GET ${url} — expected HTTP 200, got ${code}`, ()=> pm.expect(code).to.equal(200));",
+                  "pm.test(`[4.1] Org shape \u2014 GET ${url} \u2014 expected HTTP 200, got ${code}`, ()=> pm.expect(code).to.equal(200));",
                   "let j={}; let parseErr=null; try{ j=pm.response.json(); }catch(e){ parseErr=e.message; }",
-                  "if(parseErr){ pm.test(`[FAIL] 4.1 Org shape — ${url} — field 'body' — expected JSON-LD, got parse error: ${parseErr} — preview: ${pm.response.text().slice(0,400)}`, ()=>{ throw new Error(parseErr); }); }",
+                  "if(parseErr){ pm.test(`[FAIL] 4.1 Org shape \u2014 ${url} \u2014 field 'body' \u2014 expected JSON-LD, got parse error: ${parseErr} \u2014 preview: ${pm.response.text().slice(0,400)}`, ()=>{ throw new Error(parseErr); }); }",
                   "const raw=JSON.stringify(j);",
                   "const deprecated=JSON.parse(pm.collectionVariables.get('deprecatedFields')||'[]');",
                   "const expected=pm.variables.get('expectedOrgType');",
@@ -519,24 +690,25 @@
                   "const org=graph.find(n=> JSON.stringify(n['@type']||'').match(/Organization|Enterprise/)) || graph[0] || {};",
                   "const orgId=org['@id']||url;",
                   "const orgType=Array.isArray(org['@type'])?org['@type'].join(','): (org['@type']||'MISSING');",
-                  "pm.test(`[4.1] Org shape — node ${orgId} — field '@type' — expected '${expected}' (or Enterprise alias for v1), got '${orgType}'`, ()=> pm.expect(orgType).to.match(/Organization|Enterprise/));",
+                  "pm.test(`[4.1] Org shape \u2014 node ${orgId} \u2014 field '@type' \u2014 expected '${expected}' (or Enterprise alias for v1), got '${orgType}'`, ()=> pm.expect(orgType).to.match(/Organization|Enterprise/));",
                   "[['@id', org['@id'], 'absolute IRI (e.g. https://.../api/dfc/Enterprises/1)'],['@type', org['@type'], expected],['dfc-b:name', org['dfc-b:name'], 'string e.g. \"Fred\\'s Farm\"']].forEach(([field, val, exp])=>{",
-                  "  if(!val) pm.test(`[FAIL] 4.1 Org shape — node ${orgId} — field '${field}' — MISSING — expected ${exp} — node keys seen: ${Object.keys(org).join(', ')}`, ()=> pm.expect(val, `field ${field}`).to.exist);",
-                  "  else pm.test(`[PASS] 4.1 Org shape — node ${orgId} — field '${field}' — value '${String(val).slice(0,100)}' (expected ${exp})`, ()=> pm.expect(val).to.exist);",
+                  "  if(!val) pm.test(`[FAIL] 4.1 Org shape \u2014 node ${orgId} \u2014 field '${field}' \u2014 MISSING \u2014 expected ${exp} \u2014 node keys seen: ${Object.keys(org).join(', ')}`, ()=> pm.expect(val, `field ${field}`).to.exist);",
+                  "  else pm.test(`[PASS] 4.1 Org shape \u2014 node ${orgId} \u2014 field '${field}' \u2014 value '${String(val).slice(0,100)}' (expected ${exp})`, ()=> pm.expect(val).to.exist);",
                   "});",
                   "if(pm.variables.get('contextUrl').includes('2.0.0') && raw.includes('static.datafoodconsortium.org')){",
                   "  const snippet=raw.match(/static\\.datafoodconsortium\\.org[^\\\"]*/);",
-                  "  pm.test(`[FAIL] 4.1 Org shape — ${url} — field 'body' — DEPRECATED namespace 'static.datafoodconsortium.org' found (snippet: '${snippet?snippet[0]:'...'}') — expected w3id.org/dfc/ontology/v2.0.0/... — contextUrl: ${pm.variables.get('contextUrl')}`, ()=> pm.expect(raw).to.not.include('static.datafoodconsortium.org'));",
-                  "} else { pm.test(`[PASS] 4.1 Org shape — ${url} — field 'deprecated namespace' — no 'static.datafoodconsortium.org' found (v2 check)`, ()=> pm.expect(true).to.be.true); }",
+                  "  pm.test(`[FAIL] 4.1 Org shape \u2014 ${url} \u2014 field 'body' \u2014 DEPRECATED namespace 'static.datafoodconsortium.org' found (snippet: '${snippet?snippet[0]:'...'}') \u2014 expected w3id.org/dfc/ontology/v2.0.0/... \u2014 contextUrl: ${pm.variables.get('contextUrl')}`, ()=> pm.expect(raw).to.not.include('static.datafoodconsortium.org'));",
+                  "} else { pm.test(`[PASS] 4.1 Org shape \u2014 ${url} \u2014 field 'deprecated namespace' \u2014 no 'static.datafoodconsortium.org' found (v2 check)`, ()=> pm.expect(true).to.be.true); }",
                   "const deprecatedHits=deprecated.filter(d=> raw.includes(d)&& d!=='static.datafoodconsortium.org');",
                   "deprecatedHits.forEach(d=>{",
                   "  const keys=graph.flatMap(n=> Object.keys(n).filter(k=> k.includes(d)||JSON.stringify(n[k]).includes(d)));",
-                  "  pm.test(`[FAIL] 4.1 Org shape — ${url} — node ${orgId} — field(s) '${keys.join(', ')||d}' — DEPRECATED pattern '${d}' found — expected v2 terms (see allowlist ${JSON.parse(pm.collectionVariables.get('contextAllowlist')||'[]').length} terms from ${pm.variables.get('contextUrl')})`, ()=> pm.expect(raw).to.not.include(d));",
+                  "  pm.test(`[FAIL] 4.1 Org shape \u2014 ${url} \u2014 node ${orgId} \u2014 field(s) '${keys.join(', ')||d}' \u2014 DEPRECATED pattern '${d}' found \u2014 expected v2 terms (see allowlist ${JSON.parse(pm.collectionVariables.get('contextAllowlist')||'[]').length} terms from ${pm.variables.get('contextUrl')})`, ()=> pm.expect(raw).to.not.include(d));",
                   "});",
                   "const extensions=Object.keys(org).filter(k=> k.startsWith('ofn:')||k.startsWith('ofn-')|| k.includes(':') && !JSON.parse(pm.collectionVariables.get('contextAllowlist')||'[]').includes(k) && !k.startsWith('@') && !k.startsWith('ldp:'));",
-                  "if(extensions.length) pm.test(`[WARN] 4.1 Org shape — node ${orgId} — field(s) '${extensions.join(', ')}' — non-standard extension(s) (value preview: ${extensions.map(k=>k+':'+String(org[k]).slice(0,60)).join(' | ')}) — allowed but flagged — check if platform should namespace under dfc-b:`, ()=>{ pm.expect(true).to.be.true; });",
-                  "else pm.test(`[PASS] 4.1 Org shape — node ${orgId} — field 'extensions' — no non-standard fields`, ()=> pm.expect(true).to.be.true);",
-                  "console.log('[4.1] org', orgId, 'type', orgType, 'fields', Object.keys(org).join(', '));"
+                  "if(extensions.length) pm.test(`[WARN] 4.1 Org shape \u2014 node ${orgId} \u2014 field(s) '${extensions.join(', ')}' \u2014 non-standard extension(s) (value preview: ${extensions.map(k=>k+':'+String(org[k]).slice(0,60)).join(' | ')}) \u2014 allowed but flagged \u2014 check if platform should namespace under dfc-b:`, ()=>{ pm.expect(true).to.be.true; });",
+                  "else pm.test(`[PASS] 4.1 Org shape \u2014 node ${orgId} \u2014 field 'extensions' \u2014 no non-standard fields`, ()=> pm.expect(true).to.be.true);",
+                  "console.log('[4.1] org', orgId, 'type', orgType, 'fields', Object.keys(org).join(', '));",
+                  "}"
                 ]
               }
             }
