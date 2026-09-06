@@ -80,5 +80,66 @@ set -e
 
 echo ""
 echo "Results written to: $RESULTS_FILE"
+
+# --- Field-level failure summary (clearer output) ---
+if [[ -f "$RESULTS_FILE" ]]; then
+  echo ""
+  echo "=== Field-level failure summary (from JUnit) ==="
+  # Extract failure messages; newman JUnit puts them in <failure message="...">
+  # We also show WARN lines (skipped) separately so extension warnings don't clutter failures.
+  FAIL_COUNT=$(grep -c '<failure' "$RESULTS_FILE" 2>/dev/null || echo 0)
+  SKIP_COUNT=$(grep -c '<skipped' "$RESULTS_FILE" 2>/dev/null || echo 0)
+  echo "Failures: $FAIL_COUNT  |  Warnings (skipped): $SKIP_COUNT"
+  if [[ "$FAIL_COUNT" -gt 0 ]]; then
+    echo ""
+    echo "Failed fields (each line = one pm.test with [FAIL] ... field '...' — see full message):"
+    # Try xmlstarlet / python for pretty, fallback to grep
+    if python3 -c "import xml.etree.ElementTree" 2>/dev/null; then
+      python3 << 'PY' "$RESULTS_FILE"
+import sys, xml.etree.ElementTree as ET, pathlib
+path = pathlib.Path(sys.argv[1])
+try:
+    tree = ET.parse(path)
+    root = tree.getroot()
+    for tc in root.findall('.//testcase'):
+        fail = tc.find('failure')
+        if fail is not None:
+            classname = tc.get('classname','')
+            name = tc.get('name','')
+            msg = fail.get('message','') or (fail.text or '')
+            # Keep the verbose field-aware name as primary output
+            print(f"  • {classname} — {name}")
+            if msg and msg.strip() != name.strip():
+                # Truncate long bodies but keep field/expected context
+                snippet = msg.strip().replace('\n',' ')[:600]
+                print(f"    ↳ {snippet}")
+except Exception as e:
+    print(f"(Could not parse JUnit: {e})", file=sys.stderr)
+PY
+    else
+      grep -A2 '<failure' "$RESULTS_FILE" | sed 's/^/  /'
+    fi
+    echo ""
+    echo "Tip: every [FAIL] line names URL + field + expected vs got (e.g. \"field 'dfc-b:name' — expected string \\\"Fred's Farm\\\", got MISSING\")."
+    echo "     [WARN] lines are skipped tests for non-standard extensions (ofn:*) and SKOS — not failures."
+  else
+    echo "No failures — all required fields present. Check Warnings (skipped) for extension flags:"
+    if python3 -c "import xml.etree.ElementTree" 2>/dev/null; then
+      python3 << 'PY' "$RESULTS_FILE"
+import sys, xml.etree.ElementTree as ET, pathlib
+path = pathlib.Path(sys.argv[1])
+try:
+    tree = ET.parse(path)
+    for tc in tree.getroot().findall('.//testcase'):
+        sk = tc.find('skipped')
+        if sk is not None:
+            print(f"  • WARN {tc.get('name','')} — {sk.get('message','')}")
+except: pass
+PY
+    fi
+  fi
+  echo ""
+fi
+
 python3 "$REPO_ROOT/scripts/validate_results.py" --results-dir "$REPO_ROOT/results" || true
 exit $RC

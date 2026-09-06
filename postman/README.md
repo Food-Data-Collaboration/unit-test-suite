@@ -40,12 +40,29 @@ Results land at `results/postman/results.xml` (JUnit, `classname` = Postman test
 
 Both default to `baseUrl=https://staging.openfoodnetwork.org.uk`, empty `bearerToken` / `seedOrgId`, `sampleSize=10`. Override via CLI flags or run-time variables.
 
+## Reading the (now verbose) output
+
+Every test name is `… — field 'X' — expected …, got …` so you don't have to open the body:
+
+```
+[FAIL] 1.2 Seed org — node https://…/Enterprises/1 — field 'dfc-b:name' — MISSING — expected string "Fred's Farm" — node keys seen: @id, @type
+[FAIL] 3.1 Shape — URL https://…/SuppliedProducts/2 — node https://…/SuppliedProducts/2 [dfc-b:SuppliedProduct] — field 'dfc-b:hasType' — MISSING (required for @type dfc-b:SuppliedProduct)
+[FAIL] 3.1 Walk — GET URL https://…/supplied-products/99 (referenced from https://…/Enterprises/1 via field 'dfc-b:supplies') — HTTP 404 — expected 200 with LD+JSON — field 'dfc-b:supplies' on parent … points to unretrievable URI
+[WARN] 3.1 Shape — URL https://… — node … — field 'ofn:spree-product-id' — non-standard extension (value: "42") — expected term from https://w3id.org/dfc/ontology/context/context_2.0.0.json (184 terms)
+```
+
+- **FAIL** = hard failure (JUnit `<failure>`). Always includes **URL + node @id/@type + field + expected vs got** + HTTP code + body preview (truncated).
+- **WARN** = skipped test (JUnit `<skipped>`) for allowed extensions (`ofn:*`) or bare SKOS strings (`dfc-pt:`/`dfc-m:` without IRI). Not a failure.
+- **PASS/INFO** = informational (queue size, allowlist sample, predicates present).
+
+`./postman/run.sh` prints a **Field-level failure summary** after newman: each failed testcase with its message snippet, plus counts. Full details remain in `results/postman/results.xml` and `newman` CLI output.
+
 ## Troubleshooting
 
-- **No orgs discovered (1.1 shows 0)** — platform may not expose a public bulk listing. Set `seedOrgId` to a known org index you know exists (find via staging UI or via standalone `GET {{baseUrl}}/api/dfc/webid` then inspect org container `ldp:contains`).
-- **401 on org index** — platform requires `bearerToken` (OIDC). Provide it; `0.2 WebID` will still run unauthenticated as it is public.
-- **Extension warns** (`ofn:*`) — expected for OFN; they surface as skipped tests in newman/JUnit, not failures.
-- **Deprecated fail** (`static.datafoodconsortium.org`) — real failure; platform is serving v1 payload on v2 context.
+- **No orgs discovered (1.1 shows 0)** — platform may not expose a public bulk listing. Look for message `field 'ldp:contains' / '@type'` showing what was checked; set `seedOrgId` to a known org index you know exists (find via staging UI or via standalone `GET {{baseUrl}}/api/dfc/webid` then inspect org container `ldp:contains`).
+- **401/403 on org index** — message now reads `field 'Authorization' — expected bearerToken … got 401`. Platform requires `bearerToken` (OIDC). Provide it; `0.2 WebID` will still run unauthenticated as it is public.
+- **Extension warns** (`ofn:*`) — expected for OFN; they surface as skipped tests in newman/JUnit, not failures. Message shows `field 'ofn:…' — non-standard extension (value: …) — expected term from {{contextUrl}}`.
+- **Deprecated fail** (`static.datafoodconsortium.org`) — real failure; message shows exact field (`field 'dfc-b:Enterprise'` or snippet) + `expected w3id.org/dfc/ontology/v2.0.0` + `contextUrl`.
 
 ## Relationship to offline suite
 
