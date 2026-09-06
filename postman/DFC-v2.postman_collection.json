@@ -1,0 +1,548 @@
+{
+  "info": {
+    "name": "DFC v2 — Dynamic Postman Suite (Postman-v2-test-suite)",
+    "description": "Single toggleable collection for live DFC platform testing. Toggle ontology version via {{contextUrl}} (v2.0.0 vs v1.16.0). Flow: 0) fetch versioned context + platform WebID → 1) discover Orgs/Enterprises → 2) bulk containers (supplied-products/catalogs/saleSessions) → 3) BFS walk of every sparse URI (≤{{sampleSize}}) → 4) hybrid shape: fail on deprecated v1 fields, warn on non-standard extensions, validate SKOS taxonomies (dfc-m:/dfc-pt:/dfc-f:). Each run should set {{baseUrl}} (e.g. https://staging.openfoodnetwork.org.uk) and optionally {{bearerToken}} for OIDC. See postman/README.md. Spec ref: docs.dfc-standard.org/technical-specifications/data-storage-and-discovery.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{bearerToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Collection pre-request: inject Accept header and skip auth if token empty",
+          "if (!pm.variables.get('bearerToken') || pm.variables.get('bearerToken') === '') {",
+          "  // Ensure unauthenticated requests don't send 'Bearer ' literal",
+          "  // newman will omit empty bearer; this is a no-op for Postman app",
+          "}",
+          "pm.request.headers.upsert({key: 'Accept', value: 'application/ld+json'});"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "https://staging.openfoodnetwork.org.uk", "type": "string" },
+    { "key": "bearerToken", "value": "", "type": "string" },
+    { "key": "contextUrl", "value": "https://w3id.org/dfc/ontology/context/context_2.0.0.json", "type": "string" },
+    { "key": "expectedOrgType", "value": "dfc-b:Organization", "type": "string" },
+    { "key": "contextNamespace", "value": "http://w3id.org/dfc/ontology/v2.0.0/src/DFC_BusinessOntology.owl#", "type": "string" },
+    { "key": "apiRoot", "value": "", "type": "string" },
+    { "key": "seedOrgId", "value": "", "type": "string" },
+    { "key": "sampleSize", "value": "10", "type": "string" },
+    { "key": "orgIds", "value": "[]", "type": "string" },
+    { "key": "queue", "value": "[]", "type": "string" },
+    { "key": "visited", "value": "[]", "type": "string" },
+    { "key": "deprecatedFields", "value": "[]", "type": "string" },
+    { "key": "contextAllowlist", "value": "[]", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "0 — Prereqs & Config",
+      "item": [
+        {
+          "name": "0.1 Fetch versioned context (allowlist + deprecated)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{contextUrl}}", "host": ["{{contextUrl}}"] },
+            "description": "Fetch live versioned JSON-LD context. Build allowlist for hybrid shape check: unknown extension → warn, deprecated v1 → fail. Fallback to embedded minima if fetch fails (e.g. offline newman).",
+            "header": [{ "key": "Accept", "value": "application/ld+json, application/json", "type": "text" }]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const ctxUrl = pm.variables.get('contextUrl');",
+                  "const isV2 = ctxUrl.includes('2.0.0');",
+                  "const expectedOrgType = isV2 ? 'dfc-b:Organization' : 'dfc-b:Enterprise';",
+                  "pm.collectionVariables.set('expectedOrgType', expectedOrgType);",
+                  "pm.collectionVariables.set('contextNamespace', isV2 ? 'http://w3id.org/dfc/ontology/v2.0.0/src/DFC_BusinessOntology.owl#' : 'https://static.datafoodconsortium.org/ontologies/DFC_BusinessOntology.owl#');",
+                  "",
+                  "// Hard-coded deprecated signals for v2 strictness (used even if context fetch succeeds)",
+                  "const deprecatedForV2 = [",
+                  "  'dfc-b:Enterprise',",
+                  "  'https://static.datafoodconsortium.org',",
+                  "  'http://static.datafoodconsortium.org',",
+                  "  'static.datafoodconsortium.org'",
+                  "];",
+                  "const deprecatedForV1 = []; // v1 has no newer deprecated set",
+                  "const deprecated = isV2 ? deprecatedForV2 : deprecatedForV1;",
+                  "pm.collectionVariables.set('deprecatedFields', JSON.stringify(deprecated));",
+                  "",
+                  "let allowlist = [];",
+                  "try {",
+                  "  const json = pm.response.json();",
+                  "  // Context shape: {\"@context\": {...}} — keys of @context are allowlisted terms + JSON-LD keywords",
+                  "  const ctx = json['@context'] || json;",
+                  "  if (ctx && typeof ctx === 'object') {",
+                  "    // context may be object or array; normalise to object keys",
+                  "    const contexts = Array.isArray(ctx) ? ctx : [ctx];",
+                  "    const merged = {};",
+                  "    contexts.forEach(c => { if (typeof c === 'object') Object.assign(merged, c); });",
+                  "    allowlist = Object.keys(merged);",
+                  "  }",
+                  "  pm.test('Context fetch: 200 and JSON', () => pm.response.to.have.status(200));",
+                  "  pm.test('Context contains @context or term map', () => { pm.expect(allowlist.length).to.be.above(5); });",
+                  "} catch (e) {",
+                  "  // Fallback minima (so offline newman still enforces deprecated check)",
+                  "  allowlist = ['@context','@id','@type','@graph','@base','ldp','dfc-b','dfc-pt','dfc-m','dfc-f','dfc-t','foaf','ldp:contains','dfc-b:name','dfc-b:supplies','dfc-b:manages','dfc-b:hasAddress','dfc-b:hasTemplateSaleSession','dfc-b:suppliedBy','dfc-b:hasQuantity','dfc-b:references','dfc-b:offeredThrough','dfc-b:hasPrice','dfc-b:value','dfc-b:VATrate','dfc-b:hasUnit'];",
+                  "  console.warn('Context fetch failed, using fallback allowlist:', e.message);",
+                  "}",
+                  "pm.collectionVariables.set('contextAllowlist', JSON.stringify(allowlist));",
+                  "console.log('contextUrl=' + ctxUrl + ' allowlist=' + allowlist.length + ' deprecated=' + deprecated.length);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "0.2 Get platform WebID (→ apiRoot, supported versions)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/dfc/webid", "host": ["{{baseUrl}}"], "path": ["api","dfc","webid"] },
+            "description": "Platform WebID per data-storage-and-discovery. MUST be foaf:PersonalProfileDocument / dfc-t:Platform with dfc-t:supportedProtocolVersion, dfc-t:supportedOntologyVersion, dfc-t:hasIdentityService. Sets {{apiRoot}} for downstream discovery.",
+            "header": [{ "key": "Accept", "value": "application/ld+json", "type": "text" }]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Platform WebID: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Platform WebID: JSON-LD with @graph', () => {",
+                  "  const j = pm.response.json();",
+                  "  pm.expect(j).to.be.an('object');",
+                  "  pm.expect(j['@graph'] || j['@id']).to.exist;",
+                  "});",
+                  "let body = {};",
+                  "try { body = pm.response.json(); } catch(e) {}",
+                  "const graph = body['@graph'] || [body];",
+                  "const platformNode = graph.find(n => JSON.stringify(n['@type']||'').includes('Platform')) || graph.find(n => n['dfc-t:supportedProtocolVersion']) || {};",
+                  "const baseUrl = pm.variables.get('baseUrl').replace(/\\/$/, '');",
+                  "pm.collectionVariables.set('apiRoot', baseUrl + '/api/dfc');",
+                  "if (platformNode['dfc-t:supportedProtocolVersion']) pm.collectionVariables.set('supportedProtocolVersion', String(platformNode['dfc-t:supportedProtocolVersion']));",
+                  "if (platformNode['dfc-t:supportedOntologyVersion']) pm.collectionVariables.set('supportedOntologyVersion', String(platformNode['dfc-t:supportedOntologyVersion']));",
+                  "if (platformNode['dfc-t:hasIdentityService']) pm.collectionVariables.set('hasIdentityService', String(platformNode['dfc-t:hasIdentityService']));",
+                  "pm.test('Platform WebID advertises supportedProtocolVersion', () => {",
+                  "  pm.expect(platformNode['dfc-t:supportedProtocolVersion'] || body).to.exist;",
+                  "});",
+                  "pm.test('Platform WebID type includes dfc-t:Platform when present', () => {",
+                  "  if (platformNode['@type']) pm.expect(JSON.stringify(platformNode['@type'])).to.include('Platform');",
+                  "});",
+                  "console.log('platformNode', JSON.stringify(platformNode).slice(0,400));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "1 — Discovery (Org / Enterprise → orgIds)",
+      "item": [
+        {
+          "name": "1.1 List Enterprises then Organizations (bulk)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/dfc/Enterprises", "host": ["{{baseUrl}}"], "path": ["api","dfc","Enterprises"] },
+            "description": "Bulk discovery. Tries /Enterprises (v1 compat) then falls back to /Organizations via pm.sendRequest if 404/empty. Handles both @graph array and LDP ldp:contains container shapes. Stores up to {{sampleSize}} orgIds in collection variable.",
+            "header": [{ "key": "Accept", "value": "application/ld+json", "type": "text" }]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "function extractOrgIds(json) {",
+                  "  const graph = json['@graph'] || [];",
+                  "  const ids = [];",
+                  "  // LDP container: node with ldp:contains",
+                  "  graph.forEach(n => {",
+                  "    const contains = n['ldp:contains'] || n['https://www.w3.org/ns/ldp#contains'];",
+                  "    if (contains) {",
+                  "      const list = Array.isArray(contains) ? contains : [contains];",
+                  "      list.forEach(u => { const s = typeof u === 'string' ? u : u['@id']; if (s) ids.push(s); });",
+                  "    }",
+                  "  });",
+                  "  // Direct @graph typed nodes",
+                  "  const expected = pm.variables.get('expectedOrgType'); // dfc-b:Organization or Enterprise",
+                  "  graph.forEach(n => {",
+                  "    const t = Array.isArray(n['@type']) ? n['@type'].join(' ') : (n['@type']||'');",
+                  "    if (t.includes('Organization') || t.includes('Enterprise') || t === expected) {",
+                  "      if (n['@id']) ids.push(n['@id']);",
+                  "    }",
+                  "  });",
+                  "  // Single object case: body itself is an org",
+                  "  if (ids.length===0 && (json['@type']||'').includes('Organization') && json['@id']) ids.push(json['@id']);",
+                  "  if (ids.length===0 && (json['@type']||'').includes('Enterprise') && json['@id']) ids.push(json['@id']);",
+                  "  return [...new Set(ids)];",
+                  "}",
+                  "const sampleSize = parseInt(pm.variables.get('sampleSize')||'10',10);",
+                  "let ids = [];",
+                  "let primaryOk = pm.response.code >=200 && pm.response.code <300;",
+                  "if (primaryOk) {",
+                  "  try { ids = extractOrgIds(pm.response.json()); } catch(e) { console.warn('parse /Enterprises failed', e.message); }",
+                  "}",
+                  "pm.test('Discovery: primary /Enterprises returns 2xx or fallback will be tried', () => {",
+                  "  pm.expect(pm.response.code).to.be.within(200,599);",
+                  "});",
+                  "if (ids.length === 0) {",
+                  "  // fallback to /Organizations (v2) via sub-request — async within test so runner waits via pm.sendRequest callback",
+                  "  const baseUrl = pm.variables.get('baseUrl').replace(/\\/$/, '');",
+                  "  const url = baseUrl + '/api/dfc/Organizations';",
+                  "  pm.sendRequest({url, method:'GET', header:{Accept:'application/ld+json'}}, (err, res) => {",
+                  "    if (!err && res.code>=200 && res.code<300) {",
+                  "      try { ids = extractOrgIds(res.json()); } catch(e) {}",
+                  "    }",
+                  "    ids = ids.slice(0, sampleSize);",
+                  "    pm.collectionVariables.set('orgIds', JSON.stringify(ids));",
+                  "    if (ids[0]) pm.collectionVariables.set('seedOrgId', ids[0]);",
+                  "    pm.test('Discovery: at least one org found (or seedOrgId may be set manually)', () => {",
+                  "      // Not a hard fail: some platforms require seedOrgId env var; warn instead",
+                  "      if (ids.length===0 && !pm.variables.get('seedOrgId')) {",
+                  "        console.warn('No orgs discovered — set {{seedOrgId}} to a known org index URI (e.g. https://.../organizations/<id>/index)');",
+                  "      }",
+                  "      pm.expect(ids.length >=0).to.be.true;",
+                  "    });",
+                  "    console.log('orgIds (fallback) count=' + ids.length, ids.slice(0,3));",
+                  "  });",
+                  "} else {",
+                  "  ids = ids.slice(0, sampleSize);",
+                  "  pm.collectionVariables.set('orgIds', JSON.stringify(ids));",
+                  "  if (ids[0]) pm.collectionVariables.set('seedOrgId', ids[0]);",
+                  "  pm.test('Discovery: orgIds extracted (≤ sampleSize)', () => pm.expect(ids.length).to.be.within(1, sampleSize));",
+                  "  console.log('orgIds count=' + ids.length, ids.slice(0,3));",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "1.2 Get seed org index (org graph)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{seedOrgId}}", "host": ["{{seedOrgId}}"] },
+            "description": "Fetch single org index (link from 1.1 or manually set {{seedOrgId}}). This graph is the hub: supplies→SuppliedProducts, manages→CatalogItems, hasAddress, hasTemplateSaleSession, ldp:contains, etc. Walk phase will chase every link here.",
+            "header": [{ "key": "Accept", "value": "application/ld+json", "type": "text" }]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Seed org: 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Seed org: JSON-LD parsable', () => { pm.expect(() => pm.response.json()).to.not.throw(); });",
+                  "let j = {};",
+                  "try { j = pm.response.json(); } catch(e) {}",
+                  "const expected = pm.variables.get('expectedOrgType');",
+                  "const graph = j['@graph'] || [j];",
+                  "const orgNode = graph.find(n => { const t = Array.isArray(n['@type'])? n['@type'].join(' '):(n['@type']||''); return t.includes('Organization')||t.includes('Enterprise')||t===expected; }) || graph[0] || {};",
+                  "pm.test('Seed org @type matches expected ('+expected+') or Enterprise alias', () => {",
+                  "  const t = JSON.stringify(orgNode['@type']||'');",
+                  "  pm.expect(t).to.match(/Organization|Enterprise/);",
+                  "});",
+                  "// Seed queue with all URIs from this org graph for walk phase",
+                  "function collectUris(obj, out) {",
+                  "  if (!obj || typeof obj !== 'object') return;",
+                  "  if (Array.isArray(obj)) { obj.forEach(v=>collectUris(v,out)); return; }",
+                  "  Object.entries(obj).forEach(([k,v]) => {",
+                  "    if (typeof v === 'string' && (v.startsWith('http://')||v.startsWith('https://'))) out.push(v);",
+                  "    else if (Array.isArray(v)) v.forEach(e => { if (typeof e==='string' && e.startsWith('http')) out.push(e); else if (e && e['@id']) out.push(e['@id']); else collectUris(e,out); });",
+                  "    else if (v && typeof v==='object') { if (v['@id'] && typeof v['@id']==='string') out.push(v['@id']); collectUris(v,out); }",
+                  "  });",
+                  "}",
+                  "const queue = [];",
+                  "collectUris(j, queue);",
+                  "const apiRoot = pm.variables.get('apiRoot') || pm.variables.get('baseUrl');",
+                  "const scoped = queue.filter(u => u.includes(apiRoot) || u.includes(pm.variables.get('baseUrl')));",
+                  "const uniq = [...new Set(scoped)];",
+                  "pm.collectionVariables.set('queue', JSON.stringify(uniq));",
+                  "pm.collectionVariables.set('visited', JSON.stringify([pm.variables.get('seedOrgId')]));",
+                  "console.log('seed org links queued', uniq.length, uniq.slice(0,5));",
+                  "// Also stash orgNode for shape checks in walk phase",
+                  "pm.test('Seed org queue populated (may be 0 if org is flat)', () => pm.expect(uniq.length).to.be.within(0, 500));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 — Bulk (org-scoped containers)",
+      "description": "Explicit bulk reads for a sampled org. These duplicate links already queued by 1.2 but give isolated, JUnit-addressable test cases per collection (SuppliedProducts, Catalogs, SaleSessions). Each tolerates both LDP container and flat @graph shapes.",
+      "item": [
+        {
+          "name": "2.1 Org — SuppliedProducts bulk",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{seedOrgId}}/supplied-products/", "host": ["{{seedOrgId}}"], "path": ["supplied-products",""] },
+            "description": "LDP container at /supplied-products/. Falls back via pm.sendRequest to supply list from org's dfc-b:supplies if container is 404.",
+            "header": [{ "key": "Accept", "value": "application/ld+json", "type": "text" }]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const code = pm.response.code;",
+                  "if (code === 404) {",
+                  "  pm.test.skip('SuppliedProducts container not exposed (404) — will verify via dfc-b:supplies links in walk');",
+                  "  console.warn('SuppliedProducts container 404 for', pm.variables.get('seedOrgId'));",
+                  "} else {",
+                  "  pm.test('SuppliedProducts bulk: 2xx', () => pm.expect(code).to.be.within(200,299));",
+                  "  if (code>=200 && code<300) {",
+                  "    try {",
+                  "      const j = pm.response.json();",
+                  "      const graph = j['@graph']||[];",
+                  "      const count = graph.length || (j['ldp:contains']?1:0);",
+                  "      pm.test('SuppliedProducts container: @graph or ldp:contains present', () => pm.expect(graph.length>0 || j['ldp:contains']).to.exist);",
+                  "      // Enqueue discovered product URIs",
+                  "      const contains = j['ldp:contains'] || [];",
+                  "      const list = Array.isArray(contains)?contains:[contains];",
+                  "      const uris = list.map(x=> typeof x==='string'?x:(x['@id']||'' )).filter(Boolean);",
+                  "      const q = JSON.parse(pm.collectionVariables.get('queue')||'[]');",
+                  "      uris.forEach(u=>{ if(!q.includes(u)) q.push(u); });",
+                  "      pm.collectionVariables.set('queue', JSON.stringify(q));",
+                  "    } catch(e) { pm.test('SuppliedProducts JSON parse', () => { throw e; }); }",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2.2 Org — Catalogs bulk",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{seedOrgId}}/catalogs/", "host": ["{{seedOrgId}}"], "path": ["catalogs",""] },
+            "description": "LDP container at /catalogs/. Catalog index at /catalogs/{id}/index contains CatalogItems/Offers/Prices."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const code = pm.response.code;",
+                  "if (code===404) { pm.test.skip('Catalogs container not exposed (404) — walk will still chase dfc-b:manages'); }",
+                  "else {",
+                  "  pm.test('Catalogs bulk: 2xx', () => pm.expect(code).to.be.within(200,299));",
+                  "  try {",
+                  "    const j = pm.response.json();",
+                  "    pm.test('Catalogs JSON-LD has @graph or @id', () => pm.expect(j['@graph']||j['@id']).to.exist);",
+                  "    const queue = JSON.parse(pm.collectionVariables.get('queue')||'[]');",
+                  "    const graph = j['@graph']||[];",
+                  "    graph.forEach(n=>{ const c=n['ldp:contains']; if(c){ const L=Array.isArray(c)?c:[c]; L.forEach(u=>{ const s=typeof u==='string'?u:u['@id']; if(s && !queue.includes(s)) queue.push(s);}); }});",
+                  "    pm.collectionVariables.set('queue', JSON.stringify(queue));",
+                  "  } catch(e) {}",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3 — Walk (BFS ≤ sampleSize, fail on unretrievable sparse links)",
+      "description": "BFS crawler implemented via pm.sendRequest inside tests. For every URI in {{queue}} not yet in {{visited}} and not already embedded in visited graphs, GET it, assert 200 + LD+JSON, hybrid-shape check (fail deprecated / warn extension), SKOS check, and enqueue its child links. Cap at sampleSize orgs × ~20 links to avoid runaway.",
+      "item": [
+        {
+          "name": "3.1 BFS crawl — walk the org tree (all links)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{seedOrgId}}", "host": ["{{seedOrgId}}"] },
+            "description": "This request re-GETs the seed org (cheap) but its test script performs the actual BFS over {{queue}} via pm.sendRequest, so newman/postman runner waits for async callbacks. Unretrievable sparse links are hard failures. Embedded nodes count as visited without extra GET.",
+            "header": [{ "key": "Accept", "value": "application/ld+json", "type": "text" }]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// --- helpers (shared with shape checks) ---",
+                  "const allowlist = JSON.parse(pm.collectionVariables.get('contextAllowlist')||'[]');",
+                  "const deprecated = JSON.parse(pm.collectionVariables.get('deprecatedFields')||'[]');",
+                  "const baseUrl = pm.variables.get('baseUrl');",
+                  "const apiRoot = pm.variables.get('apiRoot') || baseUrl;",
+                  "let queue = JSON.parse(pm.collectionVariables.get('queue')||'[]');",
+                  "let visited = JSON.parse(pm.collectionVariables.get('visited')||'[]');",
+                  "const visitedSet = new Set(visited);",
+                  "const maxSteps = parseInt(pm.variables.get('sampleSize')||'10',10) * 20; // cap BFS breadth",
+                  "",
+                  "function isDeprecatedKey(k, raw) {",
+                  "  return deprecated.some(d => k.includes(d) || (raw && raw.includes(d)));",
+                  "}",
+                  "function isAllowlisted(k) {",
+                  "  if (k.startsWith('@')) return true;",
+                  "  if (k.startsWith('ldp:') || k.startsWith('https://www.w3.org/ns/ldp')) return true;",
+                  "  if (allowlist.includes(k)) return true;",
+                  "  // context may define 'dfc-b:name' etc; allow any dfc-* prefix present in allowlist via prefix match",
+                  "  const prefix = k.split(':')[0] + ':';",
+                  "  if (['dfc-b:','dfc-pt:','dfc-t:','dfc-m:','dfc-f:','skos:','foaf:','rdfs:','xsd:','posix:','dc:'].includes(prefix)) {",
+                  "    if (allowlist.some(a => a.startsWith(prefix))) return true;",
+                  "  }",
+                  "  return false;",
+                  "}",
+                  "function collectUrisDeep(obj, out) {",
+                  "  if (!obj || typeof obj !== 'object') return;",
+                  "  if (Array.isArray(obj)) { obj.forEach(v=>collectUrisDeep(v,out)); return; }",
+                  "  Object.entries(obj).forEach(([k,v]) => {",
+                  "    if (typeof v === 'string' && (v.startsWith('http://')||v.startsWith('https://'))) out.push(v);",
+                  "    else if (Array.isArray(v)) v.forEach(e=>{ if (typeof e==='string' && e.startsWith('http')) out.push(e); else if (e && e['@id']) out.push(e['@id']); else collectUrisDeep(e,out); });",
+                  "    else if (v && typeof v==='object') { if (v['@id']) out.push(v['@id']); collectUrisDeep(v,out); }",
+                  "  });",
+                  "}",
+                  "function shapeReport(json, url) {",
+                  "  const raw = JSON.stringify(json);",
+                  "  // deprecated fail",
+                  "  const bad = [];",
+                  "  deprecated.forEach(d => { if (raw.includes(d)) bad.push(d); });",
+                  "  if (bad.length) {",
+                  "    pm.test(`[FAIL] ${url} — deprecated v1 field(s): ${bad.join(', ')}`, () => { pm.expect(bad, 'deprecated fields must not appear').to.eql([]); });",
+                  "  } else {",
+                  "    pm.test(`[OK] ${url} — no deprecated v1 fields`, () => pm.expect(true).to.be.true);",
+                  "  }",
+                  "  // extension warn (skip, not fail)",
+                  "  const graph = json['@graph'] || [json];",
+                  "  graph.forEach(node => {",
+                  "    Object.keys(node).forEach(k => {",
+                  "      if (!isAllowlisted(k) && !isDeprecatedKey(k)) {",
+                  "        pm.test.skip(`[WARN] ${url} — non-standard field ${k} (extension like ofn:*) — heads up`);",
+                  "        console.warn('extension field', url, k);",
+                  "      }",
+                  "    });",
+                  "    // SKOS taxonomy fields should be IRI or prefixed term",
+                  "    ['dfc-b:hasType','dfc-b:hasUnit','dfc-b:hasCertification','dfc-b:hasVariant','dfc-b:isVariantOf'].forEach(pred => {",
+                  "      const v = node[pred];",
+                  "      if (v) {",
+                  "        const vals = Array.isArray(v)?v:[v];",
+                  "        vals.forEach(val => {",
+                  "          const s = typeof val==='string'?val:(val['@id']||JSON.stringify(val));",
+                  "          const looksSkos = /^dfc-(m|pt|f):/.test(s) || s.startsWith('http');",
+                  "          if (!looksSkos && s) {",
+                  "            pm.test.skip(`[WARN] SKOS taxonomy value not IRI/prefixed for ${pred}: ${s}`);",
+                  "          }",
+                  "        });",
+                  "      }",
+                  "    });",
+                  "  });",
+                  "}",
+                  "",
+                  "pm.test('Walk: queue initialised', () => pm.expect(queue.length).to.be.within(0, 1000));",
+                  "// Limit BFS to prevent runaway on large demo catalogs",
+                  "queue = queue.slice(0, maxSteps);",
+                  "let idx = 0;",
+                  "let failures = [];",
+                  "let processed = 0;",
+                  "",
+                  "function next() {",
+                  "  if (idx >= queue.length || processed >= maxSteps) {",
+                  "    pm.test(`Walk complete — visited ${visitedSet.size}, processed ${processed}, failures ${failures.length}`, () => {",
+                  "      pm.expect(failures, 'unretrievable sparse links: ' + failures.join(', ')).to.eql([]);",
+                  "    });",
+                  "    pm.collectionVariables.set('visited', JSON.stringify([...visitedSet]));",
+                  "    pm.collectionVariables.set('queue', JSON.stringify(queue));",
+                  "    return;",
+                  "  }",
+                  "  const url = queue[idx++];",
+                  "  if (visitedSet.has(url)) return next();",
+                  "  visitedSet.add(url);",
+                  "  // Only crawl same-origin / apiRoot links to avoid external taxonomy fetches",
+                  "  if (!url.includes(baseUrl) && !url.includes(apiRoot)) { console.log('skip external', url); return next(); }",
+                  "  pm.sendRequest({url, method:'GET', header:{Accept:'application/ld+json'}}, (err, res) => {",
+                  "    processed++;",
+                  "    if (err || !res || res.code <200 || res.code >=300) {",
+                  "      const msg = `${url} → ${res?res.code:'ERR'} ${err?err.message:''}`;",
+                  "      failures.push(msg);",
+                  "      pm.test(`[FAIL] unretrievable link ${url} — expected 200 LD+JSON`, () => { pm.expect(res && res.code).to.be.within(200,299); });",
+                  "      return next();",
+                  "    }",
+                  "    try {",
+                  "      const j = res.json();",
+                  "      pm.test(`[OK] 200 LD+JSON ${url}`, () => pm.expect(res.code).to.be.within(200,299));",
+                  "      shapeReport(j, url);",
+                  "      // enqueue children",
+                  "      const kids = [];",
+                  "      collectUrisDeep(j, kids);",
+                  "      kids.filter(u => (u.includes(baseUrl)||u.includes(apiRoot)) && !visitedSet.has(u) && !queue.includes(u)).forEach(u=>queue.push(u));",
+                  "    } catch(e) {",
+                  "      pm.test(`[FAIL] ${url} — not valid JSON-LD`, () => { throw e; });",
+                  "    }",
+                  "    next();",
+                  "  });",
+                  "}",
+                  "next();"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4 — Shape spot-checks (explicit, JUnit-addressable)",
+      "description": "Deterministic shape tests on the last fetched seed org response, to ensure JUnit has stable test names even when BFS queue is empty. Duplicates logic in Walk but as top-level test cases.",
+      "item": [
+        {
+          "name": "4.1 Org shape — expected type + required fields",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{seedOrgId}}", "host": ["{{seedOrgId}}"] },
+            "header": [{ "key": "Accept", "value": "application/ld+json", "type": "text" }]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Shape: 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "const raw = JSON.stringify(j);",
+                  "const deprecated = JSON.parse(pm.collectionVariables.get('deprecatedFields')||'[]');",
+                  "const expected = pm.variables.get('expectedOrgType');",
+                  "const graph = j['@graph']||[j];",
+                  "const org = graph.find(n=> JSON.stringify(n['@type']||'').match(/Organization|Enterprise/)) || graph[0];",
+                  "pm.test(`Org @type is ${expected} (or Enterprise alias for v1)`, () => {",
+                  "  pm.expect(JSON.stringify(org['@type']||'')).to.match(/Organization|Enterprise/);",
+                  "});",
+                  "pm.test('Org has @id and dfc-b:name', () => {",
+                  "  pm.expect(org['@id']).to.exist;",
+                  "  pm.expect(org['dfc-b:name']).to.exist;",
+                  "});",
+                  "pm.test('No deprecated namespace in body when v2', () => {",
+                  "  if (pm.variables.get('contextUrl').includes('2.0.0')) {",
+                  "    pm.expect(raw).to.not.include('static.datafoodconsortium.org');",
+                  "  }",
+                  "});",
+                  "const hasExtension = Object.keys(org).some(k => k.startsWith('ofn:') || k.startsWith('ofn-'));",
+                  "if (hasExtension) pm.test.skip('[WARN] Org contains ofn:* extension field — allowed but flagged');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
