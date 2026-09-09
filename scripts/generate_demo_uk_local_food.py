@@ -169,19 +169,36 @@ PRODUCT_ICON_MAP: dict[str, dict] = {
 # with commons.wikimedia.org and copy author/license into ATTRIBUTION.json.
 # For now, mode=wikimedia will use these URLs instead of local SVGs (with attribution).
 WIKIMEDIA_IMAGES: dict[str, dict] = {
-    "carrot": {"url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Carrots.jpg", "author": "Wikimedia Commons — CC-BY-SA 4.0", "license": "CC-BY-SA-4.0", "source": "https://commons.wikimedia.org/wiki/File:Carrots.jpg"},
-    "potato": {"url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Potato.jpg", "author": "Wikimedia Commons — CC-BY-SA 4.0", "license": "CC-BY-SA-4.0", "source": "https://commons.wikimedia.org/wiki/File:Potato.jpg"},
-    "tomato": {"url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Tomatoes.jpg", "author": "Wikimedia Commons — CC-BY-SA 4.0", "license": "CC-BY-SA-4.0", "source": "https://commons.wikimedia.org/wiki/File:Tomatoes.jpg"},
-    "apple": {"url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg", "author": "Wikimedia Commons — CC-BY 4.0", "license": "CC-BY-4.0", "source": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg"},
-    "apples": {"url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg", "author": "Wikimedia Commons — CC-BY 4.0", "license": "CC-BY-4.0", "source": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg"},
-    "strawberry": {"url": "https://upload.wikimedia.org/wikipedia/commons/2/29/PerfectStrawberry.jpg", "author": "Wikimedia Commons — CC-BY-SA 4.0", "license": "CC-BY-SA-4.0", "source": "https://commons.wikimedia.org/wiki/File:PerfectStrawberry.jpg"},
-    "egg": {"url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Free_range_eggs.jpg", "author": "Wikimedia Commons — CC-BY 2.0", "license": "CC-BY-2.0", "source": "https://commons.wikimedia.org/wiki/File:Free_range_eggs.jpg"},
-    "milk": {"url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Milk_glass.jpg", "author": "Wikimedia Commons — CC-BY-SA 4.0", "license": "CC-BY-SA-4.0", "source": "https://commons.wikimedia.org/wiki/File:Milk_glass.jpg"},
-    "bread": {"url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Sourdough_bread.jpg", "author": "Wikimedia Commons — CC-BY-SA 4.0", "license": "CC-BY-SA-4.0", "source": "https://commons.wikimedia.org/wiki/File:Sourdough_bread.jpg"},
-    "honey": {"url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Honey_jar.jpg", "author": "Wikimedia Commons — CC-BY-SA 4.0", "license": "CC-BY-SA-4.0", "source": "https://commons.wikimedia.org/wiki/File:Honey_jar.jpg"},
-    "beef": {"url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Beef_steak.jpg", "author": "Wikimedia Commons — CC-BY 4.0", "license": "CC-BY-4.0", "source": "https://commons.wikimedia.org/wiki/File:Beef_steak.jpg"},
-    "chicken": {"url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Chicken.jpg", "author": "Wikimedia Commons — CC-BY-SA 4.0", "license": "CC-BY-SA-4.0", "source": "https://commons.wikimedia.org/wiki/File:Chicken.jpg"},
-    # Fallback for any slug not listed here: local placeholder is used even in wikimedia mode
+    "apples": {"url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg", "author": "Abhijit Tembhekar from Mumbai, India", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File%3ARed_Apple.jpg"},
+    "beef": {"url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Standing-rib-roast.jpg", "author": "Michael C. Berch, aka MCB at en.wikipedia", "license": "CC BY-SA 2.5", "source": "https://commons.wikimedia.org/wiki/File%3AStanding-rib-roast.jpg"},
+    "beetroot": {"url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Beets-Bundle.jpg", "author": "Evan-Amos", "license": "CC0", "source": "https://commons.wikimedia.org/wiki/File%3ABeets-Bundle.jpg"},
+    "bread": {"url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Home_made_sour_dough_bread.jpg", "author": "Tomascastelazo", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File%3AHome_made_sour_dough_bread.jpg"},
+    "butter": {"url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Block_of_butter_20200928_080207.jpg", "author": "Salicyna", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File%3ABlock_of_butter_20200928_080207.jpg"},
+    "carrot": {"url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Carrots_of_many_colors.jpg", "author": "Stephen Ausmus", "license": "Public domain", "source": "https://commons.wikimedia.org/wiki/File%3ACarrots_of_many_colors.jpg"},
+    "chicken": {"url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Ayam_kampung_free_range_chicken_meat_Indonesia.JPG", "author": "Sakurai Midori", "license": "CC BY 3.0", "source": "https://commons.wikimedia.org/wiki/File%3AAyam_kampung_free_range_chicken_meat_Indonesia.JPG"},
+    "courgette": {"url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/TwinZucchini.jpg", "author": "Jonathunder", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File%3ATwinZucchini.jpg"},
+    "cucumber": {"url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Cucumber_in_jaffna.JPG", "author": "Maathavan", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File%3ACucumber_in_jaffna.JPG"},
+    "egg": {"url": "https://upload.wikimedia.org/wikipedia/commons/7/75/FreeRangeEgg.jpg", "author": "Unknown (Wikimedia Commons)", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File%3AFreeRangeEgg.jpg"},
+    "fruit-juice": {"url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Apple_juice_with_3apples.jpg", "author": "Flunse (Patrick Geltinger)", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File%3AApple_juice_with_3apples.jpg"},
+    "goat-fresh-cheese": {"url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Crottin_02.jpg", "author": "Coyau", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File%3ACrottin_02.jpg"},
+    "honey": {"url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Three_French_monofloral_honey_jars.jpg", "author": "Hayden Soloviev", "license": "CC BY 4.0", "source": "https://commons.wikimedia.org/wiki/File%3AThree_French_monofloral_honey_jars.jpg"},
+    "jam": {"url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Strawberry_jam_on_a_dish.JPG", "author": "Patr\u00edciaR", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File%3AStrawberry_jam_on_a_dish.JPG"},
+    "kale": {"url": "https://upload.wikimedia.org/wikipedia/commons/2/27/CSA-Red-Russian-Kale.jpg", "author": "Evan-Amos", "license": "Public domain", "source": "https://commons.wikimedia.org/wiki/File:CSA-Red-Russian-Kale.jpg", "note": "File description reads \"rhubarb\" (likely copy-paste error); filename and donor series indicate Red Russian Kale."},
+    "lamb": {"url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Lamb_meat.jpg", "author": "Pujanak", "license": "Public domain", "source": "https://commons.wikimedia.org/wiki/File%3ALamb_meat.jpg"},
+    "leek": {"url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Prei_winter_Farinto_geoogst.jpg", "author": "Rasbak", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Prei_winter_Farinto_geoogst.jpg"},
+    "mature-cheese": {"url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Somerset-Cheddar.jpg", "author": "J.P.Lon", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File%3ASomerset-Cheddar.jpg"},
+    "milk": {"url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Milk-bottle.jpg", "author": "FiveRings (talk)", "license": "CC BY 3.0", "source": "https://commons.wikimedia.org/wiki/File%3AMilk-bottle.jpg"},
+    "onion": {"url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Mixed_onions.jpg", "author": "Colin", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File%3AMixed_onions.jpg"},
+    "pear": {"url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Four_pears.jpg", "author": "Rhododendrites", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File%3AFour_pears.jpg"},
+    "plum": {"url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Red-Plums.jpg", "author": "Evan-Amos", "license": "CC0", "source": "https://commons.wikimedia.org/wiki/File%3ARed-Plums.jpg"},
+    "pork": {"url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Tomahawk_Pork_Chop_from_Netherlands.jpg", "author": "Peachyeung316", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File%3ATomahawk_Pork_Chop_from_Netherlands.jpg"},
+    "potato": {"url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Potato_harvest_-_geograph.org.uk_-_1537967.jpg", "author": "Richard Webb", "license": "CC BY-SA 2.0", "source": "https://commons.wikimedia.org/wiki/File%3APotato_harvest_-_geograph.org.uk_-_1537967.jpg"},
+    "processed-vegetable": {"url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/BasilPesto.JPG", "author": "\u2c6e", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File%3ABasilPesto.JPG"},
+    "raspberry": {"url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Raspberries_%28Rubus_Idaeus%29.jpg", "author": "Juhanson", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File%3ARaspberries_%28Rubus_Idaeus%29.jpg"},
+    "spinach": {"url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Spinacia_oleracea_bd-1.jpg", "author": "Kayser Ahmad", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File%3ASpinacia_oleracea_bd-1.jpg"},
+    "strawberry": {"url": "https://upload.wikimedia.org/wikipedia/commons/d/de/FraiseFruitPhoto.jpg", "author": "FoeNyx, France", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File%3AFraiseFruitPhoto.jpg"},
+    "tomato": {"url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Tomatoes_plain_and_sliced.jpg", "author": "\u00a9 2005 User:FoeNyx", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File%3ATomatoes_plain_and_sliced.jpg"},
+    "vegetable": {"url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Vegetables_Market_in_Northern_Ghana.jpg", "author": "Ibn Shiraz", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File%3AVegetables_Market_in_Northern_Ghana.jpg"},
 }
 
 LOGO_PALETTE = [
@@ -230,24 +247,26 @@ def _logo_initials(name: str) -> str:
 def _product_icon(slug_key: str) -> dict:
     return PRODUCT_ICON_MAP.get(slug_key, {"shape": "crate", "bg": "#f5f5f5", "fg": "#616161", "glyph": "▦"})
 
-def _write_logo_svg(path: Path, org_name: str, org_slug: str, rng: random.Random) -> None:
+def _write_logo_svg(path: Path, org_name: str, org_slug: str) -> None:
     initials = _logo_initials(org_name)
-    bg, fg = rng.choice(LOGO_PALETTE)
-    # Deterministic hue tweak from slug hash
+    # Filesystem-independent determinism: palette from slug hash, NOT the shared
+    # rng stream (regen must be byte-identical whether or not images/ exists).
     h = int(hashlib.md5(org_slug.encode()).hexdigest()[:2], 16)
+    bg, fg = LOGO_PALETTE[h % len(LOGO_PALETTE)]
     title = html.escape(org_name)
     # Simple farm monogram: circle + initials + subtle field lines
     svg = f"""<!-- CC0 1.0 — generated placeholder logo for demo only -->\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"{title} logo\">\n<title>{title} logo</title>\n<rect width=\"400\" height=\"400\" rx=\"24\" fill=\"{bg}\"/>\n<circle cx=\"200\" cy=\"170\" r=\"96\" fill=\"white\" opacity=\"0.92\"/>\n<circle cx=\"200\" cy=\"170\" r=\"84\" fill=\"none\" stroke=\"{fg}\" stroke-width=\"6\"/>\n<text x=\"200\" y=\"196\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"64\" fill=\"{fg}\">{html.escape(initials)}</text>\n<g stroke=\"{fg}\" stroke-linecap=\"round\" opacity=\"0.35\">\n  <path d=\"M40 300 Q200 250 360 300\" fill=\"none\" stroke-width=\"8\"/>\n  <path d=\"M40 330 Q200 280 360 330\" fill=\"none\" stroke-width=\"6\"/>\n</g>\n<text x=\"200\" y=\"365\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" letter-spacing=\"0.08em\" fill=\"{fg}\" opacity=\"0.9\">{title.upper()}</text>\n</svg>\n"""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(svg, encoding="utf-8")
 
-def _write_product_svg(path: Path, prod_name: str, prod_slug: str, rng: random.Random) -> None:
+def _write_product_svg(path: Path, prod_name: str, prod_slug: str) -> None:
     icon = _product_icon(prod_slug)
     bg, fg = icon["bg"], icon["fg"]
     title = html.escape(prod_name)
     slug_label = html.escape(prod_slug)
-    # Small deterministic accent dot
-    accent = rng.choice(["#ffffff", fg])
+    # Filesystem-independent determinism: accent from slug hash, not shared rng.
+    h = int(hashlib.md5(prod_slug.encode()).hexdigest()[:2], 16)
+    accent = "#ffffff" if h % 2 == 0 else fg
     svg = f"""<!-- CC0 1.0 — generated placeholder product image for demo only -->\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"600\" viewBox=\"0 0 800 600\" role=\"img\" aria-label=\"{title}\">\n<title>{title}</title>\n<rect width=\"800\" height=\"600\" rx=\"16\" fill=\"{bg}\"/>\n<rect x=\"48\" y=\"48\" width=\"704\" height=\"404\" rx=\"16\" fill=\"white\" opacity=\"0.96\" stroke=\"{fg}\" stroke-width=\"2\"/>\n<circle cx=\"400\" cy=\"220\" r=\"92\" fill=\"{fg}\" opacity=\"0.12\"/>\n<circle cx=\"400\" cy=\"220\" r=\"72\" fill=\"{fg}\" opacity=\"0.18\"/>\n<circle cx=\"418\" cy=\"198\" r=\"10\" fill=\"{accent}\" opacity=\"0.9\"/>\n<text x=\"400\" y=\"382\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"28\" fill=\"{fg}\">{title}</text>\n<text x=\"400\" y=\"412\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" letter-spacing=\"0.06em\" fill=\"{fg}\" opacity=\"0.65\">{slug_label} · dfc-pt:{slug_label}</text>\n</svg>\n"""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(svg, encoding="utf-8")
@@ -363,7 +382,7 @@ def build(args):
         # Generate CC0 logo SVG for this org (deterministic)
         logo_rel = f"images/logos/{org['slug']}.svg"
         logo_path = out_root / logo_rel
-        _write_logo_svg(logo_path, org["name"], org["slug"], rng)
+        _write_logo_svg(logo_path, org["name"], org["slug"])
         logo_entries[org["slug"]] = {
             "org": org["name"],
             "slug": org["slug"],
@@ -466,7 +485,7 @@ def build(args):
             # Only write once per product type (deterministic, idempotent)
             if prod_slug not in product_image_entries:
                 if not placeholder_path.exists():
-                    _write_product_svg(placeholder_path, prod_name, prod_slug, rng)
+                    _write_product_svg(placeholder_path, prod_name, prod_slug)
                 product_image_entries[prod_slug] = {
                     "productType": prod_slug,
                     "path": placeholder_rel,
@@ -477,6 +496,9 @@ def build(args):
                 # If wikimedia mode and we have a real URL for this slug, also record attribution stub
                 if images_mode == "wikimedia" and prod_slug in WIKIMEDIA_IMAGES:
                     wm = WIKIMEDIA_IMAGES[prod_slug]
+                    note = "wikimedia mode: dfc-b:Image will be wikimediaUrl; placeholder remains as fallback. Attribution required on demo site."
+                    if wm.get("note"):
+                        note += " File note: " + wm["note"]
                     attribution_entries.append({
                         "productType": prod_slug,
                         "dfc-pt": has_type_short,
@@ -485,7 +507,7 @@ def build(args):
                         "license": wm["license"],
                         "source": wm["source"],
                         "usedAs": placeholder_rel,
-                        "note": "wikimedia mode: dfc-b:Image will be wikimediaUrl; placeholder remains as fallback. Attribution required on demo site.",
+                        "note": note,
                     })
                 elif images_mode == "wikimedia":
                     attribution_entries.append({
@@ -604,9 +626,8 @@ def build(args):
         })
     write_jsonld(out_root / "demo_uk_local_food.jsonld", combined)
 
-    # Write image manifests
+    # Write image manifests (no timestamps — output must be byte-identical for same seed)
     images_manifest = {
-        "generatedAt": __import__("datetime").datetime.utcnow().isoformat() + "Z",
         "seed": args.seed,
         "producers": args.producers,
         "imagesMode": images_mode,
@@ -620,7 +641,6 @@ def build(args):
     attribution = {
         "mode": images_mode,
         "seed": args.seed,
-        "generatedAt": images_manifest["generatedAt"],
         "licenses": {
             "placeholder": "CC0-1.0 — no attribution required. https://creativecommons.org/publicdomain/zero/1.0/",
             "wikimedia": "Per-image CC-BY / CC-BY-SA — attribution required (see entries). Placeholder entries remain CC0.",
