@@ -13,7 +13,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich",
-      "dfc-b:totalTheoreticalStock": 161
+      "dfc-b:totalTheoreticalStock": 92,
+      "dfc-b:Image": "images/products/beef.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich/SuppliedProducts/free-range-eggs-12-2",
@@ -27,7 +28,8 @@
         "dfc-b:value": 100.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich",
-      "dfc-b:totalTheoreticalStock": 149
+      "dfc-b:totalTheoreticalStock": 33,
+      "dfc-b:Image": "images/products/egg.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich/SuppliedProducts/plums-victoria-3",
@@ -41,7 +43,8 @@
         "dfc-b:value": 100.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich",
-      "dfc-b:totalTheoreticalStock": 31
+      "dfc-b:totalTheoreticalStock": 61,
+      "dfc-b:Image": "images/products/plum.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich/SuppliedProducts/beetroot-bunch-4",
@@ -55,7 +58,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich",
-      "dfc-b:totalTheoreticalStock": 161
+      "dfc-b:totalTheoreticalStock": 114,
+      "dfc-b:Image": "images/products/beetroot.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich/SuppliedProducts/cucumber-5",
@@ -69,7 +73,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich",
-      "dfc-b:totalTheoreticalStock": 159
+      "dfc-b:totalTheoreticalStock": 73,
+      "dfc-b:Image": "images/products/cucumber.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol/SuppliedProducts/leeks-trimmed-1",
@@ -83,7 +88,8 @@
         "dfc-b:value": 100.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol",
-      "dfc-b:totalTheoreticalStock": 111
+      "dfc-b:totalTheoreticalStock": 65,
+      "dfc-b:Image": "images/products/leek.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol/SuppliedProducts/seasonal-veg-box-small-2",
@@ -97,7 +103,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol",
-      "dfc-b:totalTheoreticalStock": 178
+      "dfc-b:totalTheoreticalStock": 60,
+      "dfc-b:Image": "images/products/vegetable.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol/SuppliedProducts/apple-juice-cloudy-3",
@@ -111,7 +118,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol",
-      "dfc-b:totalTheoreticalStock": 125
+      "dfc-b:totalTheoreticalStock": 98,
+      "dfc-b:Image": "images/products/fruit-juice.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol/SuppliedProducts/onions-brown-4",
@@ -125,7 +133,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol",
-      "dfc-b:totalTheoreticalStock": 88
+      "dfc-b:totalTheoreticalStock": 37,
+      "dfc-b:Image": "images/products/onion.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes/SuppliedProducts/pears-conference-1",
@@ -139,7 +148,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes",
-      "dfc-b:totalTheoreticalStock": 109
+      "dfc-b:totalTheoreticalStock": 65,
+      "dfc-b:Image": "images/products/pear.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes/SuppliedProducts/raspberries-2",
@@ -153,7 +163,8 @@
         "dfc-b:value": 200.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes",
-      "dfc-b:totalTheoreticalStock": 104
+      "dfc-b:totalTheoreticalStock": 175,
+      "dfc-b:Image": "images/products/raspberry.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes/SuppliedProducts/free-range-eggs-6-3",
@@ -167,7 +178,8 @@
         "dfc-b:value": 100.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes",
-      "dfc-b:totalTheoreticalStock": 27
+      "dfc-b:totalTheoreticalStock": 20,
+      "dfc-b:Image": "images/products/egg.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes/SuppliedProducts/potatoes-maris-piper-4",
@@ -181,7 +193,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes",
-      "dfc-b:totalTheoreticalStock": 47
+      "dfc-b:totalTheoreticalStock": 130,
+      "dfc-b:Image": "images/products/potato.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath/SuppliedProducts/sourdough-loaf-1",
@@ -195,7 +208,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath",
-      "dfc-b:totalTheoreticalStock": 85
+      "dfc-b:totalTheoreticalStock": 103,
+      "dfc-b:Image": "images/products/bread.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath/SuppliedProducts/strawberries-2",
@@ -209,7 +223,8 @@
         "dfc-b:value": 100.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath",
-      "dfc-b:totalTheoreticalStock": 113
+      "dfc-b:totalTheoreticalStock": 177,
+      "dfc-b:Image": "images/products/strawberry.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath/SuppliedProducts/raw-wildflower-honey-3",
@@ -223,7 +238,8 @@
         "dfc-b:value": 100.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath",
-      "dfc-b:totalTheoreticalStock": 96
+      "dfc-b:totalTheoreticalStock": 133,
+      "dfc-b:Image": "images/products/honey.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath/SuppliedProducts/kale-curly-4",
@@ -237,7 +253,8 @@
         "dfc-b:value": 200.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath",
-      "dfc-b:totalTheoreticalStock": 69
+      "dfc-b:totalTheoreticalStock": 92,
+      "dfc-b:Image": "images/products/kale.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud/SuppliedProducts/rye-bread-1",
@@ -251,7 +268,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud",
-      "dfc-b:totalTheoreticalStock": 97
+      "dfc-b:totalTheoreticalStock": 57,
+      "dfc-b:Image": "images/products/bread.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud/SuppliedProducts/butter-salted-block-2",
@@ -265,7 +283,8 @@
         "dfc-b:value": 100.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud",
-      "dfc-b:totalTheoreticalStock": 133
+      "dfc-b:totalTheoreticalStock": 181,
+      "dfc-b:Image": "images/products/butter.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud/SuppliedProducts/whole-milk-3",
@@ -279,7 +298,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud",
-      "dfc-b:totalTheoreticalStock": 188
+      "dfc-b:totalTheoreticalStock": 128,
+      "dfc-b:Image": "images/products/milk.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud/SuppliedProducts/chicken-whole-4",
@@ -293,7 +313,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud",
-      "dfc-b:totalTheoreticalStock": 192
+      "dfc-b:totalTheoreticalStock": 136,
+      "dfc-b:Image": "images/products/chicken.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york/SuppliedProducts/heritage-tomatoes-1",
@@ -307,7 +328,8 @@
         "dfc-b:value": 100.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york",
-      "dfc-b:totalTheoreticalStock": 136
+      "dfc-b:totalTheoreticalStock": 60,
+      "dfc-b:Image": "images/products/tomato.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york/SuppliedProducts/lamb-leg-joint-2",
@@ -321,7 +343,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york",
-      "dfc-b:totalTheoreticalStock": 82
+      "dfc-b:totalTheoreticalStock": 180,
+      "dfc-b:Image": "images/products/lamb.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york/SuppliedProducts/apples-mixed-heritage-3",
@@ -335,7 +358,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york",
-      "dfc-b:totalTheoreticalStock": 76
+      "dfc-b:totalTheoreticalStock": 55,
+      "dfc-b:Image": "images/products/apples.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york/SuppliedProducts/pork-shoulder-4",
@@ -349,7 +373,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york",
-      "dfc-b:totalTheoreticalStock": 136
+      "dfc-b:totalTheoreticalStock": 158,
+      "dfc-b:Image": "images/products/pork.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome/SuppliedProducts/basil-pesto-100g-1",
@@ -363,7 +388,8 @@
         "dfc-b:value": 100.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome",
-      "dfc-b:totalTheoreticalStock": 160
+      "dfc-b:totalTheoreticalStock": 21,
+      "dfc-b:Image": "images/products/processed-vegetable.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome/SuppliedProducts/mature-cheddar-cow-2",
@@ -377,7 +403,8 @@
         "dfc-b:value": 100.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome",
-      "dfc-b:totalTheoreticalStock": 153
+      "dfc-b:totalTheoreticalStock": 144,
+      "dfc-b:Image": "images/products/mature-cheese.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome/SuppliedProducts/courgettes-3",
@@ -391,7 +418,8 @@
         "dfc-b:value": 100.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome",
-      "dfc-b:totalTheoreticalStock": 105
+      "dfc-b:totalTheoreticalStock": 139,
+      "dfc-b:Image": "images/products/courgette.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome/SuppliedProducts/jam-strawberry-4",
@@ -405,7 +433,8 @@
         "dfc-b:value": 100.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome",
-      "dfc-b:totalTheoreticalStock": 200
+      "dfc-b:totalTheoreticalStock": 184,
+      "dfc-b:Image": "images/products/jam.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury/SuppliedProducts/carrots-washed-1",
@@ -419,7 +448,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury",
-      "dfc-b:totalTheoreticalStock": 167
+      "dfc-b:totalTheoreticalStock": 127,
+      "dfc-b:Image": "images/products/carrot.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury/SuppliedProducts/spinach-baby-leaf-2",
@@ -433,7 +463,8 @@
         "dfc-b:value": 150.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury",
-      "dfc-b:totalTheoreticalStock": 157
+      "dfc-b:totalTheoreticalStock": 186,
+      "dfc-b:Image": "images/products/spinach.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury/SuppliedProducts/fresh-goats-cheese-3",
@@ -447,7 +478,8 @@
         "dfc-b:value": 150.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury",
-      "dfc-b:totalTheoreticalStock": 131
+      "dfc-b:totalTheoreticalStock": 179,
+      "dfc-b:Image": "images/products/goat-fresh-cheese.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury/SuppliedProducts/potatoes-maris-piper-4",
@@ -461,7 +493,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury",
-      "dfc-b:totalTheoreticalStock": 139
+      "dfc-b:totalTheoreticalStock": 114,
+      "dfc-b:Image": "images/products/potato.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury/SuppliedProducts/sourdough-loaf-5",
@@ -475,7 +508,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury",
-      "dfc-b:totalTheoreticalStock": 41
+      "dfc-b:totalTheoreticalStock": 99,
+      "dfc-b:Image": "images/products/bread.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford/SuppliedProducts/pears-conference-1",
@@ -489,7 +523,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford",
-      "dfc-b:totalTheoreticalStock": 117
+      "dfc-b:totalTheoreticalStock": 171,
+      "dfc-b:Image": "images/products/pear.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford/SuppliedProducts/mature-cheddar-cow-2",
@@ -503,7 +538,8 @@
         "dfc-b:value": 100.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford",
-      "dfc-b:totalTheoreticalStock": 158
+      "dfc-b:totalTheoreticalStock": 164,
+      "dfc-b:Image": "images/products/mature-cheese.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford/SuppliedProducts/jam-strawberry-3",
@@ -517,7 +553,8 @@
         "dfc-b:value": 100.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford",
-      "dfc-b:totalTheoreticalStock": 27
+      "dfc-b:totalTheoreticalStock": 23,
+      "dfc-b:Image": "images/products/jam.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford/SuppliedProducts/raw-wildflower-honey-4",
@@ -531,7 +568,8 @@
         "dfc-b:value": 100.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford",
-      "dfc-b:totalTheoreticalStock": 191
+      "dfc-b:totalTheoreticalStock": 59,
+      "dfc-b:Image": "images/products/honey.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes/SuppliedProducts/chicken-whole-1",
@@ -545,7 +583,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes",
-      "dfc-b:totalTheoreticalStock": 61
+      "dfc-b:totalTheoreticalStock": 102,
+      "dfc-b:Image": "images/products/chicken.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes/SuppliedProducts/spinach-baby-leaf-2",
@@ -559,7 +598,8 @@
         "dfc-b:value": 150.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes",
-      "dfc-b:totalTheoreticalStock": 121
+      "dfc-b:totalTheoreticalStock": 165,
+      "dfc-b:Image": "images/products/spinach.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes/SuppliedProducts/apple-juice-cloudy-3",
@@ -573,7 +613,8 @@
         "dfc-b:value": 1.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes",
-      "dfc-b:totalTheoreticalStock": 198
+      "dfc-b:totalTheoreticalStock": 74,
+      "dfc-b:Image": "images/products/fruit-juice.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes/SuppliedProducts/heritage-tomatoes-4",
@@ -587,7 +628,8 @@
         "dfc-b:value": 100.0
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes",
-      "dfc-b:totalTheoreticalStock": 108
+      "dfc-b:totalTheoreticalStock": 162,
+      "dfc-b:Image": "images/products/tomato.svg"
     }
   ]
 }

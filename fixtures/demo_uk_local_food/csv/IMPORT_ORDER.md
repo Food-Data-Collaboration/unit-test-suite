@@ -27,9 +27,9 @@ FKs are resolved via `urlid` (`forms.py:74-91` get-or-create stub).
 
 | Step | File | `model-type` | Rows | Key headers |
 |------|------|--------------|------|-------------|
-| 1 | `01_enterprises.csv` | `dfc-b:Enterprise` | 10 | `urlid, dfc-b:name, dfc-b:hasDescription, dfc-b:email, dfc-b:VATnumber, dfc-b:VATStatus, ofn:contact_name, dfc-b:hasPhoneNumber, dfc-b:websitePage` |
+| 1 | `01_enterprises.csv` | `dfc-b:Enterprise` | 10 | `urlid, dfc-b:name, dfc-b:hasDescription, dfc-b:email, dfc-b:VATnumber, dfc-b:VATStatus, ofn:contact_name, dfc-b:hasPhoneNumber, dfc-b:websitePage, dfc-b:logo` — `dfc-b:logo` = `images/logos/<slug>.svg` (CC0, lowercase `l`, single URI) |
 | 2 | `02_addresses.csv` | `dfc-b:Address` | 10 | `urlid, dfc-b:addressOf, dfc-b:hasStreet, dfc-b:hasPostalCode, dfc-b:hasCity, dfc-b:hasCountry, dfc-b:region, dfc-b:latitude, dfc-b:longitude` |
-| 3 | `03_supplied_products.csv` | `dfc-b:SuppliedProduct` | 42 | `urlid, dfc-b:suppliedBy, dfc-b:hasType, dfc-b:name, dfc-b:description, dfc-b:URL` |
+| 3 | `03_supplied_products.csv` | `dfc-b:SuppliedProduct` | 42 | `urlid, dfc-b:suppliedBy, dfc-b:hasType, dfc-b:name, dfc-b:description, dfc-b:URL, dfc-b:Image` — `dfc-b:Image` = `images/products/<type>.svg` (CC0, capital `I`, single URI) or Wikimedia URL in `--images-mode wikimedia` |
 | 4 | `04_customer_categories.csv` | `dfc-b:CustomerCategory` | 10 | `urlid, dfc-b:name, dfc-b:definedBy` |
 | 5 | `05_prices.csv` | `dfc-b:Price` | 42 | `urlid, dfc-b:value, dfc-b:hasUnit` |
 | 6 | `06_catalog_items.csv` | `dfc-b:CatalogItem` | 42 | `urlid, dfc-b:references, dfc-b:managedBy, dfc-b:sku, dfc-b:stockLimitation` — `dfc-b:sku` blank for ~76% (small producers without SKUs) |
@@ -61,4 +61,7 @@ Or via admin UI: visit `/djangoldp-csv/import/?model-type=dfc-b%3AEnterprise` et
   ```bash
   python -c "import csv, json; [print(r) for r in csv.DictReader(open('01_enterprises.csv'))]"
   python -m json.tool ../demo_uk_local_food.jsonld > /dev/null
+  python -m json.tool ../images_manifest.json > /dev/null
+  python -m json.tool ../ATTRIBUTION.json > /dev/null
   ```
+- Images: `dfc-b:logo` (lowercase `l`, `Agent` → `xsd:anyURI`, functional single) and `dfc-b:Image` (capital `I`, `SuppliedProduct` → `xsd:anyURI`, array allowed but emitted single) are **relative** `images/…svg` in placeholder mode (CC0, Postman BFS skips them). In `wikimedia` mode `dfc-b:Image` is an external Wikimedia URL — demo site must render `ATTRIBUTION.json` credits (CC-BY/CC-BY-SA per entry); placeholders remain as fallback and in `images_manifest.json`.

@@ -1,0 +1,11 @@
+{
+  "mode": "placeholder",
+  "seed": 42,
+  "generatedAt": "2026-09-09T21:24:02.540537Z",
+  "licenses": {
+    "placeholder": "CC0-1.0 \u2014 no attribution required. https://creativecommons.org/publicdomain/zero/1.0/",
+    "wikimedia": "Per-image CC-BY / CC-BY-SA \u2014 attribution required (see entries). Placeholder entries remain CC0."
+  },
+  "entries": [],
+  "readme": "In placeholder mode this file lists fallback placeholders (CC0). In wikimedia mode it lists the Wikimedia source URLs that are actually used as dfc-b:Image (require attribution on the demo site). Add the attribution footer to the demo UI."
+}

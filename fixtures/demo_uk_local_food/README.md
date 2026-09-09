@@ -15,7 +15,12 @@ are invented — postcodes are plausible but not tied to real businesses.
 | `supplied_products.jsonld` | `dfc-b:SuppliedProduct` | 42 | `hasType` = `dfc-pt:*` full taxonomy URI, `hasQuantity` with `dfc-m:` unit |
 | `catalog_items.jsonld` | `dfc-b:CatalogItem` + `dfc-b:Offer` (nested `dfc-b:Price`) | 42+42 | Price is via `Offer → hasPrice` (`value` GBP + `VATrate` + `hasUnit`). ~76% of CatalogItems omit `dfc-b:sku` (realistic for small veg producers) |
 | `demo_uk_local_food.jsonld` | `@graph` combined | 126+ | Single file containing all above + `CustomerCategory` (Retail). Same sku sparsity as above |
-| `csv/*.csv` | 7 files | 10/10/42/10/42/42/42 | Derived CSVs importable via `djangoldp_csv` (see `csv/IMPORT_ORDER.md`) |
+| `images/logos/*.svg` | `dfc-b:logo` | 10 | Farm monograms (CC0 placeholders, 400×400) — initials + seeded palette |
+| `images/products/*.svg` | `dfc-b:Image` | ~32 | Promo images per `dfc-pt:*` type (CC0 placeholders, 800×600) — one per product type |
+| `images_manifest.json` | — | 1 | Inventory: per-logo/per-product path + license + seed |
+| `ATTRIBUTION.json` | — | 1 | Photorealism attribution (placeholder=CC0 only; wikimedia=CC-BY list) |
+| `images/README.md` | — | 1 | CC0 note + wikimedia upgrade notes |
+| `csv/*.csv` | 7 files | 10/10/42/10/42/42/42 | Derived CSVs importable via `djangoldp_csv` (see `csv/IMPORT_ORDER.md`) — enterprises now `dfc-b:logo`, products `dfc-b:Image` |
 
 Context: `https://w3id.org/dfc/ontology/context/context_2.0.0.json`.
 Base IRI for JSON-LD: `http://example.org/api/dfc/...` (matches existing fixtures).
@@ -47,13 +52,20 @@ veg/box items omit `dfc-b:sku` to reflect small-scale producers without stock co
 ## Regenerating
 
 ```bash
-# from repo root
+# from repo root — default: local CC0 placeholders (no attribution required)
 python scripts/generate_demo_uk_local_food.py --seed 42 --producers 10
 python scripts/generate_demo_uk_local_food.py --seed 99 --producers 5 --output /tmp/demo
+
+# photorealism stub (uses external Wikimedia CC-BY URLs where a mapping exists;
+# local SVGs remain as fallback; ATTRIBUTION.json must be displayed on the demo site)
+python scripts/generate_demo_uk_local_food.py --images-mode wikimedia --seed 42
+python scripts/generate_demo_uk_local_food.py --images-mode placeholder  # explicit default
 ```
 
+Images via `dfc-b:logo` (single `xsd:anyURI`, lowercase `l` on `Organization`) and `dfc-b:Image` (capital `I` on `SuppliedProduct`, single string) — relative `images/…svg` in placeholder mode, absolute Wikimedia URL in wikimedia mode. Relative paths match the DFC spec example `catalog1/image1.jpg` style.
+
 Stdlib only — no faker dependency. Deterministic: same seed → same output.
-Edit `PRODUCT_POOL` / `LOCATIONS` / price ranges in the script to customise.
+Edit `PRODUCT_POOL` / `LOCATIONS` / `PRODUCT_ICON_MAP` / `WIKIMEDIA_IMAGES` / price ranges in the script to customise.
 
 ## Using the JSON-LD
 

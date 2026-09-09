@@ -5,6 +5,10 @@ Generate plausible but non-genuine UK local food demo data.
 Produces:
   fixtures/demo_uk_local_food/*.jsonld  — DFC v2.0.0 JSON-LD graphs (primary)
   fixtures/demo_uk_local_food/csv/*.csv — Derived CSVs importable via djangoldp_csv
+  fixtures/demo_uk_local_food/images/logos/*.svg — CC0 farm logos (dfc-b:logo)
+  fixtures/demo_uk_local_food/images/products/*.svg — CC0 product promo images (dfc-b:Image)
+  fixtures/demo_uk_local_food/images_manifest.json — image inventory + licenses
+  fixtures/demo_uk_local_food/ATTRIBUTION.json — photorealism attribution (empty in placeholder mode)
 
 Deterministic with --seed (default 42). Stdlib only, no faker dependency.
 
@@ -13,14 +17,20 @@ CatalogItems, CustomerCategories, Offers, Prices.
 
 All names/addresses are invented. Postcodes are plausible but not tied to
 real businesses. Do not use for deliveries.
+Images are local CC0 SVG placeholders (or, with --images-mode wikimedia,
+external CC-BY Wikimedia URLs with attribution) — see --help.
 
 Usage:
   python scripts/generate_demo_uk_local_food.py
   python scripts/generate_demo_uk_local_food.py --seed 42 --producers 10
+  python scripts/generate_demo_uk_local_food.py --images-mode placeholder
+  python scripts/generate_demo_uk_local_food.py --images-mode wikimedia --seed 42
 """
 
 import argparse
 import csv
+import html
+import hashlib
 import json
 import random
 import re
@@ -112,11 +122,74 @@ PRODUCT_POOL = [
 ]
 
 DFC_PT_PREFIX = "https://github.com/datafoodconsortium/taxonomies/releases/latest/download/productTypes.rdf#"
-# Also valid: dfc-pt: prefix via context, but we emit full URI for CSV compat
-# For JSON-LD we use dfc-pt: short form which expands via context
 DFC_M_PREFIX = "dfc-m:"
 
 POSTCODE_RE = re.compile(r"^[A-Z]{1,2}[0-9][0-9A-Z]?\s[0-9][A-Z]{2}$")
+
+# ---------------------------------------------------------------------------
+# Image constants — local CC0 placeholders + wikimedia photorealism stub
+# ---------------------------------------------------------------------------
+
+# One icon per dfc-pt slug — used for placeholder SVG generation (deterministic, stdlib only)
+PRODUCT_ICON_MAP: dict[str, dict] = {
+    "vegetable": {"shape": "crate", "bg": "#e8f5e9", "fg": "#2e7d32", "glyph": "▦"},
+    "carrot": {"shape": "carrot", "bg": "#fff3e0", "fg": "#e65100", "glyph": "🥕"},
+    "potato": {"shape": "oval", "bg": "#efebe9", "fg": "#4e342e", "glyph": "●"},
+    "onion": {"shape": "onion", "bg": "#fce4ec", "fg": "#ad1457", "glyph": "◯"},
+    "leek": {"shape": "stalk", "bg": "#e8f5e9", "fg": "#33691e", "glyph": "┃"},
+    "kale": {"shape": "leaf", "bg": "#e8f5e9", "fg": "#1b5e20", "glyph": "🍃"},
+    "spinach": {"shape": "leaf", "bg": "#e8f5e9", "fg": "#2e7d32", "glyph": "♣"},
+    "beetroot": {"shape": "circle", "bg": "#fce4ec", "fg": "#880e4f", "glyph": "⬤"},
+    "strawberry": {"shape": "berry", "bg": "#ffebee", "fg": "#c62828", "glyph": "♥"},
+    "raspberry": {"shape": "berry", "bg": "#fce4ec", "fg": "#ad1457", "glyph": "♦"},
+    "apples": {"shape": "apple", "bg": "#ffebee", "fg": "#b71c1c", "glyph": "🍎"},
+    "pear": {"shape": "pear", "bg": "#f1f8e9", "fg": "#558b2f", "glyph": "🍐"},
+    "plum": {"shape": "plum", "bg": "#f3e5f5", "fg": "#6a1b9a", "glyph": "⬤"},
+    "egg": {"shape": "egg", "bg": "#fffde7", "fg": "#f57f17", "glyph": "⬭"},
+    "milk": {"shape": "bottle", "bg": "#e3f2fd", "fg": "#1565c0", "glyph": "▯"},
+    "butter": {"shape": "block", "bg": "#fffde7", "fg": "#f9a825", "glyph": "▬"},
+    "mature-cheese": {"shape": "wedge", "bg": "#fff8e1", "fg": "#ff8f00", "glyph": "◣"},
+    "goat-fresh-cheese": {"shape": "wedge", "bg": "#fafafa", "fg": "#616161", "glyph": "◣"},
+    "bread": {"shape": "loaf", "bg": "#efebe9", "fg": "#6d4c41", "glyph": "▭"},
+    "honey": {"shape": "jar", "bg": "#fff8e1", "fg": "#f57f17", "glyph": "⬢"},
+    "tomato": {"shape": "tomato", "bg": "#ffebee", "fg": "#c62828", "glyph": "●"},
+    "courgette": {"shape": "courgette", "bg": "#e8f5e9", "fg": "#33691e", "glyph": "▬"},
+    "cucumber": {"shape": "cucumber", "bg": "#e8f5e9", "fg": "#2e7d32", "glyph": "▬"},
+    "lamb": {"shape": "cut", "bg": "#ffebee", "fg": "#b71c1c", "glyph": "⬔"},
+    "beef": {"shape": "cut", "bg": "#ffebee", "fg": "#880e4f", "glyph": "⬔"},
+    "pork": {"shape": "cut", "bg": "#fce4ec", "fg": "#c62828", "glyph": "⬔"},
+    "chicken": {"shape": "drumstick", "bg": "#fff3e0", "fg": "#e65100", "glyph": "♪"},
+    "processed-vegetable": {"shape": "jar", "bg": "#e8f5e9", "fg": "#558b2f", "glyph": "⬢"},
+    "fruit-juice": {"shape": "bottle", "bg": "#fff3e0", "fg": "#ef6c00", "glyph": "▯"},
+    "jam": {"shape": "jar", "bg": "#fce4ec", "fg": "#c62828", "glyph": "⬢"},
+}
+
+# Photorealism stub: mapping dfc-pt slug → Wikimedia Commons CC-BY/CC-BY-SA image
+# These are representative examples; real deployment should verify each URL+license
+# with commons.wikimedia.org and copy author/license into ATTRIBUTION.json.
+# For now, mode=wikimedia will use these URLs instead of local SVGs (with attribution).
+WIKIMEDIA_IMAGES: dict[str, dict] = {
+    "carrot": {"url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Carrots.jpg", "author": "Wikimedia Commons — CC-BY-SA 4.0", "license": "CC-BY-SA-4.0", "source": "https://commons.wikimedia.org/wiki/File:Carrots.jpg"},
+    "potato": {"url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Potato.jpg", "author": "Wikimedia Commons — CC-BY-SA 4.0", "license": "CC-BY-SA-4.0", "source": "https://commons.wikimedia.org/wiki/File:Potato.jpg"},
+    "tomato": {"url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Tomatoes.jpg", "author": "Wikimedia Commons — CC-BY-SA 4.0", "license": "CC-BY-SA-4.0", "source": "https://commons.wikimedia.org/wiki/File:Tomatoes.jpg"},
+    "apple": {"url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg", "author": "Wikimedia Commons — CC-BY 4.0", "license": "CC-BY-4.0", "source": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg"},
+    "apples": {"url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg", "author": "Wikimedia Commons — CC-BY 4.0", "license": "CC-BY-4.0", "source": "https://commons.wikimedia.org/wiki/File:Red_Apple.jpg"},
+    "strawberry": {"url": "https://upload.wikimedia.org/wikipedia/commons/2/29/PerfectStrawberry.jpg", "author": "Wikimedia Commons — CC-BY-SA 4.0", "license": "CC-BY-SA-4.0", "source": "https://commons.wikimedia.org/wiki/File:PerfectStrawberry.jpg"},
+    "egg": {"url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Free_range_eggs.jpg", "author": "Wikimedia Commons — CC-BY 2.0", "license": "CC-BY-2.0", "source": "https://commons.wikimedia.org/wiki/File:Free_range_eggs.jpg"},
+    "milk": {"url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Milk_glass.jpg", "author": "Wikimedia Commons — CC-BY-SA 4.0", "license": "CC-BY-SA-4.0", "source": "https://commons.wikimedia.org/wiki/File:Milk_glass.jpg"},
+    "bread": {"url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Sourdough_bread.jpg", "author": "Wikimedia Commons — CC-BY-SA 4.0", "license": "CC-BY-SA-4.0", "source": "https://commons.wikimedia.org/wiki/File:Sourdough_bread.jpg"},
+    "honey": {"url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Honey_jar.jpg", "author": "Wikimedia Commons — CC-BY-SA 4.0", "license": "CC-BY-SA-4.0", "source": "https://commons.wikimedia.org/wiki/File:Honey_jar.jpg"},
+    "beef": {"url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Beef_steak.jpg", "author": "Wikimedia Commons — CC-BY 4.0", "license": "CC-BY-4.0", "source": "https://commons.wikimedia.org/wiki/File:Beef_steak.jpg"},
+    "chicken": {"url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Chicken.jpg", "author": "Wikimedia Commons — CC-BY-SA 4.0", "license": "CC-BY-SA-4.0", "source": "https://commons.wikimedia.org/wiki/File:Chicken.jpg"},
+    # Fallback for any slug not listed here: local placeholder is used even in wikimedia mode
+}
+
+LOGO_PALETTE = [
+    ("#2e7d32", "#a5d6a7"), ("#1565c0", "#90caf9"), ("#6a1b9a", "#ce93d8"),
+    ("#e65100", "#ffcc80"), ("#00695c", "#80cbc4"), ("#4e342e", "#bcaaa4"),
+    ("#827717", "#dce775"), ("#ad1457", "#f48fb1"), ("#283593", "#9fa8da"),
+    ("#37474f", "#b0bec5"),
+]
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -143,20 +216,47 @@ def jitter(lat, lon, rng):
 
 def price_for(rng, low, high):
     v = rng.uniform(low, high)
-    # round to .95/.50 pricing feel sometimes
     if rng.random() < 0.4:
         v = round(v) - 0.05 if round(v) > low else round(v * 2) / 2
         v = max(low, min(high, v))
     return round(v, 2)
 
+def _logo_initials(name: str) -> str:
+    parts = [p for p in re.split(r"[\s\-&]+", name) if p]
+    if len(parts) >= 2:
+        return (parts[0][0] + parts[1][0]).upper()
+    return (name[:2] if len(name) >= 2 else name[:1]).upper()
+
+def _product_icon(slug_key: str) -> dict:
+    return PRODUCT_ICON_MAP.get(slug_key, {"shape": "crate", "bg": "#f5f5f5", "fg": "#616161", "glyph": "▦"})
+
+def _write_logo_svg(path: Path, org_name: str, org_slug: str, rng: random.Random) -> None:
+    initials = _logo_initials(org_name)
+    bg, fg = rng.choice(LOGO_PALETTE)
+    # Deterministic hue tweak from slug hash
+    h = int(hashlib.md5(org_slug.encode()).hexdigest()[:2], 16)
+    title = html.escape(org_name)
+    # Simple farm monogram: circle + initials + subtle field lines
+    svg = f"""<!-- CC0 1.0 — generated placeholder logo for demo only -->\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"400\" viewBox=\"0 0 400 400\" role=\"img\" aria-label=\"{title} logo\">\n<title>{title} logo</title>\n<rect width=\"400\" height=\"400\" rx=\"24\" fill=\"{bg}\"/>\n<circle cx=\"200\" cy=\"170\" r=\"96\" fill=\"white\" opacity=\"0.92\"/>\n<circle cx=\"200\" cy=\"170\" r=\"84\" fill=\"none\" stroke=\"{fg}\" stroke-width=\"6\"/>\n<text x=\"200\" y=\"196\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"64\" fill=\"{fg}\">{html.escape(initials)}</text>\n<g stroke=\"{fg}\" stroke-linecap=\"round\" opacity=\"0.35\">\n  <path d=\"M40 300 Q200 250 360 300\" fill=\"none\" stroke-width=\"8\"/>\n  <path d=\"M40 330 Q200 280 360 330\" fill=\"none\" stroke-width=\"6\"/>\n</g>\n<text x=\"200\" y=\"365\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" letter-spacing=\"0.08em\" fill=\"{fg}\" opacity=\"0.9\">{title.upper()}</text>\n</svg>\n"""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(svg, encoding="utf-8")
+
+def _write_product_svg(path: Path, prod_name: str, prod_slug: str, rng: random.Random) -> None:
+    icon = _product_icon(prod_slug)
+    bg, fg = icon["bg"], icon["fg"]
+    title = html.escape(prod_name)
+    slug_label = html.escape(prod_slug)
+    # Small deterministic accent dot
+    accent = rng.choice(["#ffffff", fg])
+    svg = f"""<!-- CC0 1.0 — generated placeholder product image for demo only -->\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"600\" viewBox=\"0 0 800 600\" role=\"img\" aria-label=\"{title}\">\n<title>{title}</title>\n<rect width=\"800\" height=\"600\" rx=\"16\" fill=\"{bg}\"/>\n<rect x=\"48\" y=\"48\" width=\"704\" height=\"404\" rx=\"16\" fill=\"white\" opacity=\"0.96\" stroke=\"{fg}\" stroke-width=\"2\"/>\n<circle cx=\"400\" cy=\"220\" r=\"92\" fill=\"{fg}\" opacity=\"0.12\"/>\n<circle cx=\"400\" cy=\"220\" r=\"72\" fill=\"{fg}\" opacity=\"0.18\"/>\n<circle cx=\"418\" cy=\"198\" r=\"10\" fill=\"{accent}\" opacity=\"0.9\"/>\n<text x=\"400\" y=\"382\" text-anchor=\"middle\" font-family=\"sans-serif\" font-weight=\"700\" font-size=\"28\" fill=\"{fg}\">{title}</text>\n<text x=\"400\" y=\"412\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" letter-spacing=\"0.06em\" fill=\"{fg}\" opacity=\"0.65\">{slug_label} · dfc-pt:{slug_label}</text>\n</svg>\n"""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(svg, encoding="utf-8")
+
 def make_organization(idx, tmpl, loc, rng):
     name_core, suffix = tmpl
     name = f"{name_core} {suffix}"
-    # avoid collision: if duplicate core, add location
     org_slug = slug(f"{name_core}-{suffix}-{loc['city']}".lower())
-    # IDs — JSON-LD uses BASE_IRI, CSV uses CSV_BASE but we keep same slug
     base = f"{BASE_IRI}/Enterprises/{org_slug}"
-    # also Enterprise id for CSV compat (same iri works, DFC v2 calls it Organization)
     vat_num = f"GB{''.join(str(rng.randint(0,9)) for _ in range(9))}"
     email = f"hello@{slug(name_core)}-{slug(loc['city'])}.example"
     phone = f"+44 1{''.join(str(rng.randint(0,9)) for _ in range(3))} {rng.randint(100000,999999)}"
@@ -195,9 +295,16 @@ def build(args):
     rng = random.Random(args.seed)
     out_root = Path(args.output)
     csv_root = out_root / "csv"
+    images_root = out_root / "images"
+    logos_root = images_root / "logos"
+    products_root = images_root / "products"
     out_root.mkdir(parents=True, exist_ok=True)
     csv_root.mkdir(parents=True, exist_ok=True)
+    images_root.mkdir(parents=True, exist_ok=True)
+    logos_root.mkdir(parents=True, exist_ok=True)
+    products_root.mkdir(parents=True, exist_ok=True)
 
+    images_mode = getattr(args, "images_mode", "placeholder")
     # Pick 10 producers deterministically
     producers = []
     templates = rng.sample(PRODUCER_TEMPLATES, k=args.producers)
@@ -208,16 +315,11 @@ def build(args):
     # Shuffle products pool deterministically and assign
     pool = PRODUCT_POOL[:]
     rng.shuffle(pool)
-    # ensure each producer gets 3-5 products, total ~40
-    # distribute round-robin
     assignments = {p["slug"]: [] for p in producers}
-    # target per producer: 4, with variation
     per_producer = []
     for _ in range(args.producers):
         per_producer.append(rng.choice([3, 4, 4, 5]))
-    # adjust to fit pool
     total_needed = sum(per_producer)
-    # if pool smaller, cycle; if larger, trim
     idx = 0
     for pi, p in enumerate(producers):
         n = per_producer[pi]
@@ -232,13 +334,11 @@ def build(args):
         assignments[p["slug"]] = chosen
 
     # Build JSON-LD graphs and CSV rows
-    # JSON-LD collections
     org_graph = []
     addr_graph = []
     product_graph = []
     catalog_graph = []  # CatalogItems + Offers with nested Prices
 
-    # CSV rows
     csv_enterprises = []
     csv_addresses = []
     csv_products = []
@@ -247,6 +347,11 @@ def build(args):
     csv_catalog_items = []
     csv_offers = []
 
+    # Image inventories (for manifest + attribution)
+    logo_entries: dict[str, dict] = {}
+    product_image_entries: dict[str, dict] = {}
+    attribution_entries: list[dict] = []
+
     for org in producers:
         org_iri = org["base_iri"]
         org_csv_iri = org["csv_iri"]
@@ -254,6 +359,18 @@ def build(args):
         addr_csv_iri = f"{org_csv_iri}addresses/1/"
         cat_iri = f"{org_iri}/customerCategories/retail"
         cat_csv_iri = f"{org_csv_iri}customer-categories/retail/"
+
+        # Generate CC0 logo SVG for this org (deterministic)
+        logo_rel = f"images/logos/{org['slug']}.svg"
+        logo_path = out_root / logo_rel
+        _write_logo_svg(logo_path, org["name"], org["slug"], rng)
+        logo_entries[org["slug"]] = {
+            "org": org["name"],
+            "slug": org["slug"],
+            "path": logo_rel,
+            "license": "CC0-1.0",
+            "source": "generated placeholder (CC0, no attribution required)",
+        }
 
         # Organization JSON-LD (DFC v2 uses dfc-b:Organization, CSV uses Enterprise but same IRI works)
         org_node = {
@@ -269,8 +386,8 @@ def build(args):
             "ofn:contact_name": org["contact"],
             "ofn:long_description": org["long_desc"],
             "dfc-b:hasAddress": addr_iri,
+            "dfc-b:logo": logo_rel,
         }
-        # supplies & manages IRIs collected later
         supplies = []
         manages = []
         org_graph.append(org_node)
@@ -299,6 +416,7 @@ def build(args):
             "ofn:contact_name": org["contact"],
             "dfc-b:hasPhoneNumber": org["phone"],
             "dfc-b:websitePage": org["website"],
+            "dfc-b:logo": logo_rel,
         })
         csv_addresses.append({
             "urlid": addr_csv_iri,
@@ -322,7 +440,6 @@ def build(args):
         for j, (prod_name, prod_slug, unit, price_range, qty_label) in enumerate(prods):
             prod_iri = f"{org_iri}/SuppliedProducts/{slug(prod_name)}-{j+1}"
             prod_csv_iri = f"{CSV_BASE}/supplied-products/{org['slug']}-{slug(prod_name)}-{j+1}"
-            # Also keep org-iri form for JSON-LD linkage
             catalog_iri = f"{org_iri}/CatalogItems/{slug(prod_name)}-{j+1}"
             catalog_csv_iri = f"{CSV_BASE}/catalog-items/{org['slug']}-{slug(prod_name)}-{j+1}"
             price_iri = f"{catalog_iri}/Prices/1"
@@ -335,15 +452,58 @@ def build(args):
 
             price_val = price_for(rng, price_range[0], price_range[1])
             vat_rate = rng.choice([0.0, 0.0, 5.0, 20.0]) if "cheese" in prod_slug or "honey" in prod_slug or "juice" in prod_slug else rng.choice([0.0, 0.0, 0.0, 5.0])
-            # Quantity: we store as QuantitativeValue in JSON-LD, CSV has no direct columns (TODO hasUnit/hasQuantity)
             qty_value = 1.0
-            # parse qty_label for numeric
             if "kg" in qty_label: qty_value = 1.0; qty_unit = "dfc-m:Kilogram"
             elif "g" in qty_label: qty_value = 200.0 if "200" in qty_label else 150.0 if "150" in qty_label else 100.0; qty_unit = "dfc-m:Gram"
             elif "L" in qty_label: qty_value = 1.0; qty_unit = "dfc-m:Litre"
             else: qty_value = 1.0; qty_unit = "dfc-m:Piece"
 
-            # JSON-LD SuppliedProduct
+            # Determine promo image for this product type
+            # placeholder (default): local CC0 SVG at images/products/<slug>.svg
+            # wikimedia: external CC-BY URL from WIKIMEDIA_IMAGES if available, else fallback to local SVG
+            placeholder_rel = f"images/products/{prod_slug}.svg"
+            placeholder_path = out_root / placeholder_rel
+            # Only write once per product type (deterministic, idempotent)
+            if prod_slug not in product_image_entries:
+                if not placeholder_path.exists():
+                    _write_product_svg(placeholder_path, prod_name, prod_slug, rng)
+                product_image_entries[prod_slug] = {
+                    "productType": prod_slug,
+                    "path": placeholder_rel,
+                    "license": "CC0-1.0",
+                    "source": "generated placeholder (CC0)",
+                    "dfc-pt": has_type_short,
+                }
+                # If wikimedia mode and we have a real URL for this slug, also record attribution stub
+                if images_mode == "wikimedia" and prod_slug in WIKIMEDIA_IMAGES:
+                    wm = WIKIMEDIA_IMAGES[prod_slug]
+                    attribution_entries.append({
+                        "productType": prod_slug,
+                        "dfc-pt": has_type_short,
+                        "wikimediaUrl": wm["url"],
+                        "author": wm["author"],
+                        "license": wm["license"],
+                        "source": wm["source"],
+                        "usedAs": placeholder_rel,
+                        "note": "wikimedia mode: dfc-b:Image will be wikimediaUrl; placeholder remains as fallback. Attribution required on demo site.",
+                    })
+                elif images_mode == "wikimedia":
+                    attribution_entries.append({
+                        "productType": prod_slug,
+                        "dfc-pt": has_type_short,
+                        "wikimediaUrl": None,
+                        "author": None,
+                        "license": "CC0-1.0 (placeholder fallback)",
+                        "source": "generated placeholder (no Wikimedia match for this type)",
+                        "usedAs": placeholder_rel,
+                    })
+
+            if images_mode == "wikimedia" and prod_slug in WIKIMEDIA_IMAGES:
+                image_val = WIKIMEDIA_IMAGES[prod_slug]["url"]
+            else:
+                image_val = placeholder_rel
+
+            # JSON-LD SuppliedProduct — note capital I in dfc-b:Image per OWL
             prod_node = {
                 "@id": prod_iri,
                 "@type": "dfc-b:SuppliedProduct",
@@ -357,13 +517,11 @@ def build(args):
                 },
                 "dfc-b:suppliedBy": org_iri,
                 "dfc-b:totalTheoreticalStock": rng.randint(20, 200),
+                "dfc-b:Image": image_val,
             }
             product_graph.append(prod_node)
             supplies.append(prod_iri)
 
-            # JSON-LD CatalogItem + nested Offer+Price graph style like catalog_item.jsonld
-            # SKUs are unrealistic for most small-scale UK veg producers — only
-            # ~15% get a SKU (e.g. preserved/packed lines). Others omit dfc-b:sku.
             has_sku = rng.random() < 0.15
             sku = f"{org['slug'][:4].upper()}-{slug(prod_name)[:6].upper()}-{j+1:02d}" if has_sku else ""
             stock_lim = rng.choice([20, 30, 50, 100, 0]) if rng.random() < 0.2 else rng.randint(10, 60)
@@ -400,6 +558,7 @@ def build(args):
                 "dfc-b:name": prod_name,
                 "dfc-b:description": f"{prod_name} from {org['name']} — {qty_label}.",
                 "dfc-b:URL": "",
+                "dfc-b:Image": image_val,
             })
             csv_prices.append({
                 "urlid": price_csv_iri,
@@ -433,12 +592,9 @@ def build(args):
     write_jsonld(out_root / "organizations.jsonld", org_graph)
     write_jsonld(out_root / "addresses.jsonld", addr_graph)
     write_jsonld(out_root / "supplied_products.jsonld", product_graph)
-    # catalog split into catalog + offers combined
     write_jsonld(out_root / "catalog_items.jsonld", catalog_graph)
 
-    # Also write a single combined graph for convenience
     combined = org_graph + addr_graph + product_graph + catalog_graph
-    # Add customer categories as explicit nodes (for JSON-LD completeness)
     for org in producers:
         combined.append({
             "@id": f"{org['base_iri']}/customerCategories/retail",
@@ -448,6 +604,43 @@ def build(args):
         })
     write_jsonld(out_root / "demo_uk_local_food.jsonld", combined)
 
+    # Write image manifests
+    images_manifest = {
+        "generatedAt": __import__("datetime").datetime.utcnow().isoformat() + "Z",
+        "seed": args.seed,
+        "producers": args.producers,
+        "imagesMode": images_mode,
+        "context": CONTEXT_V2,
+        "logos": sorted(logo_entries.values(), key=lambda x: x["slug"]),
+        "productImages": sorted(product_image_entries.values(), key=lambda x: x["productType"]),
+        "note": "All placeholder SVGs are CC0 1.0 (no attribution required). In wikimedia mode, dfc-b:Image is an external Wikimedia URL and ATTRIBUTION.json must be displayed on the demo site.",
+    }
+    (out_root / "images_manifest.json").write_text(json.dumps(images_manifest, indent=2) + "\n", encoding="utf-8")
+
+    attribution = {
+        "mode": images_mode,
+        "seed": args.seed,
+        "generatedAt": images_manifest["generatedAt"],
+        "licenses": {
+            "placeholder": "CC0-1.0 — no attribution required. https://creativecommons.org/publicdomain/zero/1.0/",
+            "wikimedia": "Per-image CC-BY / CC-BY-SA — attribution required (see entries). Placeholder entries remain CC0.",
+        },
+        "entries": sorted(attribution_entries, key=lambda x: x["productType"]) if attribution_entries else [],
+        "readme": "In placeholder mode this file lists fallback placeholders (CC0). In wikimedia mode it lists the Wikimedia source URLs that are actually used as dfc-b:Image (require attribution on the demo site). Add the attribution footer to the demo UI.",
+    }
+    (out_root / "ATTRIBUTION.json").write_text(json.dumps(attribution, indent=2) + "\n", encoding="utf-8")
+
+    # Images README (CC0 note)
+    (images_root / "README.md").write_text(
+        "# Images — CC0 placeholders (generated)\n\n"
+        "All SVGs in `logos/` and `products/` are **CC0 1.0** placeholders generated by `scripts/generate_demo_uk_local_food.py`.\n"
+        "No attribution required, no external hotlink, no brand risk. They use the DFC predicates `dfc-b:logo` (single URI, lower-case `l`) and `dfc-b:Image` (capital `I`) with relative paths like `images/logos/<slug>.svg` — matching the DFC spec example `catalog1/image1.jpg` style.\n\n"
+        "With `--images-mode wikimedia`, `dfc-b:Image` becomes an external Wikimedia Commons URL (e.g. `https://upload.wikimedia.org/...`) and `ATTRIBUTION.json` lists the `author`/`license`/`source` per product type for the demo site footer.\n"
+        "In `placeholder` mode (default) `ATTRIBUTION.json` only contains placeholder entries — still CC0.\n\n"
+        "Do not commit real producer logos here without a licence.\n",
+        encoding="utf-8",
+    )
+
     # Write CSVs
     def write_csv(path, rows, fieldnames):
         with path.open("w", newline="", encoding="utf-8") as f:
@@ -456,11 +649,11 @@ def build(args):
             w.writerows(rows)
 
     write_csv(csv_root / "01_enterprises.csv", csv_enterprises,
-              ["urlid", "dfc-b:name", "dfc-b:hasDescription", "dfc-b:email", "dfc-b:VATnumber", "dfc-b:VATStatus", "ofn:contact_name", "dfc-b:hasPhoneNumber", "dfc-b:websitePage"])
+              ["urlid", "dfc-b:name", "dfc-b:hasDescription", "dfc-b:email", "dfc-b:VATnumber", "dfc-b:VATStatus", "ofn:contact_name", "dfc-b:hasPhoneNumber", "dfc-b:websitePage", "dfc-b:logo"])
     write_csv(csv_root / "02_addresses.csv", csv_addresses,
               ["urlid", "dfc-b:addressOf", "dfc-b:hasStreet", "dfc-b:hasPostalCode", "dfc-b:hasCity", "dfc-b:hasCountry", "dfc-b:region", "dfc-b:latitude", "dfc-b:longitude"])
     write_csv(csv_root / "03_supplied_products.csv", csv_products,
-              ["urlid", "dfc-b:suppliedBy", "dfc-b:hasType", "dfc-b:name", "dfc-b:description", "dfc-b:URL"])
+              ["urlid", "dfc-b:suppliedBy", "dfc-b:hasType", "dfc-b:name", "dfc-b:description", "dfc-b:URL", "dfc-b:Image"])
     write_csv(csv_root / "04_customer_categories.csv", csv_customer_cats,
               ["urlid", "dfc-b:name", "dfc-b:definedBy"])
     write_csv(csv_root / "05_prices.csv", csv_prices,
@@ -472,26 +665,29 @@ def build(args):
 
     # Summary
     print(f"Wrote {len(org_graph)} organizations, {len(addr_graph)} addresses, {len(product_graph)} products, {len(catalog_graph)//2} catalog items (+ offers)")
+    print(f"Images: {len(logo_entries)} logos, {len(product_image_entries)} product types (mode={images_mode}) → {images_root}/")
+    print(f"Manifest: {out_root}/images_manifest.json  Attribution: {out_root}/ATTRIBUTION.json")
     print(f"CSV files in {csv_root}")
     return {
         "organizations": len(org_graph),
         "addresses": len(addr_graph),
         "products": len(product_graph),
         "catalog_items": len(catalog_graph)//2,
+        "imagesMode": images_mode,
+        "logos": len(logo_entries),
+        "productImages": len(product_image_entries),
         "out_root": str(out_root),
         "csv_root": str(csv_root),
     }
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--producers", type=int, default=10)
-    ap.add_argument("--output", type=str, default="fixtures/demo_uk_local_food")
+    ap = argparse.ArgumentParser(description="Generate UK demo data with CC0 placeholder images (or wikimedia photorealism).")
+    ap.add_argument("--seed", type=int, default=42, help="RNG seed (deterministic output)")
+    ap.add_argument("--producers", type=int, default=10, help="Number of fictional producers")
+    ap.add_argument("--output", type=str, default="fixtures/demo_uk_local_food", help="Output directory")
+    ap.add_argument("--images-mode", type=str, default="placeholder", choices=["placeholder", "wikimedia"],
+                    help="placeholder: local CC0 SVGs (default, no attribution). wikimedia: dfc-b:Image uses external Wikimedia CC-BY URLs where available (requires ATTRIBUTION display).")
     args = ap.parse_args()
-    # if run from repo root or scripts/
-    # handle relative output
-    # if script is scripts/generate... and output is relative, resolve vs cwd/repo root
-    # we keep as given but if starts with fixtures and cwd is repo root, fine
     build(args)
 
 if __name__ == "__main__":

@@ -1,0 +1,292 @@
+{
+  "generatedAt": "2026-09-09T21:24:02.540537Z",
+  "seed": 42,
+  "producers": 10,
+  "imagesMode": "placeholder",
+  "context": "https://w3id.org/dfc/ontology/context/context_2.0.0.json",
+  "logos": [
+    {
+      "org": "Blackdown Hills Orchard",
+      "slug": "blackdown-hills-orchard-bath",
+      "path": "images/logos/blackdown-hills-orchard-bath.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0, no attribution required)"
+    },
+    {
+      "org": "Bramble Hill Market Garden",
+      "slug": "bramble-hill-market-garden-lewes",
+      "path": "images/logos/bramble-hill-market-garden-lewes.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0, no attribution required)"
+    },
+    {
+      "org": "Cornish Hedgerow Produce",
+      "slug": "cornish-hedgerow-produce-york",
+      "path": "images/logos/cornish-hedgerow-produce-york.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0, no attribution required)"
+    },
+    {
+      "org": "Cotswold Edge Dairy",
+      "slug": "cotswold-edge-dairy-stroud",
+      "path": "images/logos/cotswold-edge-dairy-stroud.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0, no attribution required)"
+    },
+    {
+      "org": "Moorland Field Farm",
+      "slug": "moorland-field-farm-totnes",
+      "path": "images/logos/moorland-field-farm-totnes.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0, no attribution required)"
+    },
+    {
+      "org": "Northumbrian Moor Free Range",
+      "slug": "northumbrian-moor-free-range-canterbury",
+      "path": "images/logos/northumbrian-moor-free-range-canterbury.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0, no attribution required)"
+    },
+    {
+      "org": "Somerset Levels Collective",
+      "slug": "somerset-levels-collective-norwich",
+      "path": "images/logos/somerset-levels-collective-norwich.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0, no attribution required)"
+    },
+    {
+      "org": "Tamar Valley Smallholding",
+      "slug": "tamar-valley-smallholding-frome",
+      "path": "images/logos/tamar-valley-smallholding-frome.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0, no attribution required)"
+    },
+    {
+      "org": "Weald & Down Organics",
+      "slug": "weald-down-organics-hereford",
+      "path": "images/logos/weald-down-organics-hereford.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0, no attribution required)"
+    },
+    {
+      "org": "Wye Valley Pastures",
+      "slug": "wye-valley-pastures-bristol",
+      "path": "images/logos/wye-valley-pastures-bristol.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0, no attribution required)"
+    }
+  ],
+  "productImages": [
+    {
+      "productType": "apples",
+      "path": "images/products/apples.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:apples"
+    },
+    {
+      "productType": "beef",
+      "path": "images/products/beef.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:beef"
+    },
+    {
+      "productType": "beetroot",
+      "path": "images/products/beetroot.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:beetroot"
+    },
+    {
+      "productType": "bread",
+      "path": "images/products/bread.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:bread"
+    },
+    {
+      "productType": "butter",
+      "path": "images/products/butter.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:butter"
+    },
+    {
+      "productType": "carrot",
+      "path": "images/products/carrot.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:carrot"
+    },
+    {
+      "productType": "chicken",
+      "path": "images/products/chicken.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:chicken"
+    },
+    {
+      "productType": "courgette",
+      "path": "images/products/courgette.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:courgette"
+    },
+    {
+      "productType": "cucumber",
+      "path": "images/products/cucumber.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:cucumber"
+    },
+    {
+      "productType": "egg",
+      "path": "images/products/egg.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:egg"
+    },
+    {
+      "productType": "fruit-juice",
+      "path": "images/products/fruit-juice.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:fruit-juice"
+    },
+    {
+      "productType": "goat-fresh-cheese",
+      "path": "images/products/goat-fresh-cheese.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:goat-fresh-cheese"
+    },
+    {
+      "productType": "honey",
+      "path": "images/products/honey.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:honey"
+    },
+    {
+      "productType": "jam",
+      "path": "images/products/jam.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:jam"
+    },
+    {
+      "productType": "kale",
+      "path": "images/products/kale.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:kale"
+    },
+    {
+      "productType": "lamb",
+      "path": "images/products/lamb.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:lamb"
+    },
+    {
+      "productType": "leek",
+      "path": "images/products/leek.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:leek"
+    },
+    {
+      "productType": "mature-cheese",
+      "path": "images/products/mature-cheese.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:mature-cheese"
+    },
+    {
+      "productType": "milk",
+      "path": "images/products/milk.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:milk"
+    },
+    {
+      "productType": "onion",
+      "path": "images/products/onion.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:onion"
+    },
+    {
+      "productType": "pear",
+      "path": "images/products/pear.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:pear"
+    },
+    {
+      "productType": "plum",
+      "path": "images/products/plum.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:plum"
+    },
+    {
+      "productType": "pork",
+      "path": "images/products/pork.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:pork"
+    },
+    {
+      "productType": "potato",
+      "path": "images/products/potato.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:potato"
+    },
+    {
+      "productType": "processed-vegetable",
+      "path": "images/products/processed-vegetable.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:processed-vegetable"
+    },
+    {
+      "productType": "raspberry",
+      "path": "images/products/raspberry.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:raspberry"
+    },
+    {
+      "productType": "spinach",
+      "path": "images/products/spinach.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:spinach"
+    },
+    {
+      "productType": "strawberry",
+      "path": "images/products/strawberry.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:strawberry"
+    },
+    {
+      "productType": "tomato",
+      "path": "images/products/tomato.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:tomato"
+    },
+    {
+      "productType": "vegetable",
+      "path": "images/products/vegetable.svg",
+      "license": "CC0-1.0",
+      "source": "generated placeholder (CC0)",
+      "dfc-pt": "dfc-pt:vegetable"
+    }
+  ],
+  "note": "All placeholder SVGs are CC0 1.0 (no attribution required). In wikimedia mode, dfc-b:Image is an external Wikimedia URL and ATTRIBUTION.json must be displayed on the demo site."
+}
