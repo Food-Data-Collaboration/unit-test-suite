@@ -25,6 +25,8 @@ Usage:
   python scripts/generate_demo_uk_local_food.py --seed 42 --producers 10
   python scripts/generate_demo_uk_local_food.py --images-mode placeholder
   python scripts/generate_demo_uk_local_food.py --images-mode wikimedia --seed 42
+  # Absolute hosted URLs (e.g. for a demo site that doesn't serve the repo tree):
+  python scripts/generate_demo_uk_local_food.py --images-base-url https://cdn.jsdelivr.net/gh/<org>/<repo>@<sha>/fixtures/demo_uk_local_food
 """
 
 import argparse
@@ -324,6 +326,14 @@ def build(args):
     products_root.mkdir(parents=True, exist_ok=True)
 
     images_mode = getattr(args, "images_mode", "placeholder")
+    # Absolute hosting base for image refs (e.g. jsDelivr commit-pinned URL).
+    # Empty (default) keeps repo-relative paths like images/logos/<slug>.svg,
+    # which only resolve for consumers serving the repo tree.
+    images_base_url = getattr(args, "images_base_url", "") or ""
+    images_base_url = images_base_url.rstrip("/")
+
+    def img_ref(rel: str) -> str:
+        return f"{images_base_url}/{rel}" if images_base_url else rel
     # Pick 10 producers deterministically
     producers = []
     templates = rng.sample(PRODUCER_TEMPLATES, k=args.producers)
@@ -387,6 +397,7 @@ def build(args):
             "org": org["name"],
             "slug": org["slug"],
             "path": logo_rel,
+            "url": img_ref(logo_rel),
             "license": "CC0-1.0",
             "source": "generated placeholder (CC0, no attribution required)",
         }
@@ -405,7 +416,7 @@ def build(args):
             "ofn:contact_name": org["contact"],
             "ofn:long_description": org["long_desc"],
             "dfc-b:hasAddress": addr_iri,
-            "dfc-b:logo": logo_rel,
+            "dfc-b:logo": img_ref(logo_rel),
         }
         supplies = []
         manages = []
@@ -435,7 +446,7 @@ def build(args):
             "ofn:contact_name": org["contact"],
             "dfc-b:hasPhoneNumber": org["phone"],
             "dfc-b:websitePage": org["website"],
-            "dfc-b:logo": logo_rel,
+            "dfc-b:logo": img_ref(logo_rel),
         })
         csv_addresses.append({
             "urlid": addr_csv_iri,
@@ -489,6 +500,7 @@ def build(args):
                 product_image_entries[prod_slug] = {
                     "productType": prod_slug,
                     "path": placeholder_rel,
+                    "url": img_ref(placeholder_rel),
                     "license": "CC0-1.0",
                     "source": "generated placeholder (CC0)",
                     "dfc-pt": has_type_short,
@@ -523,7 +535,7 @@ def build(args):
             if images_mode == "wikimedia" and prod_slug in WIKIMEDIA_IMAGES:
                 image_val = WIKIMEDIA_IMAGES[prod_slug]["url"]
             else:
-                image_val = placeholder_rel
+                image_val = img_ref(placeholder_rel)
 
             # JSON-LD SuppliedProduct — note capital I in dfc-b:Image per OWL
             prod_node = {
@@ -631,6 +643,7 @@ def build(args):
         "seed": args.seed,
         "producers": args.producers,
         "imagesMode": images_mode,
+        "imagesBaseUrl": images_base_url,
         "context": CONTEXT_V2,
         "logos": sorted(logo_entries.values(), key=lambda x: x["slug"]),
         "productImages": sorted(product_image_entries.values(), key=lambda x: x["productType"]),
@@ -707,6 +720,8 @@ def main():
     ap.add_argument("--output", type=str, default="fixtures/demo_uk_local_food", help="Output directory")
     ap.add_argument("--images-mode", type=str, default="placeholder", choices=["placeholder", "wikimedia"],
                     help="placeholder: local CC0 SVGs (default, no attribution). wikimedia: dfc-b:Image uses external Wikimedia CC-BY URLs where available (requires ATTRIBUTION display).")
+    ap.add_argument("--images-base-url", type=str, default="",
+                    help="Absolute base URL prepended to local image refs (dfc-b:logo/dfc-b:Image), e.g. https://cdn.jsdelivr.net/gh/<org>/<repo>@<sha>/fixtures/demo_uk_local_food. Empty (default) keeps repo-relative paths.")
     args = ap.parse_args()
     build(args)
 

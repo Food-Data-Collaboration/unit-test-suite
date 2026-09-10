@@ -14,7 +14,7 @@
       "ofn:contact_name": "Callum Davies",
       "ofn:long_description": "Small agroecological farm supplying Norwich and surrounds. Members collect on Fridays or opt for local delivery.",
       "dfc-b:hasAddress": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich/Addresses/1",
-      "dfc-b:logo": "images/logos/somerset-levels-collective-norwich.svg",
+      "dfc-b:logo": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/logos/somerset-levels-collective-norwich.svg",
       "dfc-b:supplies": [
         "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich/SuppliedProducts/beef-topside-1",
         "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich/SuppliedProducts/free-range-eggs-12-2",
@@ -43,7 +43,7 @@
       "ofn:contact_name": "Ffion Evans",
       "ofn:long_description": "Small agroecological farm supplying Bristol and surrounds. Members collect on Fridays or opt for local delivery.",
       "dfc-b:hasAddress": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol/Addresses/1",
-      "dfc-b:logo": "images/logos/wye-valley-pastures-bristol.svg",
+      "dfc-b:logo": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/logos/wye-valley-pastures-bristol.svg",
       "dfc-b:supplies": [
         "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol/SuppliedProducts/leeks-trimmed-1",
         "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol/SuppliedProducts/seasonal-veg-box-small-2",
@@ -70,7 +70,7 @@
       "ofn:contact_name": "Sam Hughes",
       "ofn:long_description": "Community market garden and orchard serving Lewes box scheme. Members collect on Fridays or opt for local delivery.",
       "dfc-b:hasAddress": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes/Addresses/1",
-      "dfc-b:logo": "images/logos/bramble-hill-market-garden-lewes.svg",
+      "dfc-b:logo": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/logos/bramble-hill-market-garden-lewes.svg",
       "dfc-b:supplies": [
         "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes/SuppliedProducts/pears-conference-1",
         "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes/SuppliedProducts/raspberries-2",
@@ -97,7 +97,7 @@
       "ofn:contact_name": "Priya Brown",
       "ofn:long_description": "Pasture-fed livestock and seasonal veg from the Somerset hills. Members collect on Fridays or opt for local delivery.",
       "dfc-b:hasAddress": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath/Addresses/1",
-      "dfc-b:logo": "images/logos/blackdown-hills-orchard-bath.svg",
+      "dfc-b:logo": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/logos/blackdown-hills-orchard-bath.svg",
       "dfc-b:supplies": [
         "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath/SuppliedProducts/sourdough-loaf-1",
         "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath/SuppliedProducts/strawberries-2",
@@ -124,7 +124,7 @@
       "ofn:contact_name": "Lena Brown",
       "ofn:long_description": "Family-run holding on the edge of Gloucestershire, organic since 2018. Members collect on Fridays or opt for local delivery.",
       "dfc-b:hasAddress": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud/Addresses/1",
-      "dfc-b:logo": "images/logos/cotswold-edge-dairy-stroud.svg",
+      "dfc-b:logo": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/logos/cotswold-edge-dairy-stroud.svg",
       "dfc-b:supplies": [
         "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud/SuppliedProducts/rye-bread-1",
         "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud/SuppliedProducts/butter-salted-block-2",
@@ -151,7 +151,7 @@
       "ofn:contact_name": "Lena Hughes",
       "ofn:long_description": "Family-run holding on the edge of North Yorkshire, organic since 2018. Members collect on Fridays or opt for local delivery.",
       "dfc-b:hasAddress": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york/Addresses/1",
-      "dfc-b:logo": "images/logos/cornish-hedgerow-produce-york.svg",
+      "dfc-b:logo": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/logos/cornish-hedgerow-produce-york.svg",
       "dfc-b:supplies": [
         "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york/SuppliedProducts/heritage-tomatoes-1",
         "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york/SuppliedProducts/lamb-leg-joint-2",
@@ -178,7 +178,7 @@
       "ofn:contact_name": "Jon O'Leary",
       "ofn:long_description": "Small agroecological farm supplying Frome and surrounds. Members collect on Fridays or opt for local delivery.",
       "dfc-b:hasAddress": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome/Addresses/1",
-      "dfc-b:logo": "images/logos/tamar-valley-smallholding-frome.svg",
+      "dfc-b:logo": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/logos/tamar-valley-smallholding-frome.svg",
       "dfc-b:supplies": [
         "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome/SuppliedProducts/basil-pesto-100g-1",
         "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome/SuppliedProducts/mature-cheddar-cow-2",
@@ -205,7 +205,7 @@
       "ofn:contact_name": "Priya Khan",
       "ofn:long_description": "Pasture-fed livestock and seasonal veg from the Kent hills. Members collect on Fridays or opt for local delivery.",
       "dfc-b:hasAddress": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury/Addresses/1",
-      "dfc-b:logo": "images/logos/northumbrian-moor-free-range-canterbury.svg",
+      "dfc-b:logo": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/logos/northumbrian-moor-free-range-canterbury.svg",
       "dfc-b:supplies": [
         "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury/SuppliedProducts/carrots-washed-1",
         "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury/SuppliedProducts/spinach-baby-leaf-2",
@@ -234,7 +234,7 @@
       "ofn:contact_name": "Tom Morgan",
       "ofn:long_description": "Small agroecological farm supplying Hereford and surrounds. Members collect on Fridays or opt for local delivery.",
       "dfc-b:hasAddress": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford/Addresses/1",
-      "dfc-b:logo": "images/logos/weald-down-organics-hereford.svg",
+      "dfc-b:logo": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/logos/weald-down-organics-hereford.svg",
       "dfc-b:supplies": [
         "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford/SuppliedProducts/pears-conference-1",
         "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford/SuppliedProducts/mature-cheddar-cow-2",
@@ -261,7 +261,7 @@
       "ofn:contact_name": "Sam Hughes",
       "ofn:long_description": "Family-run holding on the edge of Devon, organic since 2018. Members collect on Fridays or opt for local delivery.",
       "dfc-b:hasAddress": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes/Addresses/1",
-      "dfc-b:logo": "images/logos/moorland-field-farm-totnes.svg",
+      "dfc-b:logo": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/logos/moorland-field-farm-totnes.svg",
       "dfc-b:supplies": [
         "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes/SuppliedProducts/chicken-whole-1",
         "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes/SuppliedProducts/spinach-baby-leaf-2",
@@ -398,7 +398,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich",
       "dfc-b:totalTheoreticalStock": 161,
-      "dfc-b:Image": "images/products/beef.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/beef.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich/SuppliedProducts/free-range-eggs-12-2",
@@ -413,7 +413,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich",
       "dfc-b:totalTheoreticalStock": 149,
-      "dfc-b:Image": "images/products/egg.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/egg.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich/SuppliedProducts/plums-victoria-3",
@@ -428,7 +428,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich",
       "dfc-b:totalTheoreticalStock": 31,
-      "dfc-b:Image": "images/products/plum.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/plum.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich/SuppliedProducts/beetroot-bunch-4",
@@ -443,7 +443,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich",
       "dfc-b:totalTheoreticalStock": 161,
-      "dfc-b:Image": "images/products/beetroot.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/beetroot.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich/SuppliedProducts/cucumber-5",
@@ -458,7 +458,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich",
       "dfc-b:totalTheoreticalStock": 159,
-      "dfc-b:Image": "images/products/cucumber.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/cucumber.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol/SuppliedProducts/leeks-trimmed-1",
@@ -473,7 +473,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol",
       "dfc-b:totalTheoreticalStock": 111,
-      "dfc-b:Image": "images/products/leek.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/leek.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol/SuppliedProducts/seasonal-veg-box-small-2",
@@ -488,7 +488,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol",
       "dfc-b:totalTheoreticalStock": 178,
-      "dfc-b:Image": "images/products/vegetable.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/vegetable.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol/SuppliedProducts/apple-juice-cloudy-3",
@@ -503,7 +503,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol",
       "dfc-b:totalTheoreticalStock": 125,
-      "dfc-b:Image": "images/products/fruit-juice.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/fruit-juice.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol/SuppliedProducts/onions-brown-4",
@@ -518,7 +518,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/wye-valley-pastures-bristol",
       "dfc-b:totalTheoreticalStock": 88,
-      "dfc-b:Image": "images/products/onion.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/onion.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes/SuppliedProducts/pears-conference-1",
@@ -533,7 +533,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes",
       "dfc-b:totalTheoreticalStock": 109,
-      "dfc-b:Image": "images/products/pear.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/pear.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes/SuppliedProducts/raspberries-2",
@@ -548,7 +548,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes",
       "dfc-b:totalTheoreticalStock": 104,
-      "dfc-b:Image": "images/products/raspberry.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/raspberry.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes/SuppliedProducts/free-range-eggs-6-3",
@@ -563,7 +563,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes",
       "dfc-b:totalTheoreticalStock": 27,
-      "dfc-b:Image": "images/products/egg.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/egg.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes/SuppliedProducts/potatoes-maris-piper-4",
@@ -578,7 +578,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/bramble-hill-market-garden-lewes",
       "dfc-b:totalTheoreticalStock": 47,
-      "dfc-b:Image": "images/products/potato.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/potato.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath/SuppliedProducts/sourdough-loaf-1",
@@ -593,7 +593,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath",
       "dfc-b:totalTheoreticalStock": 85,
-      "dfc-b:Image": "images/products/bread.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/bread.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath/SuppliedProducts/strawberries-2",
@@ -608,7 +608,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath",
       "dfc-b:totalTheoreticalStock": 113,
-      "dfc-b:Image": "images/products/strawberry.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/strawberry.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath/SuppliedProducts/raw-wildflower-honey-3",
@@ -623,7 +623,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath",
       "dfc-b:totalTheoreticalStock": 96,
-      "dfc-b:Image": "images/products/honey.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/honey.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath/SuppliedProducts/kale-curly-4",
@@ -638,7 +638,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/blackdown-hills-orchard-bath",
       "dfc-b:totalTheoreticalStock": 69,
-      "dfc-b:Image": "images/products/kale.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/kale.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud/SuppliedProducts/rye-bread-1",
@@ -653,7 +653,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud",
       "dfc-b:totalTheoreticalStock": 97,
-      "dfc-b:Image": "images/products/bread.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/bread.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud/SuppliedProducts/butter-salted-block-2",
@@ -668,7 +668,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud",
       "dfc-b:totalTheoreticalStock": 133,
-      "dfc-b:Image": "images/products/butter.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/butter.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud/SuppliedProducts/whole-milk-3",
@@ -683,7 +683,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud",
       "dfc-b:totalTheoreticalStock": 188,
-      "dfc-b:Image": "images/products/milk.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/milk.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud/SuppliedProducts/chicken-whole-4",
@@ -698,7 +698,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/cotswold-edge-dairy-stroud",
       "dfc-b:totalTheoreticalStock": 192,
-      "dfc-b:Image": "images/products/chicken.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/chicken.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york/SuppliedProducts/heritage-tomatoes-1",
@@ -713,7 +713,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york",
       "dfc-b:totalTheoreticalStock": 136,
-      "dfc-b:Image": "images/products/tomato.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/tomato.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york/SuppliedProducts/lamb-leg-joint-2",
@@ -728,7 +728,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york",
       "dfc-b:totalTheoreticalStock": 82,
-      "dfc-b:Image": "images/products/lamb.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/lamb.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york/SuppliedProducts/apples-mixed-heritage-3",
@@ -743,7 +743,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york",
       "dfc-b:totalTheoreticalStock": 76,
-      "dfc-b:Image": "images/products/apples.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/apples.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york/SuppliedProducts/pork-shoulder-4",
@@ -758,7 +758,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/cornish-hedgerow-produce-york",
       "dfc-b:totalTheoreticalStock": 136,
-      "dfc-b:Image": "images/products/pork.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/pork.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome/SuppliedProducts/basil-pesto-100g-1",
@@ -773,7 +773,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome",
       "dfc-b:totalTheoreticalStock": 160,
-      "dfc-b:Image": "images/products/processed-vegetable.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/processed-vegetable.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome/SuppliedProducts/mature-cheddar-cow-2",
@@ -788,7 +788,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome",
       "dfc-b:totalTheoreticalStock": 153,
-      "dfc-b:Image": "images/products/mature-cheese.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/mature-cheese.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome/SuppliedProducts/courgettes-3",
@@ -803,7 +803,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome",
       "dfc-b:totalTheoreticalStock": 105,
-      "dfc-b:Image": "images/products/courgette.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/courgette.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome/SuppliedProducts/jam-strawberry-4",
@@ -818,7 +818,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/tamar-valley-smallholding-frome",
       "dfc-b:totalTheoreticalStock": 200,
-      "dfc-b:Image": "images/products/jam.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/jam.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury/SuppliedProducts/carrots-washed-1",
@@ -833,7 +833,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury",
       "dfc-b:totalTheoreticalStock": 167,
-      "dfc-b:Image": "images/products/carrot.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/carrot.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury/SuppliedProducts/spinach-baby-leaf-2",
@@ -848,7 +848,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury",
       "dfc-b:totalTheoreticalStock": 157,
-      "dfc-b:Image": "images/products/spinach.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/spinach.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury/SuppliedProducts/fresh-goats-cheese-3",
@@ -863,7 +863,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury",
       "dfc-b:totalTheoreticalStock": 131,
-      "dfc-b:Image": "images/products/goat-fresh-cheese.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/goat-fresh-cheese.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury/SuppliedProducts/potatoes-maris-piper-4",
@@ -878,7 +878,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury",
       "dfc-b:totalTheoreticalStock": 139,
-      "dfc-b:Image": "images/products/potato.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/potato.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury/SuppliedProducts/sourdough-loaf-5",
@@ -893,7 +893,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/northumbrian-moor-free-range-canterbury",
       "dfc-b:totalTheoreticalStock": 41,
-      "dfc-b:Image": "images/products/bread.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/bread.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford/SuppliedProducts/pears-conference-1",
@@ -908,7 +908,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford",
       "dfc-b:totalTheoreticalStock": 117,
-      "dfc-b:Image": "images/products/pear.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/pear.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford/SuppliedProducts/mature-cheddar-cow-2",
@@ -923,7 +923,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford",
       "dfc-b:totalTheoreticalStock": 158,
-      "dfc-b:Image": "images/products/mature-cheese.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/mature-cheese.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford/SuppliedProducts/jam-strawberry-3",
@@ -938,7 +938,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford",
       "dfc-b:totalTheoreticalStock": 27,
-      "dfc-b:Image": "images/products/jam.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/jam.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford/SuppliedProducts/raw-wildflower-honey-4",
@@ -953,7 +953,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/weald-down-organics-hereford",
       "dfc-b:totalTheoreticalStock": 191,
-      "dfc-b:Image": "images/products/honey.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/honey.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes/SuppliedProducts/chicken-whole-1",
@@ -968,7 +968,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes",
       "dfc-b:totalTheoreticalStock": 61,
-      "dfc-b:Image": "images/products/chicken.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/chicken.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes/SuppliedProducts/spinach-baby-leaf-2",
@@ -983,7 +983,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes",
       "dfc-b:totalTheoreticalStock": 121,
-      "dfc-b:Image": "images/products/spinach.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/spinach.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes/SuppliedProducts/apple-juice-cloudy-3",
@@ -998,7 +998,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes",
       "dfc-b:totalTheoreticalStock": 198,
-      "dfc-b:Image": "images/products/fruit-juice.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/fruit-juice.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes/SuppliedProducts/heritage-tomatoes-4",
@@ -1013,7 +1013,7 @@
       },
       "dfc-b:suppliedBy": "http://example.org/api/dfc/Enterprises/moorland-field-farm-totnes",
       "dfc-b:totalTheoreticalStock": 108,
-      "dfc-b:Image": "images/products/tomato.svg"
+      "dfc-b:Image": "https://cdn.jsdelivr.net/gh/Food-Data-Collaboration/unit-test-suite@587ce78f7fdf30e9e65ddaed8d411260b8b56d71/fixtures/demo_uk_local_food/images/products/tomato.svg"
     },
     {
       "@id": "http://example.org/api/dfc/Enterprises/somerset-levels-collective-norwich/CatalogItems/beef-topside-1",
