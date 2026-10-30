@@ -1,0 +1,49 @@
+{
+  "@context": "https://w3id.org/dfc/ontology/context/context_2.0.0.json",
+  "@graph": [
+    {
+      "@id": "https://dev.data.sioldata.com/organizations/6/",
+      "@type": "dfc-b:Organization",
+      "dfc-b:hasTemplateSaleSession": "https://dev.data.sioldata.com/templatesalesessions/1/"
+    },
+    {
+      "@id": "https://dev.data.sioldata.com/templatesalesessions/1/",
+      "@type": "dfc-b:TemplateSaleSession",
+      "dfc-b:isTemplateSaleSessionOf": "https://dev.data.sioldata.com/organizations/6/",
+      "dfc-b:occursAt": "#vevent-tss-shop",
+      "dfc-b:hostedAt": {
+        "@id": "https://dev.data.sioldata.com/physicalplaces/5/"
+      },
+      "dfc-b:hasOption": [
+        "https://dev.data.sioldata.com/shippingoptions/1/"
+      ]
+    },
+    {
+      "@id": "#vevent-tss-shop",
+      "@type": "http://www.w3.org/2002/12/cal/icaltz#Vevent",
+      "http://www.w3.org/2002/12/cal/icaltz#dtstart": {
+        "@type": "xsd:dateTime",
+        "@value": "2026-06-06T09:00:00+01:00"
+      },
+      "http://www.w3.org/2002/12/cal/icaltz#dtend": {
+        "@type": "xsd:dateTime",
+        "@value": "2026-06-06T13:00:00+01:00"
+      },
+      "http://www.w3.org/2002/12/cal/icaltz#rrule": {
+        "@type": "http://www.w3.org/2002/12/cal/icaltz#Value_RECUR",
+        "http://www.w3.org/2002/12/cal/icaltz#freq": "WEEKLY",
+        "http://www.w3.org/2002/12/cal/icaltz#byday": "SA"
+      }
+    },
+    {
+      "@id": "https://dev.data.sioldata.com/physicalplaces/5/",
+      "@type": "dfc-b:PhysicalPlace",
+      "dfc-b:name": "Farm Gate Shop"
+    },
+    {
+      "@id": "https://dev.data.sioldata.com/shippingoptions/1/",
+      "@type": "dfc-b:ShippingOption",
+      "dfc-b:hasFee": 0.0
+    }
+  ]
+}

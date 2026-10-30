@@ -1,0 +1,6 @@
+urlid,name,address,URL
+place-farm-gate,Farm Gate Shop,addr-farm-gate,https://www.blackdown-hills-bath.example/shop
+place-market-stall,Green Park Saturday Stall,addr-saturday-market,
+place-collection-point,Widcombe Collection Point,addr-collection-point,
+place-local-depot,Days Road Local Depot,addr-local-depot,
+place-online,Online Shop,,https://www.blackdown-hills-bath.example/order

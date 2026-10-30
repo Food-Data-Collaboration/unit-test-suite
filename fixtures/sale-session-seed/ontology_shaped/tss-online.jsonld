@@ -1,0 +1,44 @@
+{
+  "@context": "https://w3id.org/dfc/ontology/context/context_2.0.0.json",
+  "@graph": [
+    {
+      "@id": "https://dev.data.sioldata.com/organizations/6/",
+      "@type": "dfc-b:Organization",
+      "dfc-b:hasTemplateSaleSession": "https://dev.data.sioldata.com/templatesalesessions/3/"
+    },
+    {
+      "@id": "https://dev.data.sioldata.com/templatesalesessions/3/",
+      "@type": "dfc-b:TemplateSaleSession",
+      "dfc-b:isTemplateSaleSessionOf": "https://dev.data.sioldata.com/organizations/6/",
+      "dfc-b:occursAt": "#vevent-tss-online",
+      "dfc-b:hostedAt": {
+        "@id": "https://dev.data.sioldata.com/physicalplaces/9/"
+      },
+      "dfc-b:hasOption": [
+        "https://dev.data.sioldata.com/shippingoptions/4/"
+      ]
+    },
+    {
+      "@id": "#vevent-tss-online",
+      "@type": "http://www.w3.org/2002/12/cal/icaltz#Vevent",
+      "http://www.w3.org/2002/12/cal/icaltz#dtstart": {
+        "@type": "xsd:dateTime",
+        "@value": "2026-06-01T00:00:00+01:00"
+      },
+      "http://www.w3.org/2002/12/cal/icaltz#dtend": {
+        "@type": "xsd:dateTime",
+        "@value": "2026-06-04T23:59:00+01:00"
+      }
+    },
+    {
+      "@id": "https://dev.data.sioldata.com/physicalplaces/9/",
+      "@type": "dfc-b:PhysicalPlace",
+      "dfc-b:name": "Online Shop"
+    },
+    {
+      "@id": "https://dev.data.sioldata.com/shippingoptions/4/",
+      "@type": "dfc-b:ShippingOption",
+      "dfc-b:hasFee": 3.5
+    }
+  ]
+}

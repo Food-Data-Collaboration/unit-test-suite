@@ -1,0 +1,5 @@
+urlid,has_type,fee,quantity,start_date,end_date,delivers_at,picked_up_at
+ship-farm-pickup,https://raw.githubusercontent.com/datafoodconsortium/ontology/refs/heads/master/src/DFC_BusinessOntology.owl#PickupOption,0,,,,,place-farm-gate
+ship-market-pickup,https://raw.githubusercontent.com/datafoodconsortium/ontology/refs/heads/master/src/DFC_BusinessOntology.owl#PickupOption,0,,,,,place-market-stall
+ship-collection-pickup,https://raw.githubusercontent.com/datafoodconsortium/ontology/refs/heads/master/src/DFC_BusinessOntology.owl#PickupOption,0.5,,,,,place-collection-point
+ship-local-delivery,https://raw.githubusercontent.com/datafoodconsortium/ontology/refs/heads/master/src/DFC_BusinessOntology.owl#DeliveryOption,3.5,,,,place-local-depot,

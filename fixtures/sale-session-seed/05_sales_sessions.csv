@@ -1,0 +1,10 @@
+urlid,start_date,end_date,quantity,hosted_at,shipping_options,template
+ss-shop-2026w23,2026-06-06T09:00:00+01:00,2026-06-06T13:00:00+01:00,,place-farm-gate,ship-farm-pickup,tss-shop
+ss-shop-2026w24,2026-06-13T09:00:00+01:00,2026-06-13T13:00:00+01:00,,place-farm-gate,ship-farm-pickup,tss-shop
+ss-shop-2026w25,2026-06-20T09:00:00+01:00,2026-06-20T13:00:00+01:00,,place-farm-gate,ship-farm-pickup,tss-shop
+ss-market-2026w23,2026-06-06T08:30:00+01:00,2026-06-06T13:30:00+01:00,,place-market-stall,ship-market-pickup,tss-market
+ss-market-2026w24,2026-06-13T08:30:00+01:00,2026-06-13T13:30:00+01:00,,place-market-stall,ship-market-pickup,tss-market
+ss-online-order-2026w23,2026-06-01T00:00:00+01:00,2026-06-04T23:59:00+01:00,,place-online,ship-local-delivery,tss-online
+ss-subscription-2026w23,2026-06-01T00:00:00+01:00,2026-06-07T23:59:00+01:00,,place-farm-gate,ship-local-delivery,tss-subscription
+ss-collection-2026w23,2026-06-06T16:00:00+01:00,2026-06-06T18:00:00+01:00,,place-collection-point,ship-collection-pickup,tss-pickup
+ss-delivery-2026w23,2026-06-07T13:00:00+01:00,2026-06-07T17:00:00+01:00,,place-local-depot,ship-local-delivery,tss-local-delivery
